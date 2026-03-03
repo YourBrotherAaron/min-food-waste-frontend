@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Header from './components/nav-bar/NavBar'
 import HomePage from './pages/home-page/HomePage'
 import SignUpPage from './pages/sign-up-page/SignUpPage'
+import RecipesPage from './pages/recipes-page/RecipesPage'
 
 import './App.css'
 import './common.css'
@@ -11,10 +12,13 @@ function App() {
   return (
     <>
       <Header/>
-      <Routes>
-        <Route path='/' element={<HomePage/>}/>
-        <Route path='/signup' element={<SignUpPage/>}/>
-      </Routes>
+      <div>
+        <Routes>
+          <Route path='/' element={<HomePage/>}/>
+          <Route path='/signup' element={<SignUpPage/>}/>
+          <Route path='/load-recipes' element={<RecipesPage/>}/>
+        </Routes>
+      </div>
     </>
   )
 }

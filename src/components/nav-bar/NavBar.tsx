@@ -19,11 +19,11 @@ function header({}: Props) {
 
         <div className='header-nav-icon'>
           <div className='header-nav'>
-            <p><NavLink className='link' to='/'>Home</NavLink></p>
-            <p><NavLink className='link' to='/'>Browse recipe's</NavLink></p>
-            <p><NavLink className='link' to='/'>My recipe's</NavLink></p>
-            <p><NavLink className='link' to='/'>This week</NavLink></p>
-            <p><NavLink className='link' to='/'>Settings</NavLink></p>
+            <p><NavLink className='nav-link link' to='/'>Home</NavLink></p>
+            <p><NavLink className='nav-link link' to='/'>Browse recipe's</NavLink></p>
+            <p><NavLink className='nav-link link' to='/'>My recipe's</NavLink></p>
+            <p><NavLink className='nav-link link' to='/'>This week</NavLink></p>
+            <p><NavLink className='nav-link link' to='/'>Settings</NavLink></p>
           </div>
 
           <div className='user-icon'>

@@ -1,15 +1,25 @@
 import React from 'react'
 
-import PhotoBanner from '../../components/photo-banner/PhotoBanner'
-import GenerateButton from '../../components/Home-Page/generate-recipes-button/GenerateButton'
+import { Link } from 'react-router-dom'
+
+import './HomePage.css'
 
 type Props = {}
 
 function HomePage({}: Props): React.ReactNode {
   return (
     <>
-      <PhotoBanner/>
-      <GenerateButton/>
+      <div className='Home-Banner'>
+      </div>
+
+      <div>
+        <Link className='generate-recipes-button button link' to="/load-recipes">Generate recipes</Link>
+        <div className='sign-up-link'>
+          <p>Or</p>
+          <Link className='emphasis-text link' to="/signup">sign up</Link>
+          <p>now!</p>
+        </div>
+      </div>
     </>
   )
 }

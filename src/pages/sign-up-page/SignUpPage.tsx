@@ -1,7 +1,7 @@
 import React from 'react'
 
 import SignUpForm from './SignUpForm'
-import SignupPageBanner from './signupPageBanner'
+import SignupPageBanner from './SignupPageBanner'
 
 import './SignUpPage.css'
 

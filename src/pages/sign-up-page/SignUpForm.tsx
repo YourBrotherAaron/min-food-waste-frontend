@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 type Props = {}
 
@@ -13,7 +14,7 @@ function SignUpForm({}: Props) {
             <input type='password' placeholder='Choose password' className='input-field'/>
             <input type='confirm-password' placeholder='Confirm password' className='input-field'/>
 
-            <button className='button'>Login</button>
+            <Link className="button login-button link" to="/#">Sign up</Link>
         </form>
     </div>
   )
