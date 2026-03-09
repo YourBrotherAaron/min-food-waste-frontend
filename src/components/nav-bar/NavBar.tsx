@@ -20,7 +20,7 @@ function header({}: Props) {
         <div className='header-nav-icon'>
           <div className='header-nav'>
             <p><NavLink className='nav-link link' to='/'>Home</NavLink></p>
-            <p><NavLink className='nav-link link' to='/'>Browse recipe's</NavLink></p>
+            <p><NavLink className='nav-link link' to='/load-recipes'>Browse recipe's</NavLink></p>
             <p><NavLink className='nav-link link' to='/'>My recipe's</NavLink></p>
             <p><NavLink className='nav-link link' to='/'>This week</NavLink></p>
             <p><NavLink className='nav-link link' to='/'>Settings</NavLink></p>

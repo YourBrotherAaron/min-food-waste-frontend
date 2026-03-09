@@ -13,7 +13,7 @@ function HomePage({}: Props): React.ReactNode {
       </div>
 
       <div>
-        <Link className='generate-recipes-button button link' to="/load-recipes">Generate recipes</Link>
+        <Link className='generate-recipes-button button link' to="">Generate recipes</Link>
         <div className='sign-up-link'>
           <p>Or</p>
           <Link className='emphasis-text link' to="/signup">sign up</Link>
