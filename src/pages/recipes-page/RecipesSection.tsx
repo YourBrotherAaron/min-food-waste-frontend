@@ -1,7 +1,5 @@
 import RecipeContainer from './RecipeContainer'
 import { useRecipes } from '../../hooks/useRecipes';
-import { data } from 'react-router-dom';
-import { useState } from 'react';
 
 const RecipesSection = () => {
   const {
@@ -11,7 +9,7 @@ const RecipesSection = () => {
     error,
     fetchNextPage,
     hasNextPage,
-    isFetchingNextPage
+    isFetchingNextPage,
   } = useRecipes();
 
   if (isLoading) { return <div>Loading...</div>; }
@@ -26,17 +24,16 @@ const RecipesSection = () => {
         {allRecipes.map((recipe) => (
           <RecipeContainer key={recipe.id} recipe={recipe} />
         ))}
-      </div>
 
-      {hasNextPage && (
-        <button
-          className='button load-more-button'
-          onClick={() => fetchNextPage()}
-          disabled={isFetchingNextPage}
-        >
-          {isFetchingNextPage ? 'Loading...' : 'Load more'}
-        </button>
-      )}
+      </div>
+      
+      <button
+        className='button load-more-button'
+        onClick={() => fetchNextPage()}
+        disabled={isFetchingNextPage || !hasNextPage}
+      >
+        {isFetchingNextPage ? 'Loading...' : 'Load more'}
+      </button>
     </>
   );
 };
