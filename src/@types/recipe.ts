@@ -1,0 +1,16 @@
+export type RecipeResponse = {
+    id: number;
+    title: string;
+    imageUrl: string;
+    readyInMinutes: number;
+    servings: number;
+}
+
+export type PagedRecipesResponse = {
+    recipes: RecipeResponse[];
+    offset: number;
+    pageSize: number;
+    totalResults: number;
+    nextOffset: number;
+    hasMore: boolean;
+}

@@ -49,7 +49,7 @@ function ReusableBlur(props: Props) {
             document.removeEventListener('keydown', handleKeyDown);
             document.body.style.overflow = '';
         }
-    }, [isOpen, onclose]);
+    }, [isOpen]);
 
   return (
     <>

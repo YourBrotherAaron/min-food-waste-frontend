@@ -2,15 +2,7 @@ import React from 'react'
 
 import { FaRegClock } from "react-icons/fa";
 import { Link } from 'react-router-dom'
-
-type RecipeResponse = {
-    id: number
-    title: string
-    imageUrl: string
-    readyInMinutes: number
-    servings: number
-    ingredients: string[]
-}
+import type { RecipeResponse } from '../../@types/recipe';
 
 type props = {
     recipe: RecipeResponse
