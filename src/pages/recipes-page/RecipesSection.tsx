@@ -1,8 +1,12 @@
 import RecipeContainer from './RecipeContainer'
 import { useRecipes } from '../../hooks/useRecipes';
+import { data } from 'react-router-dom';
+import { useState } from 'react';
 
 const RecipesSection = () => {
-  const {data: recipeResponse, isLoading, isError, error } = useRecipes();
+  const [offset, setOffset] = useState(0);
+
+  const {data: recipeResponse, isLoading, isError, error, isPending, isPlaceholderData  } = useRecipes(offset);
 
   if (isLoading) {
     return <div>Loading...</div>;
@@ -23,6 +27,14 @@ const RecipesSection = () => {
         <RecipeContainer key={recipe.id} recipe={recipe} />
         ))}
       </div>
+
+      {recipeResponse.hasMore &&(
+        <button 
+          className='button load-more-button'
+          onClick={() => setOffset((old) => Math.max(old + recipeResponse.pageSize, 0))}
+          disabled={isPlaceholderData || !recipeResponse?.hasMore}
+        >Load more</button>
+      )}
     </>
   );
 };

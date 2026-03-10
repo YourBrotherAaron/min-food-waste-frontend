@@ -6,12 +6,20 @@
     align-items: center;
 }
 
+/* Recipe Section */
 .recipe-section {
     margin-top: 50px;
 
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 25px 20px;
+}
+
+.load-more-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+
+    border-radius: 5px;
 }
 
 /* Recipe Container */
