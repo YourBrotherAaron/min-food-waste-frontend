@@ -1,9 +1,6 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 
-type Props = {}
-
-function SignUpForm({}: Props) {
+function SignUpForm() {
   return (
     <div className='form'>
         <p className='title'>Register now!</p>

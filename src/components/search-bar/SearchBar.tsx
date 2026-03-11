@@ -1,10 +1,6 @@
-import React from 'react'
-
 import './SearchBar.css'
 
-type Props = {}
-
-function SearchBar({}: Props) {
+function SearchBar() {
   return (
     <div className='search-bar'>
     

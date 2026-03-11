@@ -1,13 +1,9 @@
-import React from 'react'
-
 import SearchBar from '../../components/search-bar/SearchBar'
 import RecipesSection from './RecipesSection'
 
 import './RecipesPage.css'
 
-type Props = {}
-
-function RecipesPage({}: Props) {
+function RecipesPage() {
   return (
     <div className='recipes-page'>
       <SearchBar/>

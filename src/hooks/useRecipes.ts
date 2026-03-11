@@ -1,4 +1,4 @@
-import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchRecipes } from "../api/services/recipeService"
 import type { PagedRecipesResponse } from "../@types/recipe";
 

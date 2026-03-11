@@ -1,5 +1,3 @@
-import React from 'react'
-
 import './NavBar.css'
 
 import { NavLink } from 'react-router-dom'
@@ -7,9 +5,7 @@ import { MdAccountCircle } from "react-icons/md";
 import ReusableDropdown from '../reusable-dropdown/ReusableDropdown';
 import ProfilePopup from '../profile-popup/ProfilePopup';
 
-type Props = {}
-
-function header({}: Props) {
+function header() {
   return (
     <div className='header'>
       <div className='header-container'>

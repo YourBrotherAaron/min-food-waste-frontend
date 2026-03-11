@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { FaRegClock } from "react-icons/fa";
 import { Link } from 'react-router-dom'
 import type { RecipeResponse } from '../../@types/recipe';

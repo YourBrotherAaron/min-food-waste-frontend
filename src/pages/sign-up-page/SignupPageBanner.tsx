@@ -1,8 +1,5 @@
-import React from 'react'
 
-type Props = {}
-
-function SignupPageBanner({}: Props) {
+function SignupPageBanner() {
   return (
     <div className='sing-up-page-banner'>
         <p className='title'>Add a picture here idk</p>

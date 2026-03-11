@@ -4,9 +4,7 @@ import { Link } from 'react-router-dom'
 
 import './HomePage.css'
 
-type Props = {}
-
-function HomePage({}: Props): React.ReactNode {
+function HomePage(): React.ReactNode {
   return (
     <>
       <div className='Home-Banner'>
