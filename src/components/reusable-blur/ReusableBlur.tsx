@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+// import { type ReactNode, useEffect, useRef, useState } from "react"
+import { type ReactNode, useEffect, useState } from "react";
 
 import './ReusableBlur.css'
 
@@ -14,7 +15,7 @@ function ReusableBlur(props: Props) {
     } = props;
 
     const [isOpen, setIsOpen] = useState(false);
-    const blurRef = useRef<HTMLHtmlElement>(null);
+    // const blurRef = useRef<HTMLHtmlElement>(null);
 
     function openBlur(){
         setIsOpen(true);

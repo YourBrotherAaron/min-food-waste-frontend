@@ -1,6 +1,7 @@
 /* Trigger can be styled as needed, this is just a placeholder */
 .reusable-blur-trigger {
     display: inline-block; /* Or block, depending on layout */
+    text-align: left;
     cursor: pointer;
   }
   

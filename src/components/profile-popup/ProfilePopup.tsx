@@ -1,8 +1,5 @@
-import React from 'react'
 
-type Props = {}
-
-function ProfilePopup({}: Props) {
+function ProfilePopup() {
   return (
     <div>profile-popup</div>
   )
