@@ -14,7 +14,22 @@ import { Route, Routes } from 'react-router-dom'
 // Source
 // https://medium.com/@mayank2803sharma/react-query-vs-useeffect-understanding-the-differences-d7ad480a0bab
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 20,
+      refetchOnWindowFocus: false
+    }
+  }
+});
+// This code is only for TypeScript
+declare global {
+  interface Window {
+    __TANSTACK_QUERY_CLIENT__:
+      import("@tanstack/query-core").QueryClient;
+  }
+}
+window.__TANSTACK_QUERY_CLIENT__ = queryClient;
 
 function App() {
   return (
