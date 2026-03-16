@@ -16,55 +16,21 @@ function RecipePreview({ recipe }: props) {
         <p className="title">{recipe.title}</p>
         <div className="info-stats">
           <div className="stat-section">
-            <p className="stat-title">Cooking time</p>
-            <p>60</p>
+            <p className="stat-title">Ready in minutes</p>
+            <p>{recipe.readyInMinutes}</p>
           </div>
           <div className="stat-section">
-            <p className="stat-title">Prep time</p>
-            <p>400</p>
-          </div>
-          <div className="stat-section">
-            <p className="stat-title">Calories</p>
-            <p>1300</p>
+            <p className="stat-title">Healthscore</p>
+            <p>{recipe.healthScore}</p>
           </div>
           <div className="stat-section">
             <p className="stat-title">Servings</p>
-            <p>6</p>
+            <p>{recipe.servings}</p>
           </div>
         </div>
         <div>
           <p className="title">Description</p>
-          <p>BOMBOCLAAT DESCRIPTION</p>
-        </div>
-
-        <div>
-          <p className="title">Ingredients</p>
-          <div className="modal-ingredients-section">
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-            <p>INGREDIENTS</p>
-          </div>
-        </div>
-
-        <div>
-          <p className="title">Instructions</p>
-          <div className="modal-ingredients-section">
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-            <p>INSTRUCTIONS</p>
-          </div>
+          <p>{recipe.summary}</p>
         </div>
       </div>
     </div>
