@@ -5,10 +5,20 @@ import ReusableBlur from "../../components/reusable-blur/ReusableBlur";
 import RecipeInfo from "./RecipePreview";
 
 type props = {
-    recipe: RecipeResponse
+    recipe: RecipeResponse;
+    selectable?: boolean;
+    isSelected?: boolean;
+    onToggleSelect?: (recipe: RecipeResponse) => void;
+    disableSelection?: (boolean);
 }
 
-function RecipeContainer({ recipe }: props) {
+function RecipeContainer({ 
+    recipe,
+    selectable = false,
+    isSelected = false,
+    onToggleSelect,
+    disableSelection = false
+}: props) {
   return (
     <div className='recipe-container'>
         <img
@@ -32,6 +42,16 @@ function RecipeContainer({ recipe }: props) {
                 <p>{recipe.servings} servings</p>
             </div>
         </div>
+        {selectable && (
+            <button
+                type="button"
+                className="button recipe-selection-button"
+                onClick={() => onToggleSelect?.(recipe)}
+                disabled={disableSelection}
+            >
+                {isSelected ? "remove" : "select"}
+            </button>
+        )}
     </div>
   )
 }
