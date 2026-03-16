@@ -10,6 +10,7 @@ import RecipesPage from './pages/recipes-page/RecipesPage'
 import './App.css'
 import './common.css'
 import { Route, Routes } from 'react-router-dom'
+import PromisesLecture from './pages/test-page-School/PromisesLecture'
 
 // Source
 // https://medium.com/@mayank2803sharma/react-query-vs-useeffect-understanding-the-differences-d7ad480a0bab
@@ -41,6 +42,9 @@ function App() {
             <Route path='/' element={<HomePage/>}/>
             <Route path='/signup' element={<SignUpPage/>}/>
             <Route path='/load-recipes' element={<RecipesPage/>}/>
+
+            // Test page for learning
+            <Route path='/test-promises' element={<PromisesLecture/>}/>
           </Routes>
         </div>
       </QueryClientProvider>

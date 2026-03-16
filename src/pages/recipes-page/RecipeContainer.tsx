@@ -2,7 +2,7 @@ import { FaRegClock } from "react-icons/fa";
 import { Link } from 'react-router-dom'
 import type { RecipeResponse } from '../../@types/recipe';
 import ReusableBlur from "../../components/reusable-blur/ReusableBlur";
-import RecipeInfo from "./RecipeInfo";
+import RecipeInfo from "./RecipePreview";
 
 type props = {
     recipe: RecipeResponse
@@ -21,7 +21,7 @@ function RecipeContainer({ recipe }: props) {
             <ReusableBlur
                 trigger={<Link to="#" className='link recipe-link recipe-title'>{recipe.title}</Link>}
                 >
-                    <RecipeInfo/>
+                    <RecipeInfo recipe={recipe}/>
             </ReusableBlur>
             
             <div className='cooking-info'>
