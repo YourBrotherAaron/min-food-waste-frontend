@@ -25,4 +25,11 @@
     padding: 10px;
 
     border-radius: 10px;
+
+    text-decoration: none;
+}
+
+.signup-form-title {
+    font-weight: 650;
+    font-size: 1.8rem;
 }

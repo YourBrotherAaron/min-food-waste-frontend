@@ -4,21 +4,21 @@ function footer() {
   return (
     <div className='footer'>
         <div className='footer-section'>
-            <p className='footer-title'>Minimize food waste</p>
+            <p className='footer-title heading'>Foodie planner</p>
             <p>Helping households discover recipes, plan meals, and reduce food waste in a simple and practical way.</p>
         </div>
 
         <div className='footer-section'>
-            <p className='footer-title'>Contact</p>
+            <p className='footer-title heading'>Contact</p>
             <ul>
-                <li>info@email.com</li>
-                <li>+31 6 12 34 56 78</li>
-                <li>Your mother's house</li>
+                <li>contact@foodieplanner.net</li>
+                <li>+31 6 12345678</li>
+                <li>Rachelsmolen 1, 5612 MA, Eindhoven</li>
             </ul>
         </div>
 
         <div className='footer-section'>
-            <p className='footer-title'>More</p>
+            <p className='footer-title heading'>More</p>
             <ul>
                 <li>Privacy policy</li>
                 <li>Terms of service</li>

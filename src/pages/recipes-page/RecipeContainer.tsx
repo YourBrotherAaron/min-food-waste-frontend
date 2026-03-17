@@ -29,7 +29,7 @@ function RecipeContainer({
 
         <div className='recipe-info'>
             <ReusableBlur
-                trigger={<Link to="#" className='link recipe-link recipe-title'>{recipe.title}</Link>}
+                trigger={<Link to="#" className='link recipe-link recipe-title heading'>{recipe.title}</Link>}
                 >
                     <RecipeInfo recipe={recipe}/>
             </ReusableBlur>
