@@ -1,5 +1,4 @@
 import SignUpForm from './SignUpForm'
-import SignupPageBanner from './SignupPageBanner'
 
 import './SignUpPage.css'
 
@@ -8,7 +7,10 @@ function SignUpPage() {
   return (
     <div className='signup-page'>
         <SignUpForm/>
-        <SignupPageBanner/>
+
+      <div className='sing-up-page-banner'>
+        <p>Add a picture here idk</p>
+      </div>
     </div>
   )
 }
