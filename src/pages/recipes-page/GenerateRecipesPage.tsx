@@ -58,7 +58,7 @@ function GenerateRecipesPage() {
           <div className='selecter-recipes-panel-content'>
             <div className="selected-recipe-list">
               {selectedRecipes.map((recipe) => (
-                <div className="selected-recipe-list-item">
+                <div key={recipe.id} className="selected-recipe-list-item">
                   <p className="list-item-text">{recipe.title}</p>
                   <button
                     type='button'
