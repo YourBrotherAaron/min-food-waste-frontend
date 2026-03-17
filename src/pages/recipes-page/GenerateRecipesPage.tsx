@@ -39,7 +39,7 @@ function GenerateRecipesPage() {
       <SearchBar />
 
       <div className='selected-recipes-panel'>
-        <div className='selecter-recipes-panel-header'>
+        <div className='selected-recipes-panel-header'>
           <button
             onClick={handlePanelOpen}
             className="icon-button"
@@ -55,7 +55,7 @@ function GenerateRecipesPage() {
 
         {panelOpen && selectedRecipes.length > 0 && (
           <>
-          <div className='selecter-recipes-panel-content'>
+          <div className='selected-recipes-panel-content'>
             <div className="selected-recipe-list">
               {selectedRecipes.map((recipe) => (
                 <div key={recipe.id} className="selected-recipe-list-item">
