@@ -12,7 +12,7 @@ function GenerateRecipesPage() {
     const [selectedRecipes, setSelectedRecipes] = useState<RecipeResponse[]>([]);
     const maxSelectableRecipes = 7;
 
-    const [panelOpen, setPanelOpen] = useState<boolean>(false);
+    const [panelOpen, setPanelOpen] = useState<boolean>(true);
 
     function handleToggleSelect(recipe: RecipeResponse) {
         setSelectedRecipes((current) => {
