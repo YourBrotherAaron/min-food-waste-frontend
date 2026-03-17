@@ -8,6 +8,8 @@
 }
 
 .generate-recipes-button {
+    text-decoration: none;
+
     display: block;
     width: fit-content;
 

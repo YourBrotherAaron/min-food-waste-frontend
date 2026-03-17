@@ -10,12 +10,12 @@
 .button {
     font-size: 1.2rem;
 
-    background-color: rgb(0, 0, 0);
+    background-color: #516A4E;
     color: white;
 }
 
 .button:hover {
-    background: rgb(52, 52, 52);
+    background: #6c8d68;
     cursor: pointer;
 }
 
@@ -37,4 +37,14 @@
     border-radius: 10px;
     
     font-size: 1rem;
+}
+
+.icon-button {
+    background-color: inherit;
+    border: none;
+    padding: 0px;
+}
+
+.icon-button:hover {
+    cursor: pointer;
 }

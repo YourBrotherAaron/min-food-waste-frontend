@@ -5,8 +5,8 @@
 }
 
 .header-container {
-    background-color: rgb(235, 235, 235);
-    border: 2px solid black;
+    background-color: #F6E5D6;
+    border: 2px solid rgb(184, 184, 184);
     border-radius: 8px;
     min-height: 72px;
     

@@ -9,7 +9,7 @@ type props = {
     selectable?: boolean;
     isSelected?: boolean;
     onToggleSelect?: (recipe: RecipeResponse) => void;
-    disableSelection?: (boolean);
+    disableSelection?: boolean;
 }
 
 function RecipeContainer({ 
@@ -42,10 +42,11 @@ function RecipeContainer({
                 <p>{recipe.servings} servings</p>
             </div>
         </div>
+
         {selectable && (
             <button
                 type="button"
-                className="button recipe-selection-button"
+                className={`recipe-selection-button ${isSelected ? "remove" : "add"}`}
                 onClick={() => onToggleSelect?.(recipe)}
                 disabled={disableSelection}
             >

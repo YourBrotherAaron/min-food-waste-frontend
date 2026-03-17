@@ -11,7 +11,7 @@ function HomePage(): React.ReactNode {
       </div>
 
       <div>
-        <Link className='generate-recipes-button button link' to="/make-weekplan">Make weekplan</Link>
+        <Link className='generate-recipes-button button' to="/make-weekplan">Make weekplan</Link>
         <div className='sign-up-link'>
           <p>Or</p>
           <Link className='emphasis-text link' to="/signup">sign up</Link>

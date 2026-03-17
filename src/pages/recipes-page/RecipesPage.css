@@ -87,6 +87,36 @@
     gap: 10px;
 }
 
+.recipe-selection-button {
+    font-size: 1.2rem;
+    color: white;
+
+    border-radius: 5px;
+    border: none;
+
+    padding: 3px;
+}
+
+.recipe-selection-button {
+    cursor: pointer;
+}
+
+.recipe-selection-button.add {
+    background-color: #516A4E;
+}
+
+.recipe-selection-button.add:hover {
+    background-color: #6c8d68;
+}
+
+.recipe-selection-button.remove {
+    background-color: #DB812D;
+}
+
+.recipe-selection-button.remove:hover {
+    background-color: #f19c4d;
+}
+
 /* #endregion */
 
 /* #region Recipe Preview Modal */
@@ -130,5 +160,101 @@
 .modal-ingredients-section {
     display: grid;
     grid-template-columns: repeat(2, auto);
+}
+/* #endregion */
+
+/* #region Selecter recipes panel */
+.selected-recipes-panel {
+    gap: 10px;
+    text-align: left;
+
+    border-radius: 5px;
+
+    padding: 5px 8px;
+    width: 350px;
+    background-color: #F6E5D6;
+    color: #516A4E;
+    font-weight: 600;
+
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    top: auto;
+}
+
+.selecter-recipes-panel-header {
+    display: flex;
+    gap: 10px;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.selecter-recipes-panel-content {
+    border-bottom: 1px solid black;
+    border-top: 1px solid black;
+
+    padding: 10px 0px;
+}
+
+.selected-recipe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.selected-recipe-list-item {
+    display: flex;
+    justify-content: space-between;
+
+    line-clamp: 1;
+}
+
+.list-item-text {
+    display: -webkit-box;
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn-remove {
+    padding: 5px 8px;
+
+    background-color: #E2724F;
+    color: white;
+
+    font-weight: 700;
+
+    border: 1px solid #e25a30;
+    border-radius: 5px;
+}
+
+.btn-remove:hover {
+    background-color: #f5997d;
+    cursor: pointer;
+}
+
+.selecter-recipes-panel-generate-button {
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.generate-weekplan-button {
+    background-color: #516A4E;
+    color: white;
+
+    font-size: 1.2rem;
+    font-weight: 500;
+
+    padding: 5px 8px;
+    border: 1px solid #334432;
+    border-radius: 5px;
+}
+
+.generate-weekplan-button:hover {
+    background-color: #6c8d68;
+    cursor: pointer;
 }
 /* #endregion */
