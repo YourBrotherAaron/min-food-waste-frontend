@@ -3,6 +3,7 @@ import { QueryClient } from '@tanstack/react-query'
 import { QueryClientProvider } from '@tanstack/react-query'
 
 import Header from './components/nav-bar/NavBar'
+import Footer from './components/footer/footer'
 import HomePage from './pages/home-page/HomePage'
 import SignUpPage from './pages/sign-up-page/SignUpPage'
 import RecipesPage from './pages/recipes-page/RecipesPage'
@@ -36,14 +37,19 @@ function App() {
   return (
     <>
       <QueryClientProvider client={queryClient}>
-        <Header/>
-        <div>
-          <Routes>
-            <Route path='/' element={<HomePage/>}/>
-            <Route path='/signup' element={<SignUpPage/>}/>
-            <Route path='/load-recipes' element={<RecipesPage/>}/>
-            <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
-          </Routes>
+        <div className='app-layout'>
+          <Header/>
+          
+          <div className='main-content'>
+            <Routes>
+              <Route path='/' element={<HomePage/>}/>
+              <Route path='/signup' element={<SignUpPage/>}/>
+              <Route path='/load-recipes' element={<RecipesPage/>}/>
+              <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
+            </Routes>
+          </div>
+
+          <Footer/>
         </div>
       </QueryClientProvider>
     </>

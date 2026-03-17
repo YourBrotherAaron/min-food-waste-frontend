@@ -10,7 +10,7 @@ function header() {
     <div className='header'>
       <div className='header-container'>
         <div className='header-logo'>
-          <p><NavLink className='header-logo-text' to='/'>Minimise Food Waste</NavLink></p>
+          <p><NavLink className='header-logo-text' to='/'>Minimize Food Waste</NavLink></p>
         </div>
 
         <div className='header-nav-icon'>
