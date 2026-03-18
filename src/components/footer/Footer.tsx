@@ -1,6 +1,6 @@
 import './Footer.css'
 
-function footer() {
+function Footer() {
   return (
     <div className='footer'>
         <div className='footer-section'>
@@ -29,4 +29,4 @@ function footer() {
   )
 }
 
-export default footer
+export default Footer

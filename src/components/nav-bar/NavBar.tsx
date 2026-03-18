@@ -3,9 +3,9 @@ import './NavBar.css'
 import { NavLink } from 'react-router-dom'
 import { MdAccountCircle } from "react-icons/md";
 import ReusableDropdown from '../reusable-dropdown/ReusableDropdown';
-import ProfilePopup from '../profile-popup/ProfilePopup';
+import ProfilePopup from './profile-popup/ProfilePopup';
 
-function header() {
+function Header() {
   return (
     <div className='header'>
       <div className='header-container'>
@@ -16,9 +16,9 @@ function header() {
         <div className='header-nav-icon'>
           <div className='header-nav'>
             <p><NavLink className='nav-link link' to='/'>Home</NavLink></p>
-            <p><NavLink className='nav-link link' to='/load-recipes'>Browse recipe's</NavLink></p>
-            <p><NavLink className='nav-link link' to='/'>My recipe's</NavLink></p>
-            <p><NavLink className='nav-link link' to='/'>This week</NavLink></p>
+            <p><NavLink className='nav-link link' to='/load-recipes'>Browse recipes</NavLink></p>
+            <p><NavLink className='nav-link link' to='/'>My favorites</NavLink></p>
+            <p><NavLink className='nav-link link' to='/'>My weeks</NavLink></p>
             <p><NavLink className='nav-link link' to='/'>Settings</NavLink></p>
           </div>
 
@@ -39,4 +39,4 @@ function header() {
   )
 }
 
-export default header
+export default Header

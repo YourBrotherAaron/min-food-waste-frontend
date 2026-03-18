@@ -1,19 +1,13 @@
 import RecipeContainer from "./RecipeContainer";
 import { useRecipes } from "../../hooks/useRecipes";
-import type { RecipeResponse } from "../../@types/recipe";
 
 type Props = {
   selectable?: boolean;
-  selectedRecipeIds?: number[];
-  onToggleSelect?: (recipe: RecipeResponse) => void;
-  maxSelected?: number;
 };
 
+// TODO: Read up on how to use the provided data from Tanstack, because hasNexPage doesnt work currently
 function RecipesSection({
   selectable = false,
-  selectedRecipeIds = [],
-  onToggleSelect,
-  maxSelected = 7,
 }: Props) {
   const {
     data: recipeResponse,
@@ -35,20 +29,11 @@ function RecipesSection({
     <>
       <div className="recipe-section">
         {allRecipes.map((recipe) => {
-          const isSelected = selectedRecipeIds.includes(recipe.id);
-          const disableSelection =
-            selectable &&
-            !isSelected &&
-            selectedRecipeIds.length >= maxSelected;
-
           return (
             <RecipeContainer
               key={recipe.id}
               recipe={recipe}
               selectable={selectable}
-              isSelected={isSelected}
-              onToggleSelect={onToggleSelect}
-              disableSelection={disableSelection}
             />
           );
         })}

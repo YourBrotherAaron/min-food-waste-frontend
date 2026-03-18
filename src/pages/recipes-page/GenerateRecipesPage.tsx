@@ -1,50 +1,27 @@
 import { FaAngleUp } from "react-icons/fa";
 import { FaAngleDown } from "react-icons/fa";
 
-import { useNavigate } from "react-router-dom";
-
-
 import { useState } from 'react'
-import './RecipesPage.css'
-import type { RecipeResponse } from '../../@types/recipe'
+import { Link } from "react-router-dom";
+
+
+import { useWeekPlanStore } from "../../stores/weekPlanStore";
+
 import RecipesSection from './RecipesSection';
 import SearchBar from '../../components/search-bar/SearchBar';
 
-function GenerateRecipesPage() {
-    const [selectedRecipes, setSelectedRecipes] = useState<RecipeResponse[]>([]);
-    const maxSelectableRecipes = 7;
+import './RecipesPage.css'
 
+function GenerateRecipesPage() {
     const [panelOpen, setPanelOpen] = useState<boolean>(true);
 
-    function handleToggleSelect(recipe: RecipeResponse) {
-        setSelectedRecipes((current) => {
-            const alreadySelected = current.some((r) => r.id === recipe.id);
-
-            if (alreadySelected) {
-                return current.filter((r) => r.id !== recipe.id);
-            }
-
-            if (current.length >= 7) {
-                return current;
-            }
-
-            return [...current, recipe];
-        });
-    }
+    const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
+    const maxSelectableRecipes = useWeekPlanStore((state) => state.maxSelectableRecipes);
+    const removeRecipe = useWeekPlanStore((state) => state.removeRecipe);
 
     function handlePanelOpen(){
       setPanelOpen(!panelOpen)
     }
-
-    function handleMakeWeekPlan(){
-      const recipeIds = selectedRecipes.map((recipe) => recipe.id.toString())
-
-      navigate('/grocery-overview', {
-        state: { recipeIds }
-      })
-    }
-
-    const navigate = useNavigate();
 
   return (
     <div className="recipes-page">
@@ -75,7 +52,7 @@ function GenerateRecipesPage() {
                   <button
                     type='button'
                     className='btn-remove'
-                    onClick={() => handleToggleSelect(recipe)}
+                    onClick={() => removeRecipe(recipe.id)}
                   >
                     remove
                   </button>
@@ -84,13 +61,13 @@ function GenerateRecipesPage() {
             </div>
           </div>
 
-          <div className='selecter-recipes-panel-generate-button'>
-            <button
+          <div className='selected-recipes-panel-generate-button'>
+            <Link
+              to='/grocery-overview'
               className="generate-weekplan-button"
-              onClick={handleMakeWeekPlan}
             >
               Make weekplan
-            </button>
+            </Link>
           </div>
           </>
         )}
@@ -98,9 +75,6 @@ function GenerateRecipesPage() {
 
       <RecipesSection
         selectable={true}
-        selectedRecipeIds={selectedRecipes.map((recipe) => recipe.id)}
-        onToggleSelect={handleToggleSelect}
-        maxSelected={maxSelectableRecipes}
       />
     </div>
   )

@@ -1,22 +1,19 @@
-import { useLocation, Navigate } from "react-router-dom"
+import { Link, Navigate } from "react-router-dom";
+import { useWeekPlanStore } from "../../stores/weekPlanStore";
 
-type locationState = {
-    recipeIds: string[],
-}
+import './GroceryOverviewPage.css'
 
 function GroceryOverviewPage() {
-    const location = useLocation();
-    const state = location.state as locationState | null;
+    const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
+    const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id)
 
-    if (!state || !state.recipeIds || state.recipeIds.length === 0){
-        return <Navigate to='/make-weekplan' replace/>
+    if (selectedRecipeIds.length === 0){
+        return <Navigate to='/make-weekplan'></Navigate>
     }
 
-    const { recipeIds } = state;
-
   return (
-    <div>
-        <p>recipe ids: {recipeIds.join(', ')}</p>
+    <div className="grocery-overview-page">
+        <p>recipe ids: {selectedRecipeIds.join(', ')}</p>
     </div>
   )
 }

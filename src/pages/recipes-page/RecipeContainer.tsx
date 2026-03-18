@@ -1,24 +1,35 @@
 import { FaRegClock } from "react-icons/fa";
+
 import { Link } from 'react-router-dom'
+
 import type { RecipeResponse } from '../../@types/recipe';
+import { useWeekPlanStore } from "../../stores/weekPlanStore";
+
 import ReusableBlur from "../../components/reusable-blur/ReusableBlur";
 import RecipeInfo from "./RecipePreview";
 
 type props = {
     recipe: RecipeResponse;
     selectable?: boolean;
-    isSelected?: boolean;
-    onToggleSelect?: (recipe: RecipeResponse) => void;
-    disableSelection?: boolean;
 }
 
 function RecipeContainer({ 
     recipe,
     selectable = false,
-    isSelected = false,
-    onToggleSelect,
-    disableSelection = false
 }: props) {
+    const isSelected = useWeekPlanStore((state) => state.isSelected)
+    const addRecipe = useWeekPlanStore((state) => state.addRecipe)
+    const removeRecipe = useWeekPlanStore((state) => state.removeRecipe)
+
+    function onToggleSelect() {
+        if (isSelected(recipe.id)){
+            removeRecipe(recipe.id);
+        }
+        else {
+            addRecipe(recipe);
+        }
+    }
+
   return (
     <div className='recipe-container'>
         <img
@@ -46,11 +57,10 @@ function RecipeContainer({
         {selectable && (
             <button
                 type="button"
-                className={`recipe-selection-button ${isSelected ? "remove" : "add"}`}
-                onClick={() => onToggleSelect?.(recipe)}
-                disabled={disableSelection}
+                className={`recipe-selection-button ${isSelected(recipe.id) ? "remove" : "add"}`}
+                onClick={onToggleSelect}
             >
-                {isSelected ? "remove" : "select"}
+                {isSelected(recipe.id) ? "remove" : "select"}
             </button>
         )}
     </div>

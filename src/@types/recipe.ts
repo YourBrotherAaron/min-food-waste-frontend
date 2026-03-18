@@ -4,7 +4,7 @@ export type RecipeResponse = {
     imageUrl: string;
     readyInMinutes: number;
     servings: number;
-    summary: number;
+    summary: string;
     healthScore: number;
 }
 
