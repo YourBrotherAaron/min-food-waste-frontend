@@ -1,6 +1,8 @@
 import { FaAngleUp } from "react-icons/fa";
 import { FaAngleDown } from "react-icons/fa";
 
+import { useNavigate } from "react-router-dom";
+
 
 import { useState } from 'react'
 import './RecipesPage.css'
@@ -33,6 +35,16 @@ function GenerateRecipesPage() {
     function handlePanelOpen(){
       setPanelOpen(!panelOpen)
     }
+
+    function handleMakeWeekPlan(){
+      const recipeIds = selectedRecipes.map((recipe) => recipe.id.toString())
+
+      navigate('/grocery-overview', {
+        state: { recipeIds }
+      })
+    }
+
+    const navigate = useNavigate();
 
   return (
     <div className="recipes-page">
@@ -75,6 +87,7 @@ function GenerateRecipesPage() {
           <div className='selecter-recipes-panel-generate-button'>
             <button
               className="generate-weekplan-button"
+              onClick={handleMakeWeekPlan}
             >
               Make weekplan
             </button>

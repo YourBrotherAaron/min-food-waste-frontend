@@ -16,3 +16,11 @@ export type PagedRecipesResponse = {
     nextOffset: number;
     hasMore: boolean;
 }
+
+export type BulkDetailerRecipesResponse = {
+    
+}
+
+export type DetailedRecipeResponse = {
+
+}
