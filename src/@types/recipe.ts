@@ -1,3 +1,6 @@
+import type { IngredientResponse } from "./Ingredient";
+import type { InstructionResponse } from "./Instruction";
+
 export type RecipeResponse = {
     id: number;
     title: string;
@@ -17,10 +20,13 @@ export type PagedRecipesResponse = {
     hasMore: boolean;
 }
 
-export type BulkDetailerRecipesResponse = {
-    
-}
-
 export type DetailedRecipeResponse = {
-
+    id: number;
+    imageUrl: string;
+    title: string;
+    readyInMinutes: number;
+    servings: number;
+    summary: string;
+    instructions: InstructionResponse[];
+    ingredients: IngredientResponse[];
 }

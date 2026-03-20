@@ -1,7 +1,7 @@
 import { create } from "zustand"
 import type { RecipeResponse } from "../@types/recipe";
 
-
+// Blueprint
 type WeekPlanStore = {
   selectedRecipes: RecipeResponse[];
   maxSelectableRecipes: number;
