@@ -1,3 +1,26 @@
 .grocery-overview-page {
     margin: 150px;
 }
+
+.grocery-page-title {
+    font-size: 34px;
+    font-weight: 500;
+
+    color: #516A4E;
+
+    margin-bottom: 40px;
+}
+
+.ingredient-count {
+    padding: 10px 25px;
+
+    border: 2px solid  #D3D5CF;
+    border-radius: 5px;
+
+    text-align: left;
+    font-size: 30px;
+    font-weight: 500;
+
+    color: #516A4E;
+    background-color: #EDEEE8;
+}
