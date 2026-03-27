@@ -1,0 +1,22 @@
+.text-field {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+
+    margin-bottom: 20px;
+}
+
+.input-field {
+    padding: 12px 8px;
+    width: 350px;
+
+    border: rgb(144, 144, 144) solid 1px;
+    border-radius: 10px;
+    
+    font-size: 1rem;
+}
+
+.error-message {
+    color: red;
+    /* font-size: 20px; */
+}
