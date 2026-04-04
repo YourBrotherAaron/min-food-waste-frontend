@@ -1,10 +1,21 @@
-.signup-page {
+.auth-page {
     margin-top: 200px;
 
     display: flex;
     justify-content: center;
 
     gap: 100px;
+}
+
+.auth-page-banner {
+    background-color: black;
+    color: white;
+    width: 50%;
+}
+
+.form-title {
+    font-weight: 650;
+    font-size: 1.8rem;
 }
 
 .form-container {
@@ -14,21 +25,10 @@
     flex-direction: column;
 }
 
-.sing-up-page-banner {
-    background-color: black;
-    color: white;
-    width: 50%;
-}
-
-.login-button {
+.form-submit {
     padding: 10px;
 
     border-radius: 10px;
 
     text-decoration: none;
-}
-
-.signup-form-title {
-    font-weight: 650;
-    font-size: 1.8rem;
 }

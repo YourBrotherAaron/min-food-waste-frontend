@@ -1,14 +1,15 @@
-// import { useState } from 'react'
 import { QueryClient } from '@tanstack/react-query'
 import { QueryClientProvider } from '@tanstack/react-query'
 
 import Header from './components/nav-bar/NavBar'
 import Footer from './components/footer/Footer'
 import HomePage from './pages/home-page/HomePage'
-import SignUpPage from './pages/sign-up-page/SignUpPage'
+import AuthPage from './pages/auth-pages/AuthPage'
 import RecipesPage from './pages/recipes-page/RecipesPage'
 import GenerateRecipesPage from './pages/recipes-page/GenerateRecipesPage'
 import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPage'
+import MealPlan from './pages/mealplan-page/week-plan/MealPlan'
+import ProtectedRoute from './components/protected-route/ProtectedRoute'
 
 import './App.css'
 import './common.css'
@@ -25,7 +26,7 @@ const queryClient = new QueryClient({
     }
   }
 });
-// This code is only for TypeScript
+
 declare global {
   interface Window {
     __TANSTACK_QUERY_CLIENT__:
@@ -44,10 +45,14 @@ function App() {
           <div className='main-content'>
             <Routes>
               <Route path='/' element={<HomePage/>}/>
-              <Route path='/signup' element={<SignUpPage/>}/>
+              <Route path='/auth' element={<AuthPage/>}/>
               <Route path='/load-recipes' element={<RecipesPage/>}/>
-              <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
-              <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
+
+              <Route element={<ProtectedRoute/>}>
+                <Route path='/meal-plan' element={<MealPlan/>}/>
+                <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
+                <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
+              </Route>
             </Routes>
           </div>
 

@@ -63,7 +63,7 @@ function GenerateRecipesPage() {
 
           <div className='selected-recipes-panel-generate-button'>
             <Link
-              to='/grocery-overview'
+              to='/meal-plan'
               className="generate-weekplan-button"
             >
               Make weekplan

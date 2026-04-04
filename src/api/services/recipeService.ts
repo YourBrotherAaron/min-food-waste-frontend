@@ -1,11 +1,11 @@
-import axios from "axios";
+import { axiosClient } from "../axiosClient";
 import type { DetailedRecipeResponse, PagedRecipesResponse } from "../../@types/recipe";
 
 export const fetchRecipes = async (
     offset: number = 0
 ): Promise<PagedRecipesResponse> => {
-    const response = await axios.get<PagedRecipesResponse>(
-        'http://localhost:8080/api/recipes/load-recipes',
+    const response = await axiosClient.get<PagedRecipesResponse>(
+        '/recipes/load-recipes',
         {
             params: {
                 offset
@@ -19,8 +19,8 @@ export const fetchRecipes = async (
 export const fetchDetailedRecipes = async (
     recipes: number[]
 ): Promise<DetailedRecipeResponse[]> => {
-    const response = await axios.get<DetailedRecipeResponse[]>(
-        'http://localhost:8080/api/recipes/bulk', 
+    const response = await axiosClient.get<DetailedRecipeResponse[]>(
+        '/recipes/bulk', 
         {
             params: {
                 ids: recipes.join(",")

@@ -17,7 +17,6 @@ type AuthStore = {
 }
 
 export const useAuthStore = create<AuthStore>()(
-    // keeps the user logged in accross page refresh
     persist(
         (set, get) => ({
             user: null,

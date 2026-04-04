@@ -1,0 +1,15 @@
+import { Navigate, Outlet } from "react-router-dom"
+import { useAuthStore } from "../../stores/authStore"
+
+function ProtectedRoute() {
+    const isLoggedIn = useAuthStore((state) => state.isLoggedIn)
+
+    if (!isLoggedIn) {
+        return <Navigate to="/auth" replace/>
+    }
+    
+    // Renders nested protected route
+    return <Outlet />
+}
+
+export default ProtectedRoute
