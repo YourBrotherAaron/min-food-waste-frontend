@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom"
+import { Navigate, NavLink } from "react-router-dom"
 import { useDetailedRecipes } from "../../../hooks/useDetailedRecipes"
 import { useWeekPlanStore } from "../../../stores/weekPlanStore"
 import MealContainer from "./MealContainer"
@@ -35,7 +35,10 @@ function MealPlan() {
 
   return (
     <div className="meal-plan-page">
-      <p className="heading page-title">Your Meal Plan</p>
+      <div>
+        <p className="heading page-title">Your Meal Plan</p>
+        <NavLink className='button generate-shopping__button' to='/grocery-overview'>Show shopping list</NavLink>
+      </div>
 
       {detailedRecipes.map((recipe) => (
         <MealContainer key={recipe.id} recipe={recipe}/>
