@@ -46,9 +46,9 @@ function App() {
             <Routes>
               <Route path='/' element={<HomePage/>}/>
               <Route path='/auth' element={<AuthPage/>}/>
-              <Route path='/load-recipes' element={<RecipesPage/>}/>
 
               <Route element={<ProtectedRoute/>}>
+                <Route path='/load-recipes' element={<RecipesPage/>}/>
                 <Route path='/meal-plan' element={<MealPlan/>}/>
                 <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
                 <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
