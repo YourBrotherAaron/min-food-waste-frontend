@@ -20,7 +20,6 @@ axiosClient.interceptors.response.use(
     (error) => {
         if (error.response?.status === 401) {
             useAuthStore.getState().clearAuth();
-            window.location.href = '/auth';
         }
 
         return Promise.reject(error);
