@@ -3,7 +3,7 @@ import type { AuthResponse, SignupRequest, LoginRequest } from "../../@types/Aut
 
 export const signup = async (request: SignupRequest): Promise<AuthResponse> => {
     const response = await axiosClient.post<AuthResponse>(
-        '/auth/signup',
+        '/auth/register',
         request
     );
     return response.data;
