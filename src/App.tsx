@@ -8,7 +8,8 @@ import AuthPage from './pages/auth-pages/AuthPage'
 import RecipesPage from './pages/recipes-page/RecipesPage'
 import GenerateRecipesPage from './pages/recipes-page/GenerateRecipesPage'
 import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPage'
-import MealPlan from './pages/mealplan-page/week-plan/MealPlan'
+import MealPlan from './pages/mealplan-page/MealPlan'
+import WeekPlans from './pages/week-plans/WeekPlans'
 import ProtectedRoute from './components/protected-route/ProtectedRoute'
 
 import './App.css'
@@ -48,6 +49,7 @@ function App() {
               <Route path='/auth' element={<AuthPage/>}/>
               <Route path='/load-recipes' element={<RecipesPage/>}/>
               <Route path='/meal-plan' element={<MealPlan/>}/>
+              <Route path='/my-weeks' element={<WeekPlans/>}/>
               <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
               <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
 

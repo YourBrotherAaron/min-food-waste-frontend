@@ -1,6 +1,6 @@
 import { Navigate, NavLink } from "react-router-dom"
-import { useDetailedRecipes } from "../../../hooks/useDetailedRecipes"
-import { useWeekPlanStore } from "../../../stores/weekPlanStore"
+import { useDetailedRecipes } from "../../hooks/useDetailedRecipes"
+import { useWeekPlanStore } from "../../stores/weekPlanStore"
 import MealContainer from "./MealContainer"
 
 import './MealPlan.css'

@@ -2,7 +2,7 @@ import { FaRegClock } from "react-icons/fa";
 import { FaUserGroup } from "react-icons/fa6";
 
 
-import type { DetailedRecipeResponse } from "../../../@types/recipe"
+import type { DetailedRecipeResponse } from "../../@types/recipe"
 
 type props = {
     recipe: DetailedRecipeResponse
