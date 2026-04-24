@@ -2,10 +2,11 @@ import { FaAngleUp } from "react-icons/fa";
 import { FaAngleDown } from "react-icons/fa";
 
 import { useState } from 'react'
-import { Link } from "react-router-dom";
-
+import { useNavigate } from 'react-router-dom'
 
 import { useWeekPlanStore } from "../../stores/weekPlanStore";
+import { addMealPlanToUser } from "../../api/services/MealPlanService";
+import type { MealPlanRequest } from '../../@types/meals';
 
 import RecipesSection from './RecipesSection';
 import SearchBar from '../../components/search-bar/SearchBar';
@@ -14,13 +15,42 @@ import './RecipesPage.css'
 
 function GenerateRecipesPage() {
     const [panelOpen, setPanelOpen] = useState<boolean>(true);
+    const [isSaving, setIsSaving] = useState<boolean>(false);
+
+    const navigate = useNavigate();
 
     const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
     const maxSelectableRecipes = useWeekPlanStore((state) => state.maxSelectableRecipes);
     const removeRecipe = useWeekPlanStore((state) => state.removeRecipe);
 
     function handlePanelOpen(){
-      setPanelOpen(!panelOpen)
+		  setPanelOpen((prev) => !prev)
+    }
+
+    async function handleCreateMealPlan() {
+      if (selectedRecipes.length === 0) {
+        return;
+      }
+
+      setIsSaving(true);
+      
+      const request: MealPlanRequest = {
+        name: "My week plan",
+        meals: selectedRecipes.map((recipe) => ({
+          recipeId: recipe.id,
+          recipeName: recipe.title,
+          imageUrl: recipe.imageUrl
+        }))
+      }
+
+      try {
+        await addMealPlanToUser(request);
+        navigate("/my-weeks")
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setIsSaving(false)
+      }
     }
 
   return (
@@ -62,12 +92,14 @@ function GenerateRecipesPage() {
           </div>
 
           <div className='selected-recipes-panel-generate-button'>
-            <Link
-              to='/meal-plan'
+            <button
+              type="button"
               className="generate-weekplan-button"
+              onClick={handleCreateMealPlan}
+              disabled={isSaving}
             >
-              Make weekplan
-            </Link>
+              {isSaving ? "Saving..." : "Make weekplan"}
+            </button>
           </div>
           </>
         )}

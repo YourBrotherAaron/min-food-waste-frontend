@@ -1,4 +1,9 @@
+import { FiPlus } from "react-icons/fi";
+
 import { useMealPlans } from '../../hooks/useMealPlan'
+import MealPlanPreview from './MealPlanPreview'
+
+import './WeekPlan.css'
 
 function WeekPlans() {
     const {
@@ -17,18 +22,18 @@ function WeekPlans() {
     }
 
     return (
-        <div>
+        <div className='Weekplan-page__wrapper'>
+            <button className='create-new-weekplan__button'>
+                <FiPlus/>
+                <p>Create new</p>
+            </button>
+            <p className='page-title'>My week plans</p>
             {userMealPlans?.map((mealPlan) => (
-                <div key={mealPlan.id}>
-                    <h2>{mealPlan.name}</h2>
-                    <p>created at: {mealPlan.createdAt.toString()}</p>
-                    {mealPlan.meals.map((meal) => (
-                        <div key={meal.id}>
-                            <p>{meal.recipeName}</p>
-                            <img src={meal.imageUrl}/>
-                        </div>
-                    ))}
-                </div>
+
+                <MealPlanPreview 
+                    key={mealPlan.id} 
+                    mealPlan={mealPlan}
+                />
             ))}
         </div>
     )

@@ -1,0 +1,153 @@
+.Weekplan-page__wrapper {
+    margin-top: 150px;
+}
+
+.MealPlanPreview__wrapper {
+    text-align: left;
+
+    border: 2px solid #D3D5CF;
+    border-radius: 10px;
+
+    margin: 0px 200px 50px;
+    
+    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2), 
+                0 6px 20px 0 rgba(0, 0, 0, 0.19);
+
+    text-align: left;
+
+    display: flex;
+    overflow: hidden;
+    min-height: 220px;
+}
+
+.PreviewWrapper__information {
+    flex: 1;
+    padding: 20px;
+}
+
+.preview__sub-title {
+    display: flex;
+    gap: 5px;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(88, 88, 88);
+}
+
+.create-new-weekplan__button {
+    display: flex;
+    gap: 6px;
+
+    position: fixed;
+    inset: 140px 80px auto auto;
+    background-color: #516A4E;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 15px 25px;
+    border: 1px solid #334432;
+    border-radius: 10px;
+}
+
+.create-new-weekplan__button:hover {
+    cursor: pointer;
+    background-color: #6c8d68;
+}
+
+.preview__sub-title>p {
+    transform: translateY(-1px);
+}
+
+.preview-title__wrapper {
+    display: flex;
+    gap: 8px;
+
+    font-size: 22px;
+
+    margin: 15px 0px 5px;
+}
+
+.preview__title {
+    font-weight: 600;
+    color: #516A4E;
+}
+
+.meal-plan-images {
+    display: grid;
+    width: 340px;
+    height: 220px;
+    overflow: hidden;
+}
+
+.meal-plan-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 1 image */
+.meal-plan-images--1 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+/* 2 images */
+.meal-plan-images--2 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+}
+
+/* 3 images */
+.meal-plan-images--3 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.meal-plan-images--3 .meal-plan-image:first-child {
+    grid-row: 1 / 3;
+}
+
+.meal-info {
+    margin-top: 15px;
+
+    display: flex;
+    gap: 8px;
+}
+
+.meal-info>p {
+    transform: translateY(-2px);
+}
+
+.edit-icon {
+    background-color: #f0f0f0;
+    padding: 1px 3px;
+
+    border: none;
+    border-radius: 8px;
+}
+
+.edit-icon:hover {
+    cursor: pointer;
+    background-color: #e2e2e2;
+}
+
+.view-details__button {
+    margin-top: 10px;
+
+    display: inline-flex;
+    align-items: center;
+
+    background-color: #516A4E;
+    color: white;
+
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    padding: 10px;
+
+    border: 1px solid #334432;
+    border-radius: 10px;
+}
