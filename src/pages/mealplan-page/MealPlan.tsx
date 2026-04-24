@@ -1,14 +1,22 @@
-import { Navigate, NavLink } from "react-router-dom"
+import { Navigate, NavLink, useSearchParams } from "react-router-dom"
 import { useDetailedRecipes } from "../../hooks/useDetailedRecipes"
 import { useWeekPlanStore } from "../../stores/weekPlanStore"
 import MealContainer from "./MealContainer"
 
 import './MealPlan.css'
+import { number } from "zod"
 
 function MealPlan() {
-  // Get recipe Id's from backend instead of calling the external API
-  const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes)
-  const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id)
+  const [searchParams] = useSearchParams();
+
+  const idsParam = searchParams.get("ids");
+
+  const selectedRecipeIds = idsParam 
+  ? idsParam
+    .split(",")
+    .map((id) => Number(id))
+    .filter((id) => Number.isInteger(id) && id > 0)
+  : [];
 
   const {
     data: detailedRecipes,

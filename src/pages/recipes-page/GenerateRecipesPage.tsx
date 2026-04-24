@@ -14,102 +14,107 @@ import SearchBar from '../../components/search-bar/SearchBar';
 import './RecipesPage.css'
 
 function GenerateRecipesPage() {
-    const [panelOpen, setPanelOpen] = useState<boolean>(true);
-    const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [panelOpen, setPanelOpen] = useState<boolean>(true);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
 
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
-    const maxSelectableRecipes = useWeekPlanStore((state) => state.maxSelectableRecipes);
-    const removeRecipe = useWeekPlanStore((state) => state.removeRecipe);
+  const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
+  const maxSelectableRecipes = useWeekPlanStore((state) => state.maxSelectableRecipes);
+  const removeRecipe = useWeekPlanStore((state) => state.removeRecipe);
 
-    function handlePanelOpen(){
-		  setPanelOpen((prev) => !prev)
+  function handlePanelOpen() {
+    setPanelOpen((prev) => !prev);
+  }
+
+  async function handleCreateMealPlan() {
+    if (selectedRecipes.length === 0) {
+      return;
     }
 
-    async function handleCreateMealPlan() {
-      if (selectedRecipes.length === 0) {
-        return;
-      }
+    setIsSaving(true);
 
-      setIsSaving(true);
-      
-      const request: MealPlanRequest = {
-        name: "My week plan",
-        meals: selectedRecipes.map((recipe) => ({
-          recipeId: recipe.id,
-          recipeName: recipe.title,
-          imageUrl: recipe.imageUrl
-        }))
-      }
+    const request: MealPlanRequest = {
+      name: "My week plan",
+      meals: selectedRecipes.map((recipe) => ({
+        recipeId: recipe.id,
+        recipeName: recipe.title,
+        imageUrl: recipe.imageUrl,
+      })),
+    };
 
-      try {
-        await addMealPlanToUser(request);
-        navigate("/my-weeks")
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setIsSaving(false)
-      }
+    try {
+      await addMealPlanToUser(request);
+      navigate("/my-weeks");
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsSaving(false);
     }
+  }
+
+  function handleViewMealPlan() {
+    const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id);
+
+    if (selectedRecipeIds.length === 0) {
+      return;
+    }
+
+    navigate(`/meal-plan?ids=${selectedRecipeIds.join(",")}`);
+  }
 
   return (
     <div className="recipes-page">
       <SearchBar />
 
-      <div className='selected-recipes-panel'>
-        <div className='selected-recipes-panel-header'>
-          <button
-            onClick={handlePanelOpen}
-            className="icon-button"
-          >
-            {panelOpen ? (
-              <FaAngleDown/>
-            ) : (
-              <FaAngleUp/>  
-            )}
+      <div className="selected-recipes-panel">
+        <div className="selected-recipes-panel-header">
+          <button onClick={handlePanelOpen} className="icon-button">
+            {panelOpen ? <FaAngleDown /> : <FaAngleUp />}
           </button>
-          <p>({selectedRecipes.length}/{maxSelectableRecipes}) recipes selected</p>
+
+          <p>
+            ({selectedRecipes.length}/{maxSelectableRecipes}) recipes selected
+          </p>
         </div>
 
         {panelOpen && selectedRecipes.length > 0 && (
           <>
-          <div className='selected-recipes-panel-content'>
-            <div className="selected-recipe-list">
-              {selectedRecipes.map((recipe) => (
-                <div key={recipe.id} className="selected-recipe-list-item">
-                  <p className="list-item-text">{recipe.title}</p>
-                  <button
-                    type='button'
-                    className='btn-remove'
-                    onClick={() => removeRecipe(recipe.id)}
-                  >
-                    remove
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
+            <div className="selected-recipes-panel-content">
+              <div className="selected-recipe-list">
+                {selectedRecipes.map((recipe) => (
+                  <div key={recipe.id} className="selected-recipe-list-item">
+                    <p className="list-item-text">{recipe.title}</p>
 
-          <div className='selected-recipes-panel-generate-button'>
-            <button
-              type="button"
-              className="generate-weekplan-button"
-              onClick={handleCreateMealPlan}
-              disabled={isSaving}
-            >
-              {isSaving ? "Saving..." : "Make weekplan"}
-            </button>
-          </div>
+                    <button
+                      type="button"
+                      className="btn-remove"
+                      onClick={() => removeRecipe(recipe.id)}
+                    >
+                      remove
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="selected-recipes-panel-generate-button">
+              <button
+                type="button"
+                className="generate-weekplan-button"
+                onClick={handleViewMealPlan}
+                disabled={selectedRecipes.length === 0}
+              >
+                Make weekplan
+              </button>
+            </div>
           </>
         )}
       </div>
 
-      <RecipesSection
-        selectable={true}
-      />
+      <RecipesSection selectable={true} />
     </div>
-  )
+  );
 }
 
 export default GenerateRecipesPage

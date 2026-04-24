@@ -6,8 +6,6 @@ import { IoIosArrowForward } from "react-icons/io";
 import { GoClock } from "react-icons/go";
 import { Link } from "react-router-dom";
 
-
-
 type Props = {
   mealPlan: MealPlanResponse;
 };
@@ -23,6 +21,9 @@ function MealPlanPreview({ mealPlan }: Props) {
 
   const previewMeals = mealPlan.meals.slice(0, 3);
   const displayImages = previewMeals.map((meal) => meal.imageUrl);
+
+  const recipeIds = mealPlan.meals.map((meal) => meal.recipeId);
+  const mealPlanUrl = `/meal-plan?ids=${recipeIds.join(",")}`;
 
   return (
     <div className="MealPlanPreview__wrapper">
@@ -48,7 +49,7 @@ function MealPlanPreview({ mealPlan }: Props) {
 
           <Link
             className="view-details__button"
-            to="/meal-plan"
+            to={mealPlanUrl}
           >
             View details
             <IoIosArrowForward/>
