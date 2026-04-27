@@ -66,7 +66,7 @@ function RegisterForm() {
 						<TextField 
 							field={field} 
 							type='password' 
-							placeholder='Pasword'
+							placeholder='Password'
 						/>
 					)} 
 				</Field>

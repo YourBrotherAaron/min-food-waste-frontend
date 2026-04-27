@@ -33,3 +33,10 @@
 .icon-button:hover {
     cursor: pointer;
 }
+
+.page-title {
+    font-size: 34px;
+    font-weight: 500;
+    color: #516A4E;
+    margin-bottom: 40px;
+}

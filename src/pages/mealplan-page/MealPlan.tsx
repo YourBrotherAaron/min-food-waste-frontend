@@ -1,14 +1,20 @@
-import { Navigate } from "react-router-dom"
-import { useDetailedRecipes } from "../../../hooks/useDetailedRecipes"
-import { useWeekPlanStore } from "../../../stores/weekPlanStore"
+import { Navigate, NavLink, useSearchParams } from "react-router-dom"
+import { useDetailedRecipes } from "../../hooks/useDetailedRecipes"
 import MealContainer from "./MealContainer"
 
 import './MealPlan.css'
 
 function MealPlan() {
-  // Get recipe Id's from backend instead of calling the external API
-  const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes)
-  const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id)
+  const [searchParams] = useSearchParams();
+
+  const idsParam = searchParams.get("ids");
+
+  const selectedRecipeIds = idsParam 
+  ? idsParam
+    .split(",")
+    .map((id) => Number(id))
+    .filter((id) => Number.isInteger(id) && id > 0)
+  : [];
 
   const {
     data: detailedRecipes,
@@ -35,7 +41,15 @@ function MealPlan() {
 
   return (
     <div className="meal-plan-page">
-      <p className="heading page-title">Your Meal Plan</p>
+      <div>
+        <p className="heading page-title">Your Meal Plan</p>
+        <NavLink 
+          className='button generate-shopping__button' 
+          to={`/grocery-overview?ids=${selectedRecipeIds.join(",")}`}
+        >
+          Show shopping list
+        </NavLink>
+      </div>
 
       {detailedRecipes.map((recipe) => (
         <MealContainer key={recipe.id} recipe={recipe}/>

@@ -2,7 +2,7 @@ import type { IngredientResponse } from "../@types/Ingredient";
 import type { DetailedRecipeResponse } from "../@types/recipe";
 
 export function buildGroceryList(recipes: DetailedRecipeResponse[]): IngredientResponse[] {
-    const map = new Map<String, IngredientResponse>();
+    const map = new Map<string, IngredientResponse>();
 
     for (const recipe of recipes) {
         for (const ingredient of recipe.ingredients) {

@@ -1,5 +1,4 @@
-import { Navigate } from "react-router-dom";
-import { useWeekPlanStore } from "../../stores/weekPlanStore";
+import { Navigate, useSearchParams } from "react-router-dom";
 
 import './GroceryOverviewPage.css'
 
@@ -8,8 +7,15 @@ import { buildGroceryList } from "../../utils/buildGroceryList";
 import DropdownList from "../../components/dropdown-list/DropdownList";
 
 function GroceryOverviewPage() {
-  const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
-  const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id)
+  const [searchParams] = useSearchParams();
+  const idsParam = searchParams.get("ids");
+
+  const selectedRecipeIds = idsParam
+    ? idsParam
+    .split(",")
+    .map((id) => Number(id))
+    .filter((id) => Number.isInteger(id) && id > 0)
+    : [];
 
   const {
     data: detailedRecipes,

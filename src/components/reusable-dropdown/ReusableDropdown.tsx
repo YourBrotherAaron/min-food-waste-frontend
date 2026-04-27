@@ -32,7 +32,6 @@ function ReusableDropdown(props: Props) {
         }else {
             document.removeEventListener('mousedown', handleClickOutside);
         }
-        console.log('Dropdown isOpen:', isOpen);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
         }
