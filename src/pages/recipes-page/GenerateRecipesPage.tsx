@@ -22,6 +22,7 @@ function GenerateRecipesPage() {
   const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
   const maxSelectableRecipes = useWeekPlanStore((state) => state.maxSelectableRecipes);
   const removeRecipe = useWeekPlanStore((state) => state.removeRecipe);
+  const clearSelectedRecipes = useWeekPlanStore((state) => state.clearSelectedRecipes)
 
   function handlePanelOpen() {
     setPanelOpen((prev) => !prev);
@@ -45,11 +46,12 @@ function GenerateRecipesPage() {
 
     try {
       await addMealPlanToUser(request);
-      navigate("/my-weeks");
+      handleViewMealPlan();
     } catch (err) {
       console.error(err);
     } finally {
       setIsSaving(false);
+      clearSelectedRecipes();
     }
   }
 
@@ -102,7 +104,7 @@ function GenerateRecipesPage() {
               <button
                 type="button"
                 className="generate-weekplan-button"
-                onClick={handleViewMealPlan}
+                onClick={handleCreateMealPlan}
                 disabled={selectedRecipes.length === 0}
               >
                 Make weekplan

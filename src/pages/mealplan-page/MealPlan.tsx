@@ -1,10 +1,8 @@
 import { Navigate, NavLink, useSearchParams } from "react-router-dom"
 import { useDetailedRecipes } from "../../hooks/useDetailedRecipes"
-import { useWeekPlanStore } from "../../stores/weekPlanStore"
 import MealContainer from "./MealContainer"
 
 import './MealPlan.css'
-import { number } from "zod"
 
 function MealPlan() {
   const [searchParams] = useSearchParams();
@@ -45,7 +43,12 @@ function MealPlan() {
     <div className="meal-plan-page">
       <div>
         <p className="heading page-title">Your Meal Plan</p>
-        <NavLink className='button generate-shopping__button' to='/grocery-overview'>Show shopping list</NavLink>
+        <NavLink 
+          className='button generate-shopping__button' 
+          to={`/grocery-overview?ids=${selectedRecipeIds.join(",")}`}
+        >
+          Show shopping list
+        </NavLink>
       </div>
 
       {detailedRecipes.map((recipe) => (

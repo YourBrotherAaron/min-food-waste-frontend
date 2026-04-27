@@ -1,7 +1,5 @@
 import { FaRegClock } from "react-icons/fa";
 
-import { Link } from 'react-router-dom'
-
 import type { RecipeResponse } from '../../@types/recipe';
 import { useWeekPlanStore } from "../../stores/weekPlanStore";
 
@@ -40,7 +38,7 @@ function RecipeContainer({
 
         <div className='recipe-info'>
             <ReusableBlur
-                trigger={<Link to="#" className='link recipe-link recipe-title heading'>{recipe.title}</Link>}
+                trigger={<span className='recipe-link recipe-title heading'>{recipe.title}</span>}
                 >
                     <RecipeInfo recipe={recipe}/>
             </ReusableBlur>
