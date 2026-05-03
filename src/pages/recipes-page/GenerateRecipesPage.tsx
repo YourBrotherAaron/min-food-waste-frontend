@@ -107,7 +107,7 @@ function GenerateRecipesPage() {
                 onClick={handleCreateMealPlan}
                 disabled={selectedRecipes.length === 0}
               >
-                Make weekplan
+                {isSaving ? "Saving..." : "Make weekplan"}
               </button>
             </div>
           </>
