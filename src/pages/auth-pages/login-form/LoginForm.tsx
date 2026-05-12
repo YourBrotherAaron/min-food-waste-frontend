@@ -5,10 +5,13 @@ import { login } from "../../../api/services/authService"
 import { useNavigate } from 'react-router-dom'
 
 import TextField from '../../../components/form/text-field/TextField'
+import { useState } from "react"
 
 function LoginForm() {
 	const setAuth = useAuthStore((state) => state.setAuth)
 	const navigate = useNavigate();
+
+	const [isSubmitted, setIsSubmitted] = useState(false);
 
 	const { Field, handleSubmit } = useForm({
 		defaultValues: {
@@ -47,6 +50,7 @@ function LoginForm() {
 							field={field}
 							type="text"
 							placeholder="Jane@email.com"
+							isSubmitted={isSubmitted}
 						/>
 					)}
 				</Field>
@@ -56,11 +60,15 @@ function LoginForm() {
 							field={field}
 							type="password"
 							placeholder="Password"
+							isSubmitted={isSubmitted}
 						/>
 					)}
 				</Field>
 
-				<button className='button form-submit' type='submit'>
+				<button 
+					className='button form-submit' 
+					type='submit'
+					onClick={() => setIsSubmitted(true)}>
 					Login
 				</button>
 			</form>

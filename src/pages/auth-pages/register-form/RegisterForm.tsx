@@ -5,10 +5,13 @@ import { signup } from "../../../api/services/authService"
 import { useNavigate } from 'react-router-dom'
 
 import TextField from '../../../components/form/text-field/TextField'
+import { useState } from 'react'
 
 function RegisterForm() {
 	const setAuth = useAuthStore((state) => state.setAuth)
 	const navigate = useNavigate();
+
+	const [isSubmitted, setIsSubmitted] = useState(false);
 
 	const { Field, handleSubmit } = useForm({
 		defaultValues: {
@@ -49,6 +52,7 @@ function RegisterForm() {
 							field={field} 
 							type='text' 
 							placeholder='Jane'
+							isSubmitted={isSubmitted}
 						/>
 					)} 
 				</Field>
@@ -58,6 +62,7 @@ function RegisterForm() {
 							field={field} 
 							type='email' 
 							placeholder='Jane@email.com'
+							isSubmitted={isSubmitted}
 						/>
 					)} 
 				</Field>
@@ -67,6 +72,7 @@ function RegisterForm() {
 							field={field} 
 							type='password' 
 							placeholder='Password'
+							isSubmitted={isSubmitted}
 						/>
 					)} 
 				</Field>
@@ -76,11 +82,16 @@ function RegisterForm() {
 							field={field} 
 							type='password' 
 							placeholder='Confirm password'
+							isSubmitted={isSubmitted}
 						/>
 					)} 
 				</Field>
 
-				<button className='button form-submit' type='submit'>
+				<button 
+					className='button form-submit' 
+					type='submit'
+					onClick={() => setIsSubmitted(true)}
+				>
 					Sign up
 				</button>
 			</form>
