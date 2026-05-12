@@ -31,7 +31,7 @@ function MealContainer({ recipe }: props) {
           <p className="title">Instructions</p>
           {recipe.instructions.map((instruction) => (
             <p key={instruction.stepNumber}>
-            <strong>Setp {instruction.stepNumber}:</strong> {instruction.step}
+            <strong>Step {instruction.stepNumber}:</strong> {instruction.step}
             </p>
           ))}
         </div>

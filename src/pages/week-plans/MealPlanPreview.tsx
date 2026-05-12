@@ -38,7 +38,7 @@ function MealPlanPreview({ mealPlan }: Props) {
           <span className="edit-icon"><AiOutlineEdit /></span>
         </div>
         <div>
-          <p className="preview__sub-title">maybe add some shit here</p>
+          <p className="preview__sub-title">maybe add something here</p>
         </div>
         <div className="meal-info">
           <FaConciergeBell/>

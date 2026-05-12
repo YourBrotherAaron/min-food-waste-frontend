@@ -10,7 +10,7 @@ function Footer() {
 
         <div className='footer-section'>
             <p className='footer-title heading'>Contact</p>
-            <ul>
+            <ul className='footer-list'>
                 <li>contact@foodieplanner.net</li>
                 <li>+31 6 12345678</li>
                 <li>Rachelsmolen 1, 5612 MA, Eindhoven</li>
@@ -19,7 +19,7 @@ function Footer() {
 
         <div className='footer-section'>
             <p className='footer-title heading'>More</p>
-            <ul>
+            <ul className='footer-list'>
                 <li>Privacy policy</li>
                 <li>Terms of service</li>
                 <li>FAQ</li>
