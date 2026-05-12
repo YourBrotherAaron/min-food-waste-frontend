@@ -2,7 +2,7 @@ import { FiPlus } from "react-icons/fi";
 
 import { Link } from "react-router-dom";
 
-import { useMealPlans } from '../../hooks/useMealPlan'
+import { useMealPlans } from '../../@hooks/useMealPlan'
 import MealPlanPreview from './MealPlanPreview'
 
 import './WeekPlan.css'

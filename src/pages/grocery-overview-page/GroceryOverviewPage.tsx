@@ -2,7 +2,7 @@ import { Navigate, useSearchParams } from "react-router-dom";
 
 import './GroceryOverviewPage.css'
 
-import { useDetailedRecipes } from "../../hooks/useDetailedRecipes";
+import { useDetailedRecipes } from "../../@hooks/useDetailedRecipes";
 import { buildGroceryList } from "../../utils/buildGroceryList";
 import DropdownList from "../../components/dropdown-list/DropdownList";
 

@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { fetchRecipes } from "../api/services/recipeService"
+import { fetchRecipes } from "../@api/services/recipeService"
 
 import type { RecipeResponse } from "../@types/recipe";
 

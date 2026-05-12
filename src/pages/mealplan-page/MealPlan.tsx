@@ -1,5 +1,5 @@
 import { Navigate, NavLink, useSearchParams } from "react-router-dom"
-import { useDetailedRecipes } from "../../hooks/useDetailedRecipes"
+import { useDetailedRecipes } from "../../@hooks/useDetailedRecipes"
 import MealContainer from "./MealContainer"
 
 import './MealPlan.css'

@@ -1,5 +1,5 @@
 import RecipeContainer from "./RecipeContainer";
-import { useRecipes } from "../../hooks/useRecipes";
+import { useRecipes } from "../../@hooks/useRecipes";
 
 type Props = {
   selectable?: boolean;

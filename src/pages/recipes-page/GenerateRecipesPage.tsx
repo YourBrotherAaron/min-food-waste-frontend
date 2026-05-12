@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useWeekPlanStore } from "../../stores/weekPlanStore";
-import { addMealPlanToUser } from "../../api/services/MealPlanService";
+import { addMealPlanToUser } from "../../@api/services/MealPlanService";
 import type { MealPlanRequest } from '../../@types/meals';
 
 import RecipesSection from './RecipesSection';

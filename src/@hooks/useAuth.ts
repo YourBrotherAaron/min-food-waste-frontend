@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAuthStore } from "../stores/authStore"
-import { login, signup } from '../api/services/authService'
+import { login, signup } from '../@api/services/authService'
 
 import type { SignupRequest, LoginRequest, AuthResponse } from '../@types/Authorization'
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from '@tanstack/react-form'
 
-import { useAuth } from '../../../hooks/useAuth'
+import { useAuth } from '../../../@hooks/useAuth'
 import { signupFormSchema } from "./registerFormSchema"
 
 import TextField from '../../../components/form/text-field/TextField'
