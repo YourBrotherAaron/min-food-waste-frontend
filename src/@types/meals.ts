@@ -1,25 +1,26 @@
+import type { InstructionResponse } from './instruction'
+import type { IngredientResponse } from './ingredient'
 
 export type MealPlanResponse = {
-    id: number;
-    name: string;
-    createdAt: Date;
-    meals: MealResponse[];
+    id: number
+    name: string
+    createdAt: string
+    meals: DetailedMealResponse[]
 }
 
-export type MealResponse = {
-    id: number;
-    recipeId: number;
-    recipeName: string;
-    imageUrl: string;
+export type DetailedMealResponse = {
+    id: number
+    externalId: number
+    imageUrl?: string
+    title: string
+    readyInMinutes: number
+    servings: number
+    summary?: string
+    instructions: InstructionResponse[]
+    ingredients: IngredientResponse[]
 }
 
-export type MealPlanRequest = {
-    name: string;
-    meals: MealRequest[]
-}
-
-export type MealRequest = {
-    recipeId: number;
-    recipeName: string;
-    imageUrl: string;
+export type AddMealPlanRequest = {
+    name: string
+    externalRecipeIds: number[]
 }

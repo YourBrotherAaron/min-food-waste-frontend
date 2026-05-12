@@ -5,8 +5,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useWeekPlanStore } from "../../stores/weekPlanStore";
-import { addMealPlanToUser } from "../../@api/services/MealPlanService";
-import type { MealPlanRequest } from '../../@types/meals';
+import { useAddMealPlan } from "../../@hooks/useMealPlan";
+import type { AddMealPlanRequest } from '../../@types/meals';
 
 import RecipesSection from './RecipesSection';
 import SearchBar from '../../components/search-bar/SearchBar';
@@ -15,14 +15,14 @@ import './RecipesPage.css'
 
 function GenerateRecipesPage() {
   const [panelOpen, setPanelOpen] = useState<boolean>(true);
-  const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const navigate = useNavigate();
+  const addMealPlanMutation = useAddMealPlan();
 
   const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes);
   const maxSelectableRecipes = useWeekPlanStore((state) => state.maxSelectableRecipes);
   const removeRecipe = useWeekPlanStore((state) => state.removeRecipe);
-  const clearSelectedRecipes = useWeekPlanStore((state) => state.clearSelectedRecipes)
+  const clearSelectedRecipes = useWeekPlanStore((state) => state.clearSelectedRecipes);
 
   function handlePanelOpen() {
     setPanelOpen((prev) => !prev);
@@ -33,36 +33,21 @@ function GenerateRecipesPage() {
       return;
     }
 
-    setIsSaving(true);
+    const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id);
 
-    const request: MealPlanRequest = {
+    const request: AddMealPlanRequest = {
       name: "My week plan",
-      meals: selectedRecipes.map((recipe) => ({
-        recipeId: recipe.id,
-        recipeName: recipe.title,
-        imageUrl: recipe.imageUrl,
-      })),
+      externalRecipeIds: selectedRecipeIds,
     };
 
     try {
-      await addMealPlanToUser(request);
-      handleViewMealPlan();
+      await addMealPlanMutation.mutateAsync(request);
+
+      navigate(`/meal-plan?ids=${selectedRecipeIds.join(",")}`);
+      clearSelectedRecipes();
     } catch (err) {
       console.error(err);
-    } finally {
-      setIsSaving(false);
-      clearSelectedRecipes();
     }
-  }
-
-  function handleViewMealPlan() {
-    const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id);
-
-    if (selectedRecipeIds.length === 0) {
-      return;
-    }
-
-    navigate(`/meal-plan?ids=${selectedRecipeIds.join(",")}`);
   }
 
   return (
@@ -92,6 +77,7 @@ function GenerateRecipesPage() {
                       type="button"
                       className="btn-remove"
                       onClick={() => removeRecipe(recipe.id)}
+                      disabled={addMealPlanMutation.isPending}
                     >
                       remove
                     </button>
@@ -105,11 +91,20 @@ function GenerateRecipesPage() {
                 type="button"
                 className="generate-weekplan-button"
                 onClick={handleCreateMealPlan}
-                disabled={selectedRecipes.length === 0}
+                disabled={
+                  selectedRecipes.length === 0 ||
+                  addMealPlanMutation.isPending
+                }
               >
-                {isSaving ? "Saving..." : "Make weekplan"}
+                {addMealPlanMutation.isPending ? "Saving..." : "Make weekplan"}
               </button>
             </div>
+
+            {addMealPlanMutation.isError && (
+              <p className="error-message">
+                Could not create meal plan. Please try again.
+              </p>
+            )}
           </>
         )}
       </div>
