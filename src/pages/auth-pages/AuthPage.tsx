@@ -1,14 +1,22 @@
 import RegisterForm from './register-form/RegisterForm'
 import LoginForm from './login-form/LoginForm';
 
+import { useSearchParams } from 'react-router-dom';
+
 import './AuthPage.css'
-import { useState } from 'react';
 
 function AuthPage() {
-    const [isRegister, setIsRegister] = useState(true);
+    const [searchParams, setSearchParams] = useSearchParams();
+    
+    const mode = searchParams.get('mode')
+    const isRegister = mode !== 'login'
+    
+
 
     const toggleForm = () => {
-        setIsRegister(!isRegister);
+        setSearchParams({
+            mode: isRegister ? 'login' : 'register'
+        })
     }
     return (
         <div className='auth-page'>
@@ -19,12 +27,18 @@ function AuthPage() {
                     {isRegister ? 
                         <span>
                             <span>Already have an account?</span>
-                            <span className='emphasis-text link' onClick={toggleForm}> Login</span>
+                            <span className='emphasis-text link' onClick={toggleForm}>
+                                {' '}
+                                Login
+                            </span>
                         </span>
                         : 
                         <span>
                             <span>No account yet?</span>
-                            <span className='emphasis-text link' onClick={toggleForm}> Register</span>
+                            <span className='emphasis-text link' onClick={toggleForm}>
+                                {' '}
+                                Register
+                            </span>
                         </span>
                     }
                 </>

@@ -1,15 +1,15 @@
-import { useForm } from "@tanstack/react-form"
-import { useAuthStore } from "../../../stores/authStore"
-import { loginFormSchema } from "./loginSchema"
-import { login } from "../../../api/services/authService"
+import { useState } from "react"
 import { useNavigate } from 'react-router-dom'
+import { useForm } from "@tanstack/react-form"
+
+import { useAuth } from "../../../hooks/useAuth"
+import { loginFormSchema } from "./loginSchema"
 
 import TextField from '../../../components/form/text-field/TextField'
-import { useState } from "react"
 
 function LoginForm() {
-	const setAuth = useAuthStore((state) => state.setAuth)
 	const navigate = useNavigate();
+	const { handleLogin, error, isLoading } = useAuth()
 
 	const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -23,18 +23,19 @@ function LoginForm() {
 			onBlur: loginFormSchema,
 		},
 		onSubmit: async ({ value}) => {
-			const response = await login(value)
-			setAuth(
-				{id: response.id, name: response.name, email: response.email},
-				response.token
-			);
-			navigate("/load-recipes");
+			await handleLogin(value)
+			navigate("/make-weekplan");
 		},
 	})
 	
   return (
     <div className="form">
 			<p className="form-title">Login now!</p>
+			{error && (
+				<p className="error-message">
+					{error}
+				</p>
+			)}
 
 			<form
 				className="form-container"
@@ -68,8 +69,9 @@ function LoginForm() {
 				<button 
 					className='button form-submit' 
 					type='submit'
-					onClick={() => setIsSubmitted(true)}>
-					Login
+					onClick={() => setIsSubmitted(true)}
+				>
+					{isLoading ? "Loading..." : "Login"}
 				</button>
 			</form>
 

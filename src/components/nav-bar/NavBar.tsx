@@ -16,7 +16,7 @@ function Header() {
         <div className='header-nav-icon'>
           <div className='header-nav'>
             <p><NavLink className='nav-link link' to='/'>Home</NavLink></p>
-            <p><NavLink className='nav-link link' to='/load-recipes'>Browse recipes</NavLink></p>
+            <p><NavLink className='nav-link link' to='/make-weekplan'>Make mealplan</NavLink></p>
             <p><NavLink className='nav-link link' to='/'>My favorites</NavLink></p>
             <p><NavLink className='nav-link link' to='/my-weeks'>My weeks</NavLink></p>
             <p><NavLink className='nav-link link' to='/'>Settings</NavLink></p>

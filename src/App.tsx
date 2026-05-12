@@ -5,7 +5,6 @@ import Header from './components/nav-bar/NavBar'
 import Footer from './components/footer/Footer'
 import HomePage from './pages/home-page/HomePage'
 import AuthPage from './pages/auth-pages/AuthPage'
-import RecipesPage from './pages/recipes-page/RecipesPage'
 import GenerateRecipesPage from './pages/recipes-page/GenerateRecipesPage'
 import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPage'
 import MealPlan from './pages/mealplan-page/MealPlan'
@@ -49,7 +48,6 @@ function App() {
               <Route path='/auth' element={<AuthPage/>}/>
 
               <Route element={<ProtectedRoute/>}>
-                <Route path='/load-recipes' element={<RecipesPage/>}/>
                 <Route path='/meal-plan' element={<MealPlan/>}/>
                 <Route path='/my-weeks' element={<WeekPlans/>}/>
                 <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
