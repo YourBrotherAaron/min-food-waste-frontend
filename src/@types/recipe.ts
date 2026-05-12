@@ -1,5 +1,5 @@
-import type { IngredientResponse } from "./Ingredient";
-import type { InstructionResponse } from "./Instruction";
+import type { IngredientResponse } from "./ingredient";
+import type { InstructionResponse } from "./instruction";
 
 export type RecipeResponse = {
     id: number;
@@ -9,15 +9,6 @@ export type RecipeResponse = {
     servings: number;
     summary: string;
     healthScore: number;
-}
-
-export type PagedRecipesResponse = {
-    recipes: RecipeResponse[];
-    offset: number;
-    pageSize: number;
-    totalResults: number;
-    nextOffset: number;
-    hasMore: boolean;
 }
 
 export type DetailedRecipeResponse = {

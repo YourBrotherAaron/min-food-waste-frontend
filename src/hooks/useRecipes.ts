@@ -1,13 +1,23 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
+
 import { fetchRecipes } from "../api/services/recipeService"
-import type { PagedRecipesResponse } from "../@types/recipe";
+
+import type { RecipeResponse } from "../@types/recipe";
+
+type RecipesPage = {
+    recipes: RecipeResponse[]
+}
 
 export const useRecipes = () => {
-    return useInfiniteQuery<PagedRecipesResponse, Error>({
+    return useInfiniteQuery<RecipesPage, Error>({
         queryKey: ["recipes"],
-        queryFn: ({ pageParam }) => fetchRecipes(pageParam as number),
-        initialPageParam: 0,
-        getNextPageParam: (lastPage) => 
-            lastPage.hasMore ? lastPage.nextOffset : undefined,
+        queryFn: async () => {
+            const recipes = await fetchRecipes();
+            return { recipes }
+        },
+        initialPageParam: 1,
+        getNextPageParam: (_lastPage, _allPages, lastPageParam) => {
+            return (lastPageParam as number) + 1
+        }
     })
 }
