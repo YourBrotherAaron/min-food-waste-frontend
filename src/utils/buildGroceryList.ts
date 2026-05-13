@@ -1,7 +1,7 @@
-import type { IngredientResponse } from "../@types/Ingredient";
-import type { DetailedRecipeResponse } from "../@types/recipe";
+import type { IngredientResponse } from "../@types/ingredient";
+import type { DetailedMealResponse } from "../@types/meals";
 
-export function buildGroceryList(recipes: DetailedRecipeResponse[]): IngredientResponse[] {
+export function buildGroceryList(recipes: DetailedMealResponse[]): IngredientResponse[] {
     const map = new Map<string, IngredientResponse>();
 
     for (const recipe of recipes) {

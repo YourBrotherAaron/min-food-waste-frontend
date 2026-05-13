@@ -29,9 +29,7 @@ function GenerateRecipesPage() {
   }
 
   async function handleCreateMealPlan() {
-    if (selectedRecipes.length === 0) {
-      return;
-    }
+    if (selectedRecipes.length === 0) return;
 
     const selectedRecipeIds = selectedRecipes.map((recipe) => recipe.id);
 
@@ -41,9 +39,9 @@ function GenerateRecipesPage() {
     };
 
     try {
-      await addMealPlanMutation.mutateAsync(request);
+      const mealPlan = await addMealPlanMutation.mutateAsync(request);
 
-      navigate(`/meal-plan?ids=${selectedRecipeIds.join(",")}`);
+      navigate(`/meal-plan?id=${mealPlan.id}`);
       clearSelectedRecipes();
     } catch (err) {
       console.error(err);

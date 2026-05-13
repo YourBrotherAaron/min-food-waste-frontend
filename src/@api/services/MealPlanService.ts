@@ -9,6 +9,16 @@ export const fetchUserMealplan = async (): Promise<MealPlanResponse[]> => {
     return response.data;
 }
 
+export const fetchMealPlanById = async (
+    mealPlanId: number
+): Promise<MealPlanResponse> => {
+    const response = await axiosClient.get<MealPlanResponse>(
+        `/meal-plan/${mealPlanId}`
+    )
+
+    return response.data;
+}
+
 export const addMealPlanToUser = async (request: AddMealPlanRequest): Promise<MealPlanResponse> => {
     const response = await axiosClient.post<MealPlanResponse>(
         '/meal-plan',

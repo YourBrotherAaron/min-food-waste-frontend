@@ -1,38 +1,31 @@
 import { Navigate, useSearchParams } from "react-router-dom";
 
-import './GroceryOverviewPage.css'
-
-import { useDetailedRecipes } from "../../@hooks/useDetailedRecipes";
+import { useFetchMealPlanById } from "../../@hooks/useMealPlan";
 import { buildGroceryList } from "../../utils/buildGroceryList";
 import DropdownList from "../../components/dropdown-list/DropdownList";
 
+import './GroceryOverviewPage.css'
+
 function GroceryOverviewPage() {
   const [searchParams] = useSearchParams();
-  const idsParam = searchParams.get("ids");
-
-  const selectedRecipeIds = idsParam
-    ? idsParam
-    .split(",")
-    .map((id) => Number(id))
-    .filter((id) => Number.isInteger(id) && id > 0)
-    : [];
+  const mealPlanId = Number(searchParams.get("id"));
 
   const {
-    data: detailedRecipes,
+    data: mealPlan,
     isLoading,
     isError,
     error,
-  } = useDetailedRecipes(selectedRecipeIds)
+  } = useFetchMealPlanById(mealPlanId)
   
-  if (selectedRecipeIds.length === 0){
-      return <Navigate to='/make-weekplan'></Navigate>
+  if (isLoading) return <div>Loading...</div>
+  
+  if (isError) return <div>Error: {error.message}</div>
+
+  if (!mealPlan || !mealPlan.meals || mealPlan.meals.length < 1) {
+    return <Navigate to="/make-weekplan" replace />
   }
 
-  if (isLoading) return <div>Loading...</div>
-  if (isError) return <div>Error: {error.message}</div>
-  if (!detailedRecipes) return <div>Something went wrong fetching recipe details</div>
-
-  const groceryList = buildGroceryList(detailedRecipes);
+  const groceryList = buildGroceryList(mealPlan.meals);
 
   const dropdownItems = groceryList.map((ingredient) => ({
     label: ingredient.name,

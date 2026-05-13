@@ -1,5 +1,5 @@
 import { Navigate, NavLink, useSearchParams } from "react-router-dom"
-import { useDetailedRecipes } from "../../@hooks/useDetailedRecipes"
+import { useFetchMealPlanById } from "../../@hooks/useMealPlan"
 import MealContainer from "./MealContainer"
 
 import './MealPlan.css'
@@ -7,25 +7,14 @@ import './MealPlan.css'
 function MealPlan() {
   const [searchParams] = useSearchParams();
 
-  const idsParam = searchParams.get("ids");
-
-  const selectedRecipeIds = idsParam 
-  ? idsParam
-    .split(",")
-    .map((id) => Number(id))
-    .filter((id) => Number.isInteger(id) && id > 0)
-  : [];
+  const mealPlanId = Number(searchParams.get("id"));
 
   const {
-    data: detailedRecipes,
+    data: mealPlan,
     isLoading,
     isError,
     error,
-  } = useDetailedRecipes(selectedRecipeIds)
-
-  if (selectedRecipeIds.length === 0) {
-    return <Navigate to="/make-weekplan" replace />
-  }
+  } = useFetchMealPlanById(mealPlanId)
 
   if (isLoading) {
     return <div>Loading meal plan...</div>
@@ -35,8 +24,8 @@ function MealPlan() {
     return <div>Errpr: {error.message}</div>
   }
 
-  if (!detailedRecipes) {
-    return <div>No recipes found.</div>;
+  if (!mealPlan || !mealPlan.meals || mealPlan.meals.length < 1) {
+    return <Navigate to="/make-weekplan" replace />
   }
 
   return (
@@ -45,14 +34,14 @@ function MealPlan() {
         <p className="heading page-title">Your Meal Plan</p>
         <NavLink 
           className='button generate-shopping__button' 
-          to={`/grocery-overview?ids=${selectedRecipeIds.join(",")}`}
+          to={`/grocery-overview?id=${mealPlan.id}`}
         >
           Show shopping list
         </NavLink>
       </div>
 
-      {detailedRecipes.map((recipe) => (
-        <MealContainer key={recipe.id} recipe={recipe}/>
+      {mealPlan.meals.map((meal) => (
+        <MealContainer key={meal.id} meal={meal}/>
       ))}
     </div>
   )

@@ -1,27 +1,26 @@
 import { FaRegClock } from "react-icons/fa";
 import { FaUserGroup } from "react-icons/fa6";
 
-
-import type { DetailedRecipeResponse } from "../../@types/recipe"
+import type { DetailedMealResponse } from "../../@types/meals";
 
 type props = {
-    recipe: DetailedRecipeResponse
+  meal: DetailedMealResponse
 }
 
-function MealContainer({ recipe }: props) {
+function MealContainer({ meal }: props) {
   return (
     <div className="meal-container">
       <div className="meal-container-header">
         <img
-          src={recipe.imageUrl}
-          alt={`Picture of ${recipe.title}`}
+          src={meal.imageUrl}
+          alt={`Picture of ${meal.title}`}
           className='container-header-image'
         />
         <div className="container-header-info">
-          <p className="container-title">{recipe.title}</p>
+          <p className="container-title">{meal.title}</p>
           <div className="header-recipe-info">
-            <span><FaRegClock/> {recipe.readyInMinutes} minutes</span>
-            <span><FaUserGroup/>{recipe.servings} servings</span>
+            <span><FaRegClock/> {meal.readyInMinutes} minutes</span>
+            <span><FaUserGroup/>{meal.servings} servings</span>
           </div>
         </div>
       </div>
@@ -29,7 +28,7 @@ function MealContainer({ recipe }: props) {
       <div className="meal-container-body">
         <div className="container-body instructions"> 
           <p className="title">Instructions</p>
-          {recipe.instructions.map((instruction) => (
+          {meal.instructions.map((instruction) => (
             <p key={instruction.stepNumber}>
             <strong>Step {instruction.stepNumber}:</strong> {instruction.step}
             </p>
@@ -38,7 +37,7 @@ function MealContainer({ recipe }: props) {
 
         <div className="container-body ingredient">
           <p className="title">Ingredients</p>
-          {recipe.ingredients.map((ingredient, index) => (
+          {meal.ingredients.map((ingredient, index) => (
             <p key={`${ingredient.name}-${index}`}>
              {ingredient.name} {ingredient.amount} {ingredient.unit}
             </p>

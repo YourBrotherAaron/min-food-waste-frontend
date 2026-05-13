@@ -22,9 +22,6 @@ function MealPlanPreview({ mealPlan }: Props) {
   const previewMeals = mealPlan.meals.slice(0, 3);
   const displayImages = previewMeals.map((meal) => meal.imageUrl);
 
-  const recipeIds = mealPlan.meals.map((meal) => meal.recipeId);
-  const mealPlanUrl = `/meal-plan?ids=${recipeIds.join(",")}`;
-
   return (
     <div className="MealPlanPreview__wrapper">
       <div className="PreviewWrapper__information">
@@ -49,7 +46,7 @@ function MealPlanPreview({ mealPlan }: Props) {
 
           <Link
             className="view-details__button"
-            to={mealPlanUrl}
+            to={`/meal-plan?id=${mealPlan.id}`}
           >
             View details
             <IoIosArrowForward/>
