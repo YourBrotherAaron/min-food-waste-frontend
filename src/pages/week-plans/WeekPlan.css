@@ -1,13 +1,13 @@
-.Weekplan-page__wrapper {
+.weekplan-page__wrapper {
     margin-top: 150px;
 }
 
-.MealPlanPreview__wrapper {
+.meal-plan-preview__wrapper {
     text-align: left;
 
     background-color: white;
 
-    border: 2px solid #D3D5CF;
+    border: 2px solid var(--color-border-muted);
     border-radius: 10px;
 
     margin: 0px 200px 50px;
@@ -21,8 +21,7 @@
     min-height: 220px;
 }
 
-
-.PreviewWrapper__information {
+.preview-wrapper__information {
     flex: 1;
     padding: 20px;
 }
@@ -36,25 +35,9 @@
     color: rgb(88, 88, 88);
 }
 
+/* Positional override for the fixed action button on this page */
 .create-new-weekplan__button {
-    display: flex;
-    gap: 6px;
-
-    position: fixed;
     inset: 140px 80px auto auto;
-    background-color: #516A4E;
-    color: white;
-    font-size: 1.2rem;
-    font-weight: 500;
-    text-decoration: none;
-    padding: 15px 25px;
-    border: 1px solid #334432;
-    border-radius: 10px;
-}
-
-.create-new-weekplan__button:hover {
-    cursor: pointer;
-    background-color: #6c8d68;
 }
 
 .preview__sub-title>p {
@@ -72,7 +55,7 @@
 
 .preview__title {
     font-weight: 600;
-    color: #516A4E;
+    color: var(--color-primary);
 }
 
 .meal-plan-images {
@@ -149,19 +132,5 @@
 
 .view-details__button {
     margin-top: 10px;
-
-    display: inline-flex;
-    align-items: center;
-
-    background-color: #516A4E;
-    color: white;
-
-    font-size: 1.2rem;
-    font-weight: 500;
-    text-decoration: none;
-
     padding: 10px;
-
-    border: 1px solid #334432;
-    border-radius: 10px;
 }

@@ -24,20 +24,19 @@ function WeekPlans() {
     }
 
     if (isError) {
-        return <div>Errpr: {error.message}</div>
+        return <div>Error: {error.message}</div>
     }
 
     return (
-        <div className='Weekplan-page__wrapper'>
-            <Link to="/make-weekplan" className='create-new-weekplan__button'>
+        <div className='weekplan-page__wrapper'>
+            <Link to="/make-weekplan" className='button btn-fixed-action create-new-weekplan__button'>
                 <FiPlus/>
                 <p>Create new</p>
             </Link>
             <p className='page-title'>My week plans</p>
             {sortedMealPlans?.map((mealPlan) => (
-
-                <MealPlanPreview 
-                    key={mealPlan.id} 
+                <MealPlanPreview
+                    key={mealPlan.id}
                     mealPlan={mealPlan}
                 />
             ))}

@@ -87,7 +87,7 @@ function GenerateRecipesPage() {
             <div className="selected-recipes-panel-generate-button">
               <button
                 type="button"
-                className="generate-weekplan-button"
+                className="button generate-weekplan-button"
                 onClick={handleCreateMealPlan}
                 disabled={
                   selectedRecipes.length === 0 ||

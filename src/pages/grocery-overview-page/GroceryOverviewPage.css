@@ -2,25 +2,21 @@
     margin: 150px;
 }
 
-.grocery-page-title {
-    font-size: 34px;
-    font-weight: 500;
-
-    color: #516A4E;
-
-    margin-bottom: 40px;
+/* Positional override for the fixed action button on this page */
+.generate-shopping__button {
+    inset: 140px 80px auto auto;
 }
 
 .ingredient-count {
     padding: 10px 25px;
 
-    border: 2px solid  #D3D5CF;
+    border: 2px solid var(--color-border-muted);
     border-radius: 5px;
 
     text-align: left;
     font-size: 30px;
     font-weight: 500;
 
-    color: #516A4E;
+    color: var(--color-primary);
     background-color: #EDEEE8;
 }

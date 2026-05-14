@@ -23,8 +23,8 @@ function MealPlanPreview({ mealPlan }: Props) {
   const displayImages = previewMeals.map((meal) => meal.imageUrl);
 
   return (
-    <div className="MealPlanPreview__wrapper">
-      <div className="PreviewWrapper__information">
+    <div className="meal-plan-preview__wrapper">
+      <div className="preview-wrapper__information">
         <span className="preview__sub-title">
           <MdOutlineCalendarMonth/>
           <p>{formattedDate}</p>
@@ -44,13 +44,13 @@ function MealPlanPreview({ mealPlan }: Props) {
           <p>Last opened ---Implement later</p>
         </div>
 
-          <Link
-            className="view-details__button"
-            to={`/meal-plan?id=${mealPlan.id}`}
-          >
-            View details
-            <IoIosArrowForward/>
-          </Link>
+        <Link
+          className="button view-details__button"
+          to={`/meal-plan?id=${mealPlan.id}`}
+        >
+          View details
+          <IoIosArrowForward/>
+        </Link>
       </div>
 
       <div className={`meal-plan-images meal-plan-images--${displayImages.length}`}>

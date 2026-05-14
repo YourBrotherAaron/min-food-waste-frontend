@@ -21,7 +21,7 @@ function MealPlan() {
   }
 
   if (isError) {
-    return <div>Errpr: {error.message}</div>
+    return <div>Error: {error.message}</div>
   }
 
   if (!mealPlan || !mealPlan.meals || mealPlan.meals.length < 1) {
@@ -32,8 +32,8 @@ function MealPlan() {
     <div className="meal-plan-page">
       <div>
         <p className="heading page-title">Your Meal Plan</p>
-        <NavLink 
-          className='button generate-shopping__button' 
+        <NavLink
+          className='button btn-fixed-action generate-shopping__button'
           to={`/grocery-overview?id=${mealPlan.id}`}
         >
           Show shopping list

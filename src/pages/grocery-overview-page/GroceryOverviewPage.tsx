@@ -36,9 +36,9 @@ function GroceryOverviewPage() {
     
   return (
     <div className="grocery-overview-page">
-      <p className="grocery-page-title">Your Grocery List</p>
-      <button 
-        className="button generate-shopping__button"
+      <p className="page-title">Your Grocery List</p>
+      <button
+        className="button btn-fixed-action generate-shopping__button"
         onClick={() => downloadGroceryListPdf(groceryList)}
       >
         Download as PDF

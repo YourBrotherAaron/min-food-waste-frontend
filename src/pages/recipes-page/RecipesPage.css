@@ -20,7 +20,7 @@
     margin: 50px auto;
     padding: 10px 20px;
 
-    border: 2px solid #334432;
+    border: 2px solid var(--color-primary-border);
     border-radius: 5px;
 }
 /* #endregion */
@@ -99,18 +99,15 @@
     border: none;
 
     padding: 5px;
-}
-
-.recipe-selection-button {
     cursor: pointer;
 }
 
 .recipe-selection-button.add {
-    background-color: #516A4E;
+    background-color: var(--color-primary);
 }
 
 .recipe-selection-button.add:hover {
-    background-color: #6c8d68;
+    background-color: var(--color-primary-hover);
 }
 
 .recipe-selection-button.remove {
@@ -172,13 +169,13 @@
     gap: 10px;
     text-align: left;
 
-    border: 2px solid #E7D2C0;
+    border: 2px solid var(--color-surface-border);
     border-radius: 5px;
 
     padding: 5px 8px;
     width: 350px;
-    background-color: #F6E5D6;
-    color: #516A4E;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
     font-weight: 600;
 
     position: fixed;
@@ -250,20 +247,7 @@
 }
 
 .generate-weekplan-button {
-    background-color: #516A4E;
-    color: white;
-
-    font-size: 1.2rem;
-    font-weight: 500;
-    text-decoration: none;
-
     padding: 5px 8px;
-    border: 1px solid #334432;
     border-radius: 5px;
-}
-
-.generate-weekplan-button:hover {
-    background-color: #6c8d68;
-    cursor: pointer;
 }
 /* #endregion */
