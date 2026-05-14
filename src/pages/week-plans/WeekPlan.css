@@ -5,20 +5,22 @@
 .MealPlanPreview__wrapper {
     text-align: left;
 
+    background-color: white;
+
     border: 2px solid #D3D5CF;
     border-radius: 10px;
 
     margin: 0px 200px 50px;
-    
-    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2), 
-                0 6px 20px 0 rgba(0, 0, 0, 0.19);
 
-    text-align: left;
+    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2),
+                0 6px 20px 0 rgba(0, 0, 0, 0.19);
 
     display: flex;
     overflow: hidden;
+
     min-height: 220px;
 }
+
 
 .PreviewWrapper__information {
     flex: 1;
@@ -74,17 +76,29 @@
 }
 
 .meal-plan-images {
+    width: 360px;
+    flex-shrink: 0;
+
     display: grid;
-    width: 340px;
-    height: 220px;
+    gap: 5px;
+
+    padding: 5px;
+    box-sizing: border-box;
+
+    align-self: stretch;
     overflow: hidden;
 }
 
 .meal-plan-image {
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     display: block;
+
+    border-radius: 15px;
+    min-width: 0;
+    min-height: 0;
 }
 
 /* 1 image */
