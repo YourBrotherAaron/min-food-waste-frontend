@@ -18,8 +18,14 @@ axiosClient.interceptors.request.use((config) => {
 axiosClient.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (error.response?.status === 401) {
+        const status = error.response?.status;
+
+        if (status === 401) {
             useAuthStore.getState().clearAuth();
+        }
+
+        if (status === 503) {
+            window.location.href = '/503';
         }
 
         return Promise.reject(error);

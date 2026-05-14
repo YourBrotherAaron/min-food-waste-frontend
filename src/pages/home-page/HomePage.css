@@ -7,6 +7,10 @@
     background-repeat: no-repeat;
 }
 
+.home-page__button-warpper {
+    margin: 50px;
+}
+
 .generate-recipes-button {
     text-decoration: none;
 
@@ -14,7 +18,7 @@
     width: fit-content;
 
     padding: 20px 30px;
-    margin: 40px auto 10px;
+    margin: 0px auto 10px;
     
     border: none;
     border-radius: 10px;
@@ -26,6 +30,4 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-
-    margin-bottom: 30px;
 }

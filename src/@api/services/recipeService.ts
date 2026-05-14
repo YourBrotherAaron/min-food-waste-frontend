@@ -12,6 +12,19 @@ export const fetchRecipes = async (): Promise<RecipeResponse[]> => {
     return response.data;
 }
 
+export const fetchSearchRecipes = async (name: string): Promise<RecipeResponse[]> => {
+    const response = await axiosClient.get<RecipeResponse[]>(
+        '/recipes/search',
+        {
+            params: {
+                value: name
+            }
+        }
+    )
+
+    return response.data;
+}
+
 export const fetchDetailedRecipes = async (
     recipesIds: number[]
 ): Promise<DetailedRecipeResponse[]> => {

@@ -14,6 +14,8 @@ import ProtectedRoute from './components/protected-route/ProtectedRoute'
 import './App.css'
 import './common.css'
 import { Route, Routes } from 'react-router-dom'
+import NotFoundPage from './pages/error-page/NotFoundPage'
+import ServiceUnavailablePage from './pages/error-page/ServiceUnavailablePage'
 
 // Source
 // https://medium.com/@mayank2803sharma/react-query-vs-useeffect-understanding-the-differences-d7ad480a0bab
@@ -46,6 +48,7 @@ function App() {
             <Routes>
               <Route path='/' element={<HomePage/>}/>
               <Route path='/auth' element={<AuthPage/>}/>
+              <Route path='/503' element={<ServiceUnavailablePage/>}/>
 
               <Route element={<ProtectedRoute/>}>
                 <Route path='/meal-plan' element={<MealPlan/>}/>
@@ -53,6 +56,8 @@ function App() {
                 <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
                 <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
               </Route>
+
+              <Route path='*' element={<NotFoundPage/>}/>
             </Routes>
           </div>
 

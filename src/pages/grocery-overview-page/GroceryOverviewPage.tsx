@@ -1,8 +1,10 @@
 import { Navigate, useSearchParams } from "react-router-dom";
 
 import { useFetchMealPlanById } from "../../@hooks/useMealPlan";
-import { buildGroceryList } from "../../utils/buildGroceryList";
 import DropdownList from "../../components/dropdown-list/DropdownList";
+
+import { buildGroceryList } from "../../utils/buildGroceryList";
+import { downloadGroceryListPdf } from "../../utils/downloadGroceryListPdf";
 
 import './GroceryOverviewPage.css'
 
@@ -35,6 +37,12 @@ function GroceryOverviewPage() {
   return (
     <div className="grocery-overview-page">
       <p className="grocery-page-title">Your Grocery List</p>
+      <button 
+        className="button generate-shopping__button"
+        onClick={() => downloadGroceryListPdf(groceryList)}
+      >
+        Download as PDF
+      </button>
       <div className="ingredient-count">
         <p className="ingredient-count-text">Total ingredients: {groceryList.length}</p>
       </div>
