@@ -15,42 +15,48 @@ type DropdownListProps = {
 function DropdownList({ title, secondTitle, items }: DropdownListProps) {
   const [isOpen, setIsOpen] = useState(true);
   const [checkedLabels, setCheckedLabels] = useState<Set<string>>(new Set());
+  const [pendingLabels, setPendingLabels] = useState<Set<string>>(new Set());
 
   const toggleItem = (label: string) => {
-    setCheckedLabels(prev => {
-      const next = new Set(prev);
-      next.has(label) ? next.delete(label) : next.add(label);
-      return next;
-    });
+    if (checkedLabels.has(label)) {
+      setCheckedLabels(prev => { const n = new Set(prev); n.delete(label); return n; });
+    } else {
+      setPendingLabels(prev => new Set(prev).add(label));
+      setTimeout(() => {
+        setPendingLabels(prev => { const n = new Set(prev); n.delete(label); return n; });
+        setCheckedLabels(prev => new Set(prev).add(label));
+      }, 600);
+    }
   };
 
   const uncheckedItems = items.filter(item => !checkedLabels.has(item.label));
   const checkedItems = items.filter(item => checkedLabels.has(item.label));
 
-  const renderRow = (item: DropdownItem, isChecked: boolean) => (
-    <div className="dropdown-list__row" key={item.label}>
-      <div className="dropdown-list__item-info">
-        <input
-          className="dropdown-list__checkbox"
-          type="checkbox"
-          checked={isChecked}
-          onChange={() => toggleItem(item.label)}
-        />
-        <p
-          className="dropdown-list__item-label"
-          style={isChecked ? { textDecoration: 'line-through', opacity: 0.5 } : undefined}
-        >
-          {item.label}
+  const renderRow = (item: DropdownItem, isChecked: boolean) => {
+    const isPending = pendingLabels.has(item.label);
+
+    return (
+      <div
+        className={`dropdown-list__row ${isPending ? 'is-pending' : ''}`}
+        key={item.label}
+      >
+        <div className="dropdown-list__item-info">
+          <input
+            className="dropdown-list__checkbox"
+            type="checkbox"
+            checked={isChecked || isPending}
+            onChange={() => toggleItem(item.label)}
+          />
+          <p className={`dropdown-list__item-label ${isPending ? 'striking' : ''} ${isChecked ? 'struck' : ''}`}>
+            {item.label}
+          </p>
+        </div>
+        <p className={`dropdown-list__item-value ${isChecked ? 'struck' : ''}`}>
+          {item.value}
         </p>
       </div>
-      <p
-        className="dropdown-list__item-value"
-        style={isChecked ? { textDecoration: 'line-through', opacity: 0.5 } : undefined}
-      >
-        {item.value}
-      </p>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="dropdown-list">

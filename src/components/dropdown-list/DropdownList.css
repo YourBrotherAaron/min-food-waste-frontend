@@ -116,3 +116,31 @@
 .dropdown-list__item-value {
   margin: 0;
 }
+
+/* Animate the strikethrough line drawing across */
+.dropdown-list__item-label.striking {
+  position: relative;
+  opacity: 0.5;
+}
+
+.dropdown-list__item-label.striking::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  width: 0%;
+  background-color: currentColor;
+  animation: strikethrough 0.5s ease-out forwards;
+}
+
+@keyframes strikethrough {
+  to { width: 100%; }
+}
+
+/* Final resting state once moved to checked list */
+.dropdown-list__item-label.struck,
+.dropdown-list__item-value.struck {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
