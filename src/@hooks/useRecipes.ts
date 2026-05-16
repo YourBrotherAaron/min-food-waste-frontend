@@ -18,7 +18,9 @@ export const useRecipes = () => {
         initialPageParam: 1,
         getNextPageParam: (_lastPage, _allPages, lastPageParam) => {
             return (lastPageParam as number) + 1
-        }
+        },
+        staleTime: 1000 * 60 * 20,
+        refetchOnWindowFocus: false
     })
 }
 
@@ -32,6 +34,8 @@ export const useFetchSearchRecipes = (name: string) => {
         initialPageParam: 1,
         getNextPageParam: (_lastPage, _allPages, lastPageParam) => {
             return (lastPageParam as number) + 1
-        }
+        },
+        staleTime: 1000 * 60 * 20,
+        refetchOnWindowFocus: false
     })
 }

@@ -20,11 +20,11 @@ function WeekPlans() {
     });
 
     if (isLoading) {
-        return <div>Loading meal plans...</div>
+        return <div className='weekplan-page__wrapper'>Loading meal plans...</div>
     }
 
     if (isError) {
-        return <div>Error: {error.message}</div>
+        return <div className='weekplan-page__wrapper'>Error: {error.message}</div>
     }
 
     return (

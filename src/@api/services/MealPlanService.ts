@@ -1,5 +1,5 @@
 import { axiosClient } from "../axiosClient";
-import type { MealPlanResponse, AddMealPlanRequest } from '../../@types/meals';
+import type { MealPlanResponse, AddMealPlanRequest, UpdateUserMealPlanRequest } from '../../@types/meals';
 
 
 export const fetchUserMealplan = async (): Promise<MealPlanResponse[]> => {
@@ -25,4 +25,8 @@ export const addMealPlanToUser = async (request: AddMealPlanRequest): Promise<Me
         request
     );
     return response.data;
+}
+
+export const updateUserMealPlan = async (request: UpdateUserMealPlanRequest): Promise<void> => {
+    await axiosClient.patch('/meal-plan/me', request);
 }

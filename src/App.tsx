@@ -21,12 +21,12 @@ import ServiceUnavailablePage from './pages/error-page/ServiceUnavailablePage'
 // https://medium.com/@mayank2803sharma/react-query-vs-useeffect-understanding-the-differences-d7ad480a0bab
 
 const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 20,
-      refetchOnWindowFocus: false
-    }
-  }
+  // defaultOptions: {
+  //   queries: {
+  //     staleTime: 1000 * 60 * 20,
+  //     refetchOnWindowFocus: false
+  //   }
+  // }
 });
 
 declare global {

@@ -4,6 +4,7 @@ import type { IngredientResponse } from './ingredient'
 export type MealPlanResponse = {
     id: number
     name: string
+    lastOpened: string
     createdAt: string
     meals: DetailedMealResponse[]
 }
@@ -23,4 +24,9 @@ export type DetailedMealResponse = {
 export type AddMealPlanRequest = {
     name: string
     externalRecipeIds: number[]
+}
+
+export type UpdateUserMealPlanRequest = {
+    mealPlanId: number;
+    name: string;
 }
