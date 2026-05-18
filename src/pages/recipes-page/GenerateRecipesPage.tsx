@@ -48,9 +48,15 @@ function GenerateRecipesPage() {
     }
   }
 
+  function handleSearch(query: string) {
+    // useFetchSearchRecipes(query)
+  }
+
   return (
     <div className="recipes-page">
-      <SearchBar />
+      <SearchBar 
+        onSearch={handleSearch}
+      />
 
       <div className="selected-recipes-panel">
         <div className="selected-recipes-panel-header">

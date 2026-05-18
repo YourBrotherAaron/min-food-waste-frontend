@@ -13,7 +13,6 @@ type props = {
 
 function RecipeContainer({ 
     recipe,
-    selectable = false,
 }: props) {
     const isSelected = useWeekPlanStore((state) => state.isSelected)
     const addRecipe = useWeekPlanStore((state) => state.addRecipe)
@@ -52,15 +51,13 @@ function RecipeContainer({
             </div>
         </div>
 
-        {selectable && (
-            <button
-                type="button"
-                className={`recipe-selection-button ${isSelected(recipe.id) ? "remove" : "add"}`}
-                onClick={onToggleSelect}
-            >
-                {isSelected(recipe.id) ? "remove" : "select"}
-            </button>
-        )}
+        <button
+            type="button"
+            className={`recipe-selection-button ${isSelected(recipe.id) ? "remove" : "add"}`}
+            onClick={onToggleSelect}
+        >
+            {isSelected(recipe.id) ? "remove" : "select"}
+        </button>
     </div>
   )
 }
