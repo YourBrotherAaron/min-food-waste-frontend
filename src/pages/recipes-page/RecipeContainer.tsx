@@ -6,6 +6,7 @@ import { useWeekPlanStore } from "../../stores/weekPlanStore";
 
 import ReusableBlur from "../../components/reusable-blur/ReusableBlur";
 import RecipeInfo from "./RecipePreview";
+import { useAddFavorite, useRemoveFavorite } from "../../@hooks/useFavorites";
 
 type props = {
     recipe: RecipeResponse;
@@ -15,6 +16,8 @@ function RecipeContainer({
     recipe,
 }: props) {
     const [liked, setLiked] = useState(false);
+    const addFavoritesMutation = useAddFavorite();
+    const removeFavoriteMutation = useRemoveFavorite();
 
     const isSelected = useWeekPlanStore((state) => state.isSelected)
     const addRecipe = useWeekPlanStore((state) => state.addRecipe)
@@ -26,6 +29,17 @@ function RecipeContainer({
         }
         else {
             addRecipe(recipe);
+        }
+    }
+
+    const handleClickLike = () => {
+        if (liked) {
+            removeFavoriteMutation.mutate(recipe.id)
+            setLiked(false)
+        }
+        if (!liked) {
+            addFavoritesMutation.mutate(recipe.id)
+            setLiked(true)
         }
     }
 
@@ -47,7 +61,7 @@ function RecipeContainer({
                 <button
                     type="button"
                     className={`heart-button ${liked ? "liked" : ""}`}
-                    onClick={() => setLiked((prev) => !prev)}
+                    onClick={handleClickLike}
                 >
                     {liked ? <FaHeart /> : <FaRegHeart />}
                 </button>

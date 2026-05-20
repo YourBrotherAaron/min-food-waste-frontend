@@ -6,6 +6,7 @@ import Footer from './components/footer/Footer'
 import HomePage from './pages/home-page/HomePage'
 import AuthPage from './pages/auth-pages/AuthPage'
 import GenerateRecipesPage from './pages/recipes-page/GenerateRecipesPage'
+import FavoritesPage from './pages/favorites-page/FavoritesPage'
 import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPage'
 import MealPlan from './pages/mealplan-page/MealPlan'
 import WeekPlans from './pages/week-plans/WeekPlans'
@@ -55,6 +56,7 @@ function App() {
                 <Route path='/my-weeks' element={<WeekPlans/>}/>
                 <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
                 <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
+                <Route path='/favorites' element={<FavoritesPage/>}/>
               </Route>
 
               <Route path='*' element={<NotFoundPage/>}/>
