@@ -1,8 +1,8 @@
 import DOMPurify from "dompurify";
-import type { RecipeResponse } from "../../@types/recipe"
+import type { RecipeBase } from "../../@types/recipe"
 
 type props = {
-  recipe: RecipeResponse
+  recipe: RecipeBase
 }
 
 function RecipePreview({ recipe }: props) {
@@ -23,7 +23,7 @@ function RecipePreview({ recipe }: props) {
           </div>
           <div className="stat-section">
             <p className="stat-title">Health score</p>
-            <p className="stat-value">{recipe.healthScore}</p>
+            <p className="stat-value">{recipe.healthScore ?? '-'}</p>
           </div>
           <div className="stat-section">
             <p className="stat-title">Servings</p>

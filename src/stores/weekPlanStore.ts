@@ -1,12 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { RecipeResponse } from "../@types/recipe";
+import type { RecipeBase } from "../@types/recipe";
 
 type WeekPlanStore = {
-  selectedRecipes: RecipeResponse[];
+  selectedRecipes: RecipeBase[];
   maxSelectableRecipes: number;
 
-  addRecipe: (recipe: RecipeResponse) => void;
+  addRecipe: (recipe: RecipeBase) => void;
   removeRecipe: (recipeId: number) => void;
   clearSelectedRecipes: () => void;
   isSelected: (recipeId: number) => boolean;

@@ -1,20 +1,41 @@
+import { useEffect, useRef, useState } from "react";
 import { useFavorites } from "../../@hooks/useFavorites";
+import type { DetailedRecipeResponse } from "../../@types/recipe";
+import RecipeContainer from "../recipes-page/RecipeContainer";
+import SelectedRecipesPanel from "../../components/selected-recipes-panel/SelectedRecipesPanel";
+
+import "../recipes-page/RecipesPage.css";
 
 function FavoritesPage() {
     const { data: favorites, isLoading, isError, error } = useFavorites();
+    const [snapshot, setSnapshot] = useState<DetailedRecipeResponse[] | null>(null);
+    const snapshotTaken = useRef(false);
+
+    useEffect(() => {
+        if (favorites && !snapshotTaken.current) {
+            setSnapshot(favorites);
+            snapshotTaken.current = true;
+        }
+    }, [favorites]);
 
     if (isLoading) return <div>Loading...</div>;
     if (isError) return <div>Error: {error.message}</div>;
-    if (!favorites || favorites.length === 0) return <div>No favorites yet.</div>;
+    if (!snapshot || snapshot.length === 0) return <div>No favorites yet.</div>;
 
     return (
-        <div style={{ padding: "40px" }}>
-            <h1>My Favorites</h1>
-            <ul>
-                {favorites.map((recipe) => (
-                    <li key={recipe.id}>{recipe.title}</li>
+        <div className="recipes-page">
+            <SelectedRecipesPanel />
+
+            <div className="recipe-section">
+                {snapshot.map((recipe) => (
+                    <RecipeContainer
+                        key={recipe.id}
+                        recipe={recipe}
+                        initialLiked={true}
+                        externalId={recipe.externalId}
+                    />
                 ))}
-            </ul>
+            </div>
         </div>
     );
 }
