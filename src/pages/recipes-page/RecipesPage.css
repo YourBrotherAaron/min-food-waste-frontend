@@ -68,6 +68,12 @@
 
 .info-icon {
     cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.info-icon:hover {
+    transform: scale(1.05);
+    color: var(--color-primary-hover);
 }
 
 .heart-button {

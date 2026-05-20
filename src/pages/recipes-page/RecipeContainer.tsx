@@ -11,7 +11,7 @@ type props = {
     recipe: RecipeResponse;
 }
 
-function RecipeContainer({ 
+function RecipeContainer({
     recipe,
 }: props) {
     const [liked, setLiked] = useState(false);

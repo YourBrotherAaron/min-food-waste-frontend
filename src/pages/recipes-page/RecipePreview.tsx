@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import type { RecipeResponse } from "../../@types/recipe"
 
 type props = {
@@ -32,7 +33,7 @@ function RecipePreview({ recipe }: props) {
 
         <div className="modal-description">
           <p className="modal-description-title">Description</p>
-          <p>{recipe.summary}</p>
+          <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(recipe.summary) }} />
         </div>
       </div>
     </div>
