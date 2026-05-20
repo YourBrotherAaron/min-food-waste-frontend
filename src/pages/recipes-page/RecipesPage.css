@@ -33,7 +33,7 @@
     flex-direction: column;
     width: 100%;
     width: 250px;
-    height: 330px;
+    height: 360px;
     box-sizing: border-box;
 
     box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
@@ -52,8 +52,52 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
     width: 100%;
+}
+
+.recipe-container__info-and-likes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    padding: 0px 10px;
+}
+
+.info-icon {
+    cursor: pointer;
+}
+
+.heart-button {
+    display: flex;
+    align-items: center;
+
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    font-size: 1.2rem;
+    color: var(--color-primary);
+
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.heart-button:hover {
+    color: #e05c5c;
+}
+
+.heart-button.liked {
+    color: #e02020;
+    animation: heart-pop 0.2s ease;
+}
+
+@keyframes heart-pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.4); }
+    100% { transform: scale(1); }
 }
 
 .recipe-title {
@@ -83,7 +127,6 @@
 
     border-top: 1px rgb(185, 185, 185) solid;
     padding: 10px 0px;
-    margin-top: auto;
 }
 
 .cooking-info-time {
@@ -122,45 +165,78 @@
 
 /* #region Recipe Preview Modal */
 .preview-modal {
-    width: 700px;
+    width: 600px;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
 }
 
 .preview-image {
-    height: 300px;
+    width: 100%;
+    height: 260px;
     object-fit: cover;
     display: block;
+    border-radius: 8px 8px 0 0;
 }
 
 .modal-info {
     display: flex;
     flex-direction: column;
-
     text-align: left;
+    padding: 20px 24px 24px;
+    gap: 20px;
+}
 
-    margin: 5px 10px;
-    gap: 30px;
+.modal-recipe-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
 }
 
 .info-stats {
     display: flex;
     flex-direction: row;
-    gap: 20px;
+    gap: 12px;
 }
 
 .stat-section {
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: center;
+
+    background-color: #f7f7f7;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 10px 8px;
+    gap: 4px;
 }
 
 .stat-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+}
+
+.stat-value {
+    font-size: 1.1rem;
     font-weight: 700;
 }
 
-.modal-ingredients-section {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
+.modal-description-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.modal-description p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #444;
+    margin: 0;
 }
 /* #endregion */
 

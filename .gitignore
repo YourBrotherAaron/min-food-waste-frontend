@@ -1,6 +1,9 @@
 ### Repomix files ###
 **/repomix-output.xml
 
+### Claude files ###
+.claude
+
 # Logs
 logs
 *.log

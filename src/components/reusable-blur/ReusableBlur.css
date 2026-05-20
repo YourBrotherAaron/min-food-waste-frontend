@@ -24,12 +24,14 @@
   
   /* The content container inside the overlay */
   .reusable-blur-content {
+    color: initial;
     background-color: white;
     border-radius: 8px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     max-width: 90%; /* Prevent content from being too wide on large screens */
     max-height: 90%; /* Prevent content from being too tall */
-    overflow-y: auto; /* Allow scrolling if content is too tall */
+    overflow-y: auto;
+    overflow-x: hidden;
     z-index: 1001; /* Above the overlay background */
     /* Add transform for potential scale animation */
     transform: scale(0.95);
