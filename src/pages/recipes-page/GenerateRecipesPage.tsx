@@ -6,15 +6,17 @@ import { useNavigate } from 'react-router-dom'
 
 import { useWeekPlanStore } from "../../stores/weekPlanStore";
 import { useAddMealPlan } from "../../@hooks/useMealPlan";
+import { useRecipes, useFetchSearchRecipes } from "../../@hooks/useRecipes";
 import type { AddMealPlanRequest } from '../../@types/meals';
 
-import RecipesSection from './RecipesSection';
+import RecipeContainer from './RecipeContainer';
 import SearchBar from '../../components/search-bar/SearchBar';
 
 import './RecipesPage.css'
 
 function GenerateRecipesPage() {
   const [panelOpen, setPanelOpen] = useState<boolean>(true);
+  const [searchParam, setSearchParam] = useState("");
 
   const navigate = useNavigate();
   const addMealPlanMutation = useAddMealPlan();
@@ -23,6 +25,19 @@ function GenerateRecipesPage() {
   const maxSelectableRecipes = useWeekPlanStore((state) => state.maxSelectableRecipes);
   const removeRecipe = useWeekPlanStore((state) => state.removeRecipe);
   const clearSelectedRecipes = useWeekPlanStore((state) => state.clearSelectedRecipes);
+
+  const regularQuery = useRecipes();
+  const searchQuery = useFetchSearchRecipes(searchParam);
+
+  const {
+    data: recipeResponse,
+    isLoading,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = searchParam !== "" ? searchQuery : regularQuery;
 
   function handlePanelOpen() {
     setPanelOpen((prev) => !prev);
@@ -48,14 +63,12 @@ function GenerateRecipesPage() {
     }
   }
 
-  function handleSearch(query: string) {
-    // useFetchSearchRecipes(query)
-  }
+  const allRecipes = recipeResponse?.pages.flatMap((page) => page.recipes) ?? [];
 
   return (
     <div className="recipes-page">
-      <SearchBar 
-        onSearch={handleSearch}
+      <SearchBar
+        onSearch={setSearchParam}
       />
 
       <div className="selected-recipes-panel">
@@ -113,7 +126,30 @@ function GenerateRecipesPage() {
         )}
       </div>
 
-      <RecipesSection selectable={true} />
+      {isLoading && <div>Loading...</div>}
+      {isError && <div>Error: {error.message}</div>}
+      {!isLoading && !isError && allRecipes.length === 0 && <div>No recipes found.</div>}
+
+      {!isLoading && !isError && (
+        <>
+          <div className="recipe-section">
+            {allRecipes.map((recipe) => (
+              <RecipeContainer
+                key={recipe.id}
+                recipe={recipe}
+              />
+            ))}
+          </div>
+
+          <button
+            className="button load-more-button"
+            onClick={() => fetchNextPage()}
+            disabled={isFetchingNextPage || !hasNextPage}
+          >
+            {isFetchingNextPage ? "Loading..." : "Load more"}
+          </button>
+        </>
+      )}
     </div>
   );
 }

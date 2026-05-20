@@ -36,6 +36,7 @@ export const useFetchSearchRecipes = (name: string) => {
             return (lastPageParam as number) + 1
         },
         staleTime: 1000 * 60 * 20,
-        refetchOnWindowFocus: false
+        refetchOnWindowFocus: false,
+        enabled: name.length > 0,
     })
 }

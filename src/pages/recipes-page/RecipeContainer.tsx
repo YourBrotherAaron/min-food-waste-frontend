@@ -8,7 +8,6 @@ import RecipeInfo from "./RecipePreview";
 
 type props = {
     recipe: RecipeResponse;
-    selectable?: boolean;
 }
 
 function RecipeContainer({ 
