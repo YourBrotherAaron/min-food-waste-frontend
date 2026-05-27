@@ -1,0 +1,46 @@
+@use '../../breakpoints' as *;
+
+.footer {
+    color: #516A4E;
+    background-color: #F6E5D6;
+    border-top: 2px solid #E7D2C0;
+
+    padding: 20px 30px;
+
+    display: flex;
+    gap: 100px;
+}
+
+.footer-section {
+    text-align: left;
+    max-width: 300px;
+}
+
+.footer-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: $bp-tablet-sm) {
+    .footer {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+
+        gap: 16px;
+    }
+}
+
+@media (max-width: $bp-phone) {
+    .footer {
+        display: grid;
+        grid-template-columns: repeat(1, auto);
+
+        gap: 16px;
+    }
+}
