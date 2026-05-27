@@ -10,25 +10,20 @@ import FavoritesPage from './pages/favorites-page/FavoritesPage'
 import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPage'
 import MealPlan from './pages/mealplan-page/MealPlan'
 import WeekPlans from './pages/week-plans/WeekPlans'
+import UserProfile from './pages/user-profile/UserProfile'
 import ProtectedRoute from './components/protected-route/ProtectedRoute'
 
-import './App.css'
-import './common.css'
 import { Route, Routes } from 'react-router-dom'
 import NotFoundPage from './pages/error-page/NotFoundPage'
 import ServiceUnavailablePage from './pages/error-page/ServiceUnavailablePage'
 
+import './App.css'
+import './common.css'
+
 // Source
 // https://medium.com/@mayank2803sharma/react-query-vs-useeffect-understanding-the-differences-d7ad480a0bab
 
-const queryClient = new QueryClient({
-  // defaultOptions: {
-  //   queries: {
-  //     staleTime: 1000 * 60 * 20,
-  //     refetchOnWindowFocus: false
-  //   }
-  // }
-});
+const queryClient = new QueryClient({ });
 
 declare global {
   interface Window {
@@ -57,6 +52,7 @@ function App() {
                 <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
                 <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
                 <Route path='/favorites' element={<FavoritesPage/>}/>
+                <Route path='/settings' element={<UserProfile/>}/>
               </Route>
 
               <Route path='*' element={<NotFoundPage/>}/>
