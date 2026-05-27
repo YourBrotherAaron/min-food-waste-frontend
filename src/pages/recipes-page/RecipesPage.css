@@ -8,7 +8,7 @@
 
 /* #region Recipe Section */
 .recipe-section {
-    margin-top: 50px;
+    margin: 50px 0px 100px 0;
     justify-items: center;
 
     display: grid;
@@ -17,7 +17,7 @@
 }
 
 .load-more-button {
-    margin: 50px auto;
+    margin: 0px auto 100px;
     padding: 10px 20px;
 
     border: 2px solid var(--color-primary-border);

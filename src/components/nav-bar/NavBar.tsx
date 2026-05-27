@@ -19,7 +19,6 @@ function Header() {
             <p><NavLink className='nav-link link' to='/make-weekplan'>Make mealplan</NavLink></p>
             <p><NavLink className='nav-link link' to='/favorites'>My favorites</NavLink></p>
             <p><NavLink className='nav-link link' to='/my-weeks'>My weeks</NavLink></p>
-            <p><NavLink className='nav-link link' to='/settings'>Settings</NavLink></p>
           </div>
 
           <div className='user-icon'>
