@@ -17,7 +17,7 @@ function MealContainer({ meal }: props) {
           className='container-header-image'
         />
         <div className="container-header-info">
-          <p className="container-title">{meal.title}</p>
+          <p className="container-title"><span className="container-title__text">{meal.title}</span></p>
           <div className="header-recipe-info">
             <span><FaRegClock/> {meal.readyInMinutes} minutes</span>
             <span><FaUserGroup/>{meal.servings} servings</span>
@@ -28,20 +28,24 @@ function MealContainer({ meal }: props) {
       <div className="meal-container-body">
         <div className="container-body instructions"> 
           <p className="title">Instructions</p>
-          {meal.instructions.map((instruction) => (
-            <p key={instruction.stepNumber}>
-            <strong>Step {instruction.stepNumber}:</strong> {instruction.step}
-            </p>
-          ))}
+          <div className="container-steps__wrapper">
+            {meal.instructions.map((instruction) => (
+              <p key={instruction.stepNumber}>
+              <strong>Step {instruction.stepNumber}:</strong> {instruction.step}
+              </p>
+            ))}
+          </div>
         </div>
 
         <div className="container-body ingredient">
           <p className="title">Ingredients</p>
-          {meal.ingredients.map((ingredient, index) => (
-            <p key={`${ingredient.name}-${index}`}>
-             {ingredient.name} {ingredient.amount} {ingredient.unit}
-            </p>
-          ))}
+          <div className="container-steps__wrapper">
+            {meal.ingredients.map((ingredient, index) => (
+              <p key={`${ingredient.name}-${index}`}>
+              {ingredient.name} {ingredient.amount} {ingredient.unit}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -84,10 +84,14 @@ function MealPlanPreview({ mealPlan }: Props) {
           <p className="preview__sub-title">{previewMeals.map((meals) => truncate(meals.title))}</p>
         </div>
         <div className="meal-info">
-          <FaConciergeBell/>
-          <p>{mealPlan.meals.length} meals</p>
-          <GoClock/>
-          <p>Last opened, {formattedLastOpenedDate}</p>
+          <span>
+            <FaConciergeBell/>
+            <p>{mealPlan.meals.length} meals</p>
+          </span>
+          <span>
+            <GoClock/>
+            <p>Last opened, {formattedLastOpenedDate}</p>
+          </span>
         </div>
 
         <Link

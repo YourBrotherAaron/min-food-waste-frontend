@@ -1,5 +1,6 @@
 import { Navigate, NavLink, useSearchParams } from "react-router-dom"
 import { useFetchMealPlanById } from "../../@hooks/useMealPlan"
+import { FaList } from "react-icons/fa6";
 import MealContainer from "./MealContainer"
 
 import './MealPlan.scss'
@@ -36,7 +37,8 @@ function MealPlan() {
           className='button btn-fixed-action generate-shopping__button'
           to={`/grocery-overview?id=${mealPlan.id}`}
         >
-          Show shopping list
+          <FaList />
+          <span>Show shopping list</span>
         </NavLink>
       </div>
 
