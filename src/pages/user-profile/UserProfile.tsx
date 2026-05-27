@@ -13,7 +13,7 @@ import './UserProfile.css'
 type Feedback = { type: 'success' | 'error'; message: string } | null
 
 function UserProfile() {
-    const { user, token, setAuth } = useAuthStore()
+    const { user } = useAuthStore()
     const { mutateAsync: updateProfile, isPending: isUpdatingProfile } = useUpdateProfile()
     const { mutateAsync: changePassword, isPending: isChangingPassword } = useChangePassword()
 
@@ -35,9 +35,6 @@ function UserProfile() {
             setProfileFeedback(null)
             try {
                 await updateProfile(value)
-                if (user && token) {
-                    setAuth({ ...user, name: value.name, email: value.email }, token)
-                }
                 setProfileFeedback({ type: 'success', message: 'Changes saved!' })
             } catch {
                 setProfileFeedback({ type: 'error', message: 'Something went wrong. Please try again.' })
