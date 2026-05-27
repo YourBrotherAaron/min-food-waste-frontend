@@ -331,3 +331,33 @@
     border-radius: 5px;
 }
 /* #endregion */
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Tablet — 3 columns */
+@media (max-width: 1400px) {
+    .recipe-section {
+        grid-template-columns: repeat(3, auto);
+    }
+}
+
+/* Phone — 1 columns */
+/* Lowkey fuck this shit, dont have time for now */
+@media (max-width: 500px) {
+    .recipe-section {
+        grid-template-columns: repeat(1, auto);
+    }
+
+    .recipe-container {
+        width: 380px;
+        height: auto;
+    }
+
+    .recipe-title {
+        margin-bottom: 20px;
+    }
+
+    .recipe-image {
+        height: 200px;
+    }
+}

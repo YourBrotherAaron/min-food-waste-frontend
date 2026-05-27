@@ -237,3 +237,20 @@
 .home-cta__login:hover {
     color: white;
 }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .home-section {
+        padding: 60px 40px;
+    }
+
+    .home-cta {
+        padding: 60px 40px;
+    }
+
+    .home-banner {
+        padding: 120px 40px 60px;
+    }
+}

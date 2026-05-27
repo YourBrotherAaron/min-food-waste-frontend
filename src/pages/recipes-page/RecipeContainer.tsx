@@ -25,12 +25,14 @@ function RecipeContainer({
 
     const favoriteId = externalId ?? recipe.id;
 
-    const isSelected = useWeekPlanStore((state) => state.isSelected)
+    const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes)
     const addRecipe = useWeekPlanStore((state) => state.addRecipe)
     const removeRecipe = useWeekPlanStore((state) => state.removeRecipe)
 
+    const isSelected = selectedRecipes.some((r) => r.id === recipe.id)
+
     function onToggleSelect() {
-        if (isSelected(recipe.id)){
+        if (isSelected){
             removeRecipe(recipe.id);
         }
         else {
@@ -84,10 +86,10 @@ function RecipeContainer({
 
         <button
             type="button"
-            className={`recipe-selection-button ${isSelected(recipe.id) ? "remove" : "add"}`}
+            className={`recipe-selection-button ${isSelected ? "remove" : "add"}`}
             onClick={onToggleSelect}
         >
-            {isSelected(recipe.id) ? "remove" : "select"}
+            {isSelected ? "remove" : "select"}
         </button>
     </div>
   )

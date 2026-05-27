@@ -87,3 +87,10 @@
 .generate-shopping__button {
     inset: 140px 80px auto auto;
 }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .meal-container {
+        margin: 0 40px 50px;
+    }
+}
