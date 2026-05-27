@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account – Minimise Food Waste</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --color-primary:       #516A4E;
+      --color-primary-hover: #6c8d68;
+      --color-primary-border:#334432;
+      --color-surface:       #F6E5D6;
+      --color-surface-border:#E7D2C0;
+      --color-border-muted:  #D3D5CF;
+      --color-white:         #ffffff;
+      --color-error:         #d94f4f;
+      --color-success:       #516A4E;
+      --color-text:          #1a1a1a;
+      --color-text-muted:    #6b7280;
+      --radius-card:         10px;
+      --radius-input:        10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9f9f7;
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-surface);
+      border: 2px solid var(--color-surface-border);
+      border-radius: 8px;
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      z-index: 999;
+      width: max-content;
+    }
+
+    nav .brand {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--color-primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    nav .nav-links a:hover,
+    nav .nav-links a.active {
+      color: var(--color-primary);
+    }
+
+    nav .nav-links a.active {
+      font-weight: 600;
+    }
+
+    /* ── Main content ── */
+    main {
+      flex: 1;
+      margin-top: 100px;
+      padding: 50px 0 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-header {
+      width: 100%;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+
+    .page-subtitle {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── Cards ── */
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--color-white);
+      border: 2px solid var(--color-border-muted);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--color-border-muted);
+      background: #fafaf8;
+    }
+
+    .card-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .card-header p {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 24px 28px 28px;
+    }
+
+    /* ── Form elements ── */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--color-text);
+      border: 1px solid rgb(144, 144, 144);
+      border-radius: var(--radius-input);
+      background: var(--color-white);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(81, 106, 78, 0.12);
+    }
+
+    input.error {
+      border-color: var(--color-error);
+    }
+
+    .field-error {
+      margin-top: 5px;
+      font-size: 0.8rem;
+      color: var(--color-error);
+      display: none;
+    }
+
+    input.error + .field-error {
+      display: block;
+    }
+
+    /* ── Card footer / actions ── */
+    .card-footer {
+      padding: 16px 28px;
+      border-top: 1px solid var(--color-border-muted);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      background: #fafaf8;
+    }
+
+    .feedback {
+      flex: 1;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .feedback.success { color: var(--color-success); }
+    .feedback.error   { color: var(--color-error); }
+
+    /* ── Buttons ── */
+    .button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-primary-border);
+      background: var(--color-primary);
+      color: var(--color-white);
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .button:hover { background: var(--color-primary-hover); }
+
+    .button:active { transform: translateY(1px); }
+
+    .button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ── Avatar section ── */
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border-muted);
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--color-surface);
+      border: 2px solid var(--color-surface-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar svg {
+      width: 40px;
+      height: 40px;
+      color: var(--color-primary);
+      fill: var(--color-primary);
+    }
+
+    .avatar-info strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .avatar-info span {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── Password strength ── */
+    .strength-bar {
+      margin-top: 8px;
+      height: 4px;
+      background: var(--color-border-muted);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .strength-bar .fill {
+      height: 100%;
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .strength-label {
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-surface-border);
+      padding: 18px 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a class="brand" href="#">Minimise Food Waste</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Make meal plan</a></li>
+      <li><a href="#">My favorites</a></li>
+      <li><a href="#">My weeks</a></li>
+      <li><a href="#" class="active">My account</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main -->
+  <main>
+
+    <div class="page-header">
+      <h1 class="page-title">My Account</h1>
+      <p class="page-subtitle">Manage your profile and security settings.</p>
+    </div>
+
+    <!-- ── Profile card ── -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Profile Information</h2>
+        <p>Update your name and email address.</p>
+      </div>
+      <div class="card-body">
+        <!-- Avatar row -->
+        <div class="avatar-row">
+          <div class="avatar">
+            <!-- Person icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </div>
+          <div class="avatar-info">
+            <strong>Aaron Boekhoudt</strong>
+            <span>aaron@example.com</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" type="text" value="Aaron Boekhoudt" placeholder="Your name" />
+          <span class="field-error">Name is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" value="aaron@example.com" placeholder="Your email" />
+          <span class="field-error">Please enter a valid email address.</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="feedback success" id="profile-feedback" style="display:none">Changes saved!</span>
+        <button class="button" onclick="simulateSave('profile-feedback')">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- ── Password card ── -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Change Password</h2>
+        <p>Make sure your new password is at least 6 characters long.</p>
+      </div>
+      <div class="card-body">
+
+        <div class="form-group">
+          <label for="current-password">Current Password</label>
+          <input id="current-password" type="password" placeholder="Enter your current password" />
+          <span class="field-error">Current password is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="new-password">New Password</label>
+          <input id="new-password" type="password" placeholder="Enter a new password" oninput="updateStrength(this.value)" />
+          <div class="strength-bar"><div class="fill" id="strength-fill"></div></div>
+          <span class="strength-label" id="strength-label"></span>
+          <span class="field-error">Password must be at least 6 characters.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm New Password</label>
+          <input id="confirm-password" type="password" placeholder="Repeat your new password" />
+          <span class="field-error">Passwords do not match.</span>
+        </div>
+
+      </div>
+      <div class="card-footer">
+        <span class="feedback success" id="password-feedback" style="display:none">Password updated!</span>
+        <button class="button" onclick="simulateSave('password-feedback')">Update Password</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>© 2026 Minimise Food Waste. All rights reserved.</footer>
+
+  <script>
+    function simulateSave(feedbackId) {
+      const el = document.getElementById(feedbackId);
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 3000);
+    }
+
+    function updateStrength(value) {
+      const fill  = document.getElementById('strength-fill');
+      const label = document.getElementById('strength-label');
+      let pct = 0, color = '', text = '';
+
+      if (value.length === 0)      { pct = 0;   color = '';        text = ''; }
+      else if (value.length < 6)   { pct = 25;  color = '#d94f4f'; text = 'Too short'; }
+      else if (value.length < 10)  { pct = 55;  color = '#e09a2a'; text = 'Fair'; }
+      else if (value.length < 14)  { pct = 78;  color = '#516A4E'; text = 'Good'; }
+      else                         { pct = 100; color = '#2d5a29'; text = 'Strong'; }
+
+      fill.style.width      = pct + '%';
+      fill.style.background = color;
+      label.textContent     = text;
+      label.style.color     = color;
+    }
+  </script>
+</body>
+</html>
