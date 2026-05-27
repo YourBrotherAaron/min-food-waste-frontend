@@ -30,19 +30,20 @@ function HomePage(): React.ReactNode {
           <p className='home-section__label'>The food waste problem</p>
           <h2 className='home-section__title'>We throw away more than we think</h2>
           <p className='home-section__body'>
-            The average UK household wastes around £700 of food every year — most of it
+            Globally, more than a third of all food produced never gets eaten — most of it
             perfectly edible. Poor planning leads to forgotten ingredients, last-minute
             takeaways, and overflowing bins. Foodie Planner helps you shop for exactly
             what you need and use everything you buy.
           </p>
           <div className='home-stats'>
             <div className='home-stat'>
+              {/* https://food.ec.europa.eu/food-safety/food-waste_en */}
               <span className='home-stat__number'>1 in 3</span>
-              <span className='home-stat__label'>meals produced globally is wasted</span>
+              <span className='home-stat__label'>meals produced globally is never eaten</span>
             </div>
             <div className='home-stat'>
-              <span className='home-stat__number'>£700</span>
-              <span className='home-stat__label'>lost per UK household each year</span>
+              <span className='home-stat__number'>69 kg</span>
+              <span className='home-stat__label'>of food per person is wasted across the EU every year</span>
             </div>
             <div className='home-stat'>
               <span className='home-stat__number'>10 min</span>
@@ -63,8 +64,8 @@ function HomePage(): React.ReactNode {
               <span className='home-step__number'>01</span>
               <h3 className='home-step__title'>Browse recipes</h3>
               <p className='home-step__body'>
-                Search hundreds of recipes and save your favourites. Filter by prep
-                time, ingredients, or whatever you're in the mood for.
+                Browse thousands of recipes or search for something specific. Save
+                your favourites to come back to anytime.
               </p>
             </div>
             <div className='home-step__divider' />
@@ -111,10 +112,10 @@ function HomePage(): React.ReactNode {
                 Create an account to save meal plans, favourite recipes, and grocery lists.
               </p>
               <div className='home-cta__actions'>
-                <Link className='button home-cta__button' to='/auth?mode=register'>
+                <Link className='home-cta__button' to='/auth?mode=register'>
                   Sign up free
                 </Link>
-                <Link className='home-cta__login link' to='/auth?mode=login'>
+                <Link className='home-cta__login link ' to='/auth?mode=login'>
                   Already have an account? Log in
                 </Link>
               </div>
