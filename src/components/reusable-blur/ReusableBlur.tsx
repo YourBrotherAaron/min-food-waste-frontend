@@ -1,4 +1,3 @@
-// import { type ReactNode, useEffect, useRef, useState } from "react"
 import { type ReactNode, useEffect, useState } from "react";
 
 import './ReusableBlur.css'
@@ -15,7 +14,6 @@ function ReusableBlur(props: Props) {
     } = props;
 
     const [isOpen, setIsOpen] = useState(false);
-    // const blurRef = useRef<HTMLHtmlElement>(null);
 
     function openBlur(){
         setIsOpen(true);
@@ -61,20 +59,13 @@ function ReusableBlur(props: Props) {
 
     {/* The Overlay and Content (only rendered when isOpen is true) */}
     {isOpen && (
-        // Use React Portal here for better stacking context management if needed,
-        // but for simplicity, we'll render directly first.
         <div
             className="reusable-blur-overlay"
-            onClick={handleOverlayClick} // Close on overlay click
-            role="dialog" // More appropriate role for a modal popup
-            aria-modal="true" // Indicates content outside is inert
+            onClick={handleOverlayClick}
+            role="dialog"
+            aria-modal="true"
         >
-            <div
-                className="reusable-blur-content"
-                // Optional: Add aria-labelledby/aria-describedby pointing to title/description inside children
-            >
-                {/* You might want a close button inside the content too */}
-                {/* <button onClick={closeBlur} className="close-button">X</button> */}
+            <div className="reusable-blur-content">
                 {children}
             </div>
         </div>

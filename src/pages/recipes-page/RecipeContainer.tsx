@@ -8,7 +8,7 @@ import ReusableBlur from "../../components/reusable-blur/ReusableBlur";
 import RecipeInfo from "./RecipePreview";
 import { useAddFavorite, useRemoveFavorite } from "../../@hooks/useFavorites";
 
-type props = {
+type Props = {
     recipe: RecipeBase;
     initialLiked?: boolean;
     externalId?: number;
@@ -18,7 +18,7 @@ function RecipeContainer({
     recipe,
     initialLiked = false,
     externalId,
-}: props) {
+}: Props) {
     const [liked, setLiked] = useState(initialLiked);
     const addFavoritesMutation = useAddFavorite();
     const removeFavoriteMutation = useRemoveFavorite();

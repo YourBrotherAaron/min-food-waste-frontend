@@ -1,11 +1,11 @@
 import DOMPurify from "dompurify";
 import type { RecipeBase } from "../../@types/recipe"
 
-type props = {
+type Props = {
   recipe: RecipeBase
 }
 
-function RecipePreview({ recipe }: props) {
+function RecipePreview({ recipe }: Props) {
   return (
     <div className="preview-modal">
       <img

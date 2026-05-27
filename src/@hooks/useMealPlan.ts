@@ -18,12 +18,12 @@ export const useFetchMealPlanById = (mealPlanId: number) => {
 }
 
 export const useAddMealPlan = () => {
-    const queryclient = useQueryClient()
+    const queryClient = useQueryClient()
 
     return useMutation<MealPlanResponse, Error, AddMealPlanRequest>({
         mutationFn: addMealPlanToUser,
         onSuccess: () => {
-            queryclient.invalidateQueries({ queryKey: ["meal-plans"] })
+            queryClient.invalidateQueries({ queryKey: ["meal-plans"] })
         }
     })
 }

@@ -13,7 +13,7 @@ function HomePage(): React.ReactNode {
       <div className='Home-Banner'>
       </div>
 
-      <div className='home-page__button-warpper'>
+      <div className='home-page__button-wrapper'>
         <Link className='generate-recipes-button button' to="/make-weekplan">Make mealplan</Link> 
         {!isLoggedIn && (
         <div className='sign-up-link'>
