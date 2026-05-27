@@ -5,6 +5,11 @@ body,
   margin: 0;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 #root {
   min-height: 100vh;
 }

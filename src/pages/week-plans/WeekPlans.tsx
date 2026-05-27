@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { useMealPlans } from '../../@hooks/useMealPlan'
 import MealPlanPreview from './MealPlanPreview'
 
-import './WeekPlan.css'
+import './WeekPlan.scss'
 
 function WeekPlans() {
     const {

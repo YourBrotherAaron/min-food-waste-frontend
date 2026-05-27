@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { MdOutlineMenuBook, MdOutlineCalendarMonth, MdOutlineShoppingCart } from 'react-icons/md'
 
 import { useAuthStore } from '../../stores/authStore'
-import './HomePage.css'
+import './HomePage.scss'
 
 function HomePage(): React.ReactNode {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn())

@@ -4,7 +4,7 @@ import type { DetailedRecipeResponse } from "../../@types/recipe";
 import RecipeContainer from "../recipes-page/RecipeContainer";
 import SelectedRecipesPanel from "../../components/selected-recipes-panel/SelectedRecipesPanel";
 
-import "../recipes-page/RecipesPage.css";
+import "../recipes-page/RecipesPage.scss";
 
 function FavoritesPage() {
     const { data: favorites, isLoading, isError, error } = useFavorites();

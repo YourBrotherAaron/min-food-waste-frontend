@@ -2,7 +2,7 @@ import { Navigate, NavLink, useSearchParams } from "react-router-dom"
 import { useFetchMealPlanById } from "../../@hooks/useMealPlan"
 import MealContainer from "./MealContainer"
 
-import './MealPlan.css'
+import './MealPlan.scss'
 
 function MealPlan() {
   const [searchParams] = useSearchParams();

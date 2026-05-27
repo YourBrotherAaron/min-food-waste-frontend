@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './SearchBar.css'
+import './SearchBar.scss'
 
 interface SearchBarProps {
   onSearch: (query: string) => void

@@ -1,3 +1,5 @@
+@use '../../breakpoints' as *;
+
 .recipes-page {
     margin-top: 150px;
 
@@ -334,17 +336,19 @@
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
-/* Tablet — 3 columns */
-@media (max-width: 1400px) {
+@media (max-width: $bp-tablet) {
     .recipe-section {
         grid-template-columns: repeat(3, auto);
     }
 }
 
-/* Phone — 1 columns */
-/* Lowkey fuck this shit, dont have time for now */
-@media (max-width: 500px) {
+@media (max-width: $bp-phone) {
+    .recipes-page {
+        margin-top: 100px;
+    }
+
     .recipe-section {
+        margin: 30px auto;
         grid-template-columns: repeat(1, auto);
     }
 
@@ -359,5 +363,9 @@
 
     .recipe-image {
         height: 200px;
+    }
+
+    .load-more-button {
+        margin: 0px auto 30px;
     }
 }
