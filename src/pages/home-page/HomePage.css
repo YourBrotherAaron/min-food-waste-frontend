@@ -204,16 +204,29 @@
     gap: 16px;
 }
 
-/* White button on the dark green background */
+/* Ghost button on the dark green background */
 .home-cta__button {
-    background-color: white;
-    color: var(--color-primary);
-    border-color: rgba(255, 255, 255, 0.35);
+    font-size: 1.2rem;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    background-color: transparent;
+    color: white;
 }
 
 .home-cta__button:hover {
-    background-color: var(--color-surface);
-    color: var(--color-primary);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: white;
 }
 
 .home-cta__login {

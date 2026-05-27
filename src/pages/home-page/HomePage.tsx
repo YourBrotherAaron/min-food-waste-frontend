@@ -100,7 +100,7 @@ function HomePage(): React.ReactNode {
               <p className='home-cta__body'>
                 Head to your meal plans and start building.
               </p>
-              <Link className='button home-cta__button' to='/make-weekplan'>
+              <Link className='home-cta__button' to='/make-weekplan'>
                 Go to planner
               </Link>
             </>
