@@ -1,5 +1,5 @@
 import jsPDF from 'jspdf'
-import type { IngredientResponse } from '../@types/ingredient'
+import type { IngredientResponse } from '../@types/Ingredient'
 
 export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
     const doc = new jsPDF({ unit: 'mm', format: 'a4' })
@@ -42,7 +42,6 @@ export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
     const rowH = 10
     const col1W = contentW * 0.6
     const col2W = contentW * 0.2
-    const col3W = contentW * 0.2
     const checkboxSize = 5
     const checkboxPadding = 3
 

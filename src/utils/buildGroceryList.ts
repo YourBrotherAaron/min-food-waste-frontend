@@ -1,4 +1,4 @@
-import type { IngredientResponse } from "../@types/ingredient";
+import type { IngredientResponse } from "../@types/Ingredient";
 import type { DetailedMealResponse } from "../@types/meals";
 
 export function buildGroceryList(recipes: DetailedMealResponse[]): IngredientResponse[] {

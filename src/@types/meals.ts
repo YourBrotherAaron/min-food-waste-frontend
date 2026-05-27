@@ -1,5 +1,5 @@
-import type { InstructionResponse } from './instruction'
-import type { IngredientResponse } from './ingredient'
+import type { InstructionResponse } from './Instruction'
+import type { IngredientResponse } from './Ingredient'
 
 export type MealPlanResponse = {
     id: number

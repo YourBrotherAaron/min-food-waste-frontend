@@ -7,7 +7,6 @@ import { GoClock } from "react-icons/go";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useUpdateUserMealPlan } from "../../@hooks/useMealPlan";
-import { FaWheatAwnCircleExclamation } from "react-icons/fa6";
 
 type Props = {
   mealPlan: MealPlanResponse;
