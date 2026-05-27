@@ -16,3 +16,8 @@ export type LoginRequest = {
     email: string;
     password: string;
 }
+
+export type UpdateUserRequest = {
+    email?: string;
+    name?: string;
+}

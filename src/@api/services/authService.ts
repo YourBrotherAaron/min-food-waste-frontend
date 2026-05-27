@@ -1,5 +1,5 @@
 import { axiosClient } from "../axiosClient";
-import type { AuthResponse, SignupRequest, LoginRequest } from "../../@types/Authorization";
+import type { AuthResponse, SignupRequest, LoginRequest, UpdateUserRequest } from "../../@types/Authorization";
 
 export const signup = async (request: SignupRequest): Promise<AuthResponse> => {
     const response = await axiosClient.post<AuthResponse>(
@@ -15,4 +15,12 @@ export const login = async (request: LoginRequest): Promise<AuthResponse> => {
         request
     );
     return response.data
+}
+
+export const updateUser = async (request: UpdateUserRequest): Promise<AuthResponse> => {
+    const response = await axiosClient.patch<AuthResponse>(
+        '/users/me/update',
+        request
+    );
+    return response.data;
 }

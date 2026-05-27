@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { useAuthStore } from "../stores/authStore"
-import { login, signup } from '../@api/services/authService'
+import { login, signup, updateUser } from '../@api/services/authService'
 
-import type { SignupRequest, LoginRequest, AuthResponse } from '../@types/Authorization'
+import type { SignupRequest, LoginRequest, AuthResponse, UpdateUserRequest } from '../@types/Authorization'
 
 export const useAuth = () => {
     const [error, setError] = useState("");
@@ -99,4 +100,18 @@ export const useAuth = () => {
         handleSignup,
         handleLogout,
     }
+}
+
+export const useUpdateUser = () => {
+    const setAuth = useAuthStore((state) => state.setAuth);
+
+    return useMutation<AuthResponse, Error, UpdateUserRequest>({
+        mutationFn: updateUser,
+        onSuccess: (data) => {
+            setAuth(
+                { id: data.id, name: data.name, email: data.email },
+                data.token
+            );
+        }
+    });
 }
