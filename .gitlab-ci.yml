@@ -1,0 +1,58 @@
+image: node:20-alpine
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - node_modules/
+
+before_script:
+  - npm ci
+
+stages:
+  - validate
+  - build
+  - deploy
+  - publish
+
+lint-job:
+  stage: validate
+  script:
+    - npm run lint
+
+typecheck-job:
+  stage: validate
+  script:
+    - npm run typecheck
+
+build-job:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 hour
+
+docker-job:
+  stage: deploy
+  image: docker:latest
+  before_script: []
+  dependencies: []
+  script:
+    - docker build -t foodieplanner-frontend .
+    - docker compose down
+    - docker compose up -d
+
+publish-job:
+  stage: publish
+  tags:
+    - vm-runner
+  before_script: []
+  dependencies: []
+  script:
+    - docker build -t foodieplanner-frontend:latest .
+    - cd /home/ubuntu/frontend && docker compose up -d --force-recreate
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"

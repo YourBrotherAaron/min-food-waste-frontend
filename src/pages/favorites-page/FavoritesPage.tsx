@@ -1,22 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useFavorites } from "../../@hooks/useFavorites";
 import type { DetailedRecipeResponse } from "../../@types/recipe";
 import RecipeContainer from "../recipes-page/RecipeContainer";
 import SelectedRecipesPanel from "../../components/selected-recipes-panel/SelectedRecipesPanel";
 
-import "../recipes-page/RecipesPage.css";
+import "../recipes-page/RecipesPage.scss";
 
 function FavoritesPage() {
     const { data: favorites, isLoading, isError, error } = useFavorites();
     const [snapshot, setSnapshot] = useState<DetailedRecipeResponse[] | null>(null);
-    const snapshotTaken = useRef(false);
 
-    useEffect(() => {
-        if (favorites && !snapshotTaken.current) {
-            setSnapshot(favorites);
-            snapshotTaken.current = true;
-        }
-    }, [favorites]);
+    if (favorites && snapshot === null) {
+        setSnapshot(favorites);
+    }
 
     if (isLoading) return <div>Loading...</div>;
     if (isError) return <div>Error: {error.message}</div>;

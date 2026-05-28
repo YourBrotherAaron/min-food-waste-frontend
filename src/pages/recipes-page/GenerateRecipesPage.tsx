@@ -6,7 +6,7 @@ import RecipeContainer from './RecipeContainer';
 import SearchBar from '../../components/search-bar/SearchBar';
 import SelectedRecipesPanel from '../../components/selected-recipes-panel/SelectedRecipesPanel';
 
-import './RecipesPage.css'
+import './RecipesPage.scss'
 
 function GenerateRecipesPage() {
   const [searchParam, setSearchParam] = useState("");

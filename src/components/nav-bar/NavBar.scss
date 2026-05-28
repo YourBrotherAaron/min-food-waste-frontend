@@ -1,0 +1,134 @@
+@use '../../breakpoints' as *;
+
+.header {
+    position: fixed;
+    inset: 12px 12px auto 12px;
+    z-index: 999;
+}
+
+.header-container {
+    background-color: var(--color-surface);
+    border: 2px solid #E7D2C0;
+    border-radius: 8px;
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 10px 14px;
+    box-sizing: border-box;
+}
+
+.header-logo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0px 10px;
+    border-right: 2px solid black;
+}
+
+.header-logo-text {
+    font-weight: 600;
+    font-size: 20px;
+
+    color: black;
+    text-decoration: none;
+    cursor: default;
+}
+
+/* ── Desktop nav ─────────────────────────────────────────────────────────── */
+.header-nav-icon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.header-nav {
+    display: flex;
+    justify-content: left;
+    gap: clamp(12px, 3vw, 48px);
+    padding: 0px 10px;
+}
+
+.nav-link {
+    color: rgb(0, 0, 0);
+}
+
+/* ── Mobile controls ─────────────────────────────────────────────────────── */
+.header-mobile-controls {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.hamburger-button {
+    color: #1a1a1a;
+    line-height: 0;
+}
+
+/* ── Mobile slide-down nav ───────────────────────────────────────────────── */
+.mobile-nav {
+    background-color: var(--color-surface);
+    border: 2px solid #E7D2C0;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+
+    display: flex;
+    flex-direction: column;
+
+    animation: slideDown 0.2s ease;
+}
+
+.mobile-nav-link {
+    padding: 14px 20px;
+    color: #1a1a1a;
+    font-size: 1rem;
+    font-weight: 500;
+    border-top: 1px solid var(--color-surface-border);
+}
+
+.mobile-nav-link:hover {
+    background-color: var(--color-surface-border);
+    color: #1a1a1a;
+}
+
+.mobile-nav-link.active {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: $bp-phone) {
+    .header {
+        inset: 0 0 auto 0;
+        border-radius: 0;
+    }
+
+    .header-logo {
+        border: none;
+    }
+
+    .header-container {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+    }
+
+    .header-nav-icon {
+        display: none;
+    }
+
+    .header-mobile-controls {
+        display: flex;
+    }
+}

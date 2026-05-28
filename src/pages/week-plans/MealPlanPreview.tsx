@@ -7,7 +7,6 @@ import { GoClock } from "react-icons/go";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useUpdateUserMealPlan } from "../../@hooks/useMealPlan";
-import { FaWheatAwnCircleExclamation } from "react-icons/fa6";
 
 type Props = {
   mealPlan: MealPlanResponse;
@@ -85,10 +84,14 @@ function MealPlanPreview({ mealPlan }: Props) {
           <p className="preview__sub-title">{previewMeals.map((meals) => truncate(meals.title))}</p>
         </div>
         <div className="meal-info">
-          <FaConciergeBell/>
-          <p>{mealPlan.meals.length} meals</p>
-          <GoClock/>
-          <p>Last opened, {formattedLastOpenedDate}</p>
+          <span>
+            <FaConciergeBell/>
+            <p>{mealPlan.meals.length} meals</p>
+          </span>
+          <span>
+            <GoClock/>
+            <p>Last opened, {formattedLastOpenedDate}</p>
+          </span>
         </div>
 
         <Link

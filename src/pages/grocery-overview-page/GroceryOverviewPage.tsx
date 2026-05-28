@@ -6,7 +6,10 @@ import DropdownList from "../../components/dropdown-list/DropdownList";
 import { buildGroceryList } from "../../utils/buildGroceryList";
 import { downloadGroceryListPdf } from "../../utils/downloadGroceryListPdf";
 
-import './GroceryOverviewPage.css'
+import { IoMdDownload } from "react-icons/io";
+
+
+import './GroceryOverviewPage.scss'
 
 function GroceryOverviewPage() {
   const [searchParams] = useSearchParams();
@@ -41,7 +44,8 @@ function GroceryOverviewPage() {
         className="button btn-fixed-action generate-shopping__button"
         onClick={() => downloadGroceryListPdf(groceryList)}
       >
-        Download as PDF
+        <IoMdDownload />
+        <span>Download as PDF</span>
       </button>
       <div className="ingredient-count">
         <p className="ingredient-count-text">Total ingredients: {groceryList.length}</p>

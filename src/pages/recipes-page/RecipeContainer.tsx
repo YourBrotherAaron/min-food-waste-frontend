@@ -8,7 +8,7 @@ import ReusableBlur from "../../components/reusable-blur/ReusableBlur";
 import RecipeInfo from "./RecipePreview";
 import { useAddFavorite, useRemoveFavorite } from "../../@hooks/useFavorites";
 
-type props = {
+type Props = {
     recipe: RecipeBase;
     initialLiked?: boolean;
     externalId?: number;
@@ -18,19 +18,21 @@ function RecipeContainer({
     recipe,
     initialLiked = false,
     externalId,
-}: props) {
+}: Props) {
     const [liked, setLiked] = useState(initialLiked);
     const addFavoritesMutation = useAddFavorite();
     const removeFavoriteMutation = useRemoveFavorite();
 
     const favoriteId = externalId ?? recipe.id;
 
-    const isSelected = useWeekPlanStore((state) => state.isSelected)
+    const selectedRecipes = useWeekPlanStore((state) => state.selectedRecipes)
     const addRecipe = useWeekPlanStore((state) => state.addRecipe)
     const removeRecipe = useWeekPlanStore((state) => state.removeRecipe)
 
+    const isSelected = selectedRecipes.some((r) => r.id === recipe.id)
+
     function onToggleSelect() {
-        if (isSelected(recipe.id)){
+        if (isSelected){
             removeRecipe(recipe.id);
         }
         else {
@@ -84,10 +86,10 @@ function RecipeContainer({
 
         <button
             type="button"
-            className={`recipe-selection-button ${isSelected(recipe.id) ? "remove" : "add"}`}
+            className={`recipe-selection-button ${isSelected ? "remove" : "add"}`}
             onClick={onToggleSelect}
         >
-            {isSelected(recipe.id) ? "remove" : "select"}
+            {isSelected ? "remove" : "select"}
         </button>
     </div>
   )

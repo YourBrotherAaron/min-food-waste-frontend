@@ -1,0 +1,12 @@
+services:
+  frontend:
+    image: foodieplanner-frontend
+    container_name: foodieplanner-frontend
+    ports:
+      - "80:80"
+    networks:
+      - foodieplanner-network
+
+networks:
+  foodieplanner-network:
+    external: true   # joins the network created by the backend compose

@@ -3,7 +3,7 @@ import LoginForm from './login-form/LoginForm';
 
 import { useSearchParams } from 'react-router-dom';
 
-import './AuthPage.css'
+import './AuthPage.scss'
 
 function AuthPage() {
     const [searchParams, setSearchParams] = useSearchParams();
