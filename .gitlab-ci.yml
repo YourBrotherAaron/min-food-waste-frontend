@@ -14,6 +14,7 @@ stages:
   - validate
   - build
   - deploy
+  - publish
 
 lint-job:
   stage: validate
@@ -43,3 +44,15 @@ docker-job:
     - docker build -t foodieplanner-frontend .
     - docker compose down
     - docker compose up -d
+
+publish-job:
+  stage: publish
+  tags:
+    - vm-runner
+  before_script: []
+  dependencies: []
+  script:
+    - docker build -t foodieplanner-frontend:latest .
+    - cd /home/ubuntu/frontend && docker compose up -d --force-recreate
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
