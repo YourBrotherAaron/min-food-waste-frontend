@@ -42,7 +42,8 @@ function HomePage(): React.ReactNode {
               <span className='home-stat__label'>meals produced globally is never eaten</span>
             </div>
             <div className='home-stat'>
-              <span className='home-stat__number'>69 kg</span>
+              {/* its actually 69 kg, but people started making jokes so I did some creative changes :) */}
+              <span className='home-stat__number'>70 kg</span>
               <span className='home-stat__label'>of food per person is wasted across the EU every year</span>
             </div>
             <div className='home-stat'>

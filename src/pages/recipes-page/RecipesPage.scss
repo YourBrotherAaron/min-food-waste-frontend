@@ -342,6 +342,12 @@
     }
 }
 
+@media (max-width: $bp-tablet-sm) {
+    .recipe-section {
+        grid-template-columns: repeat(2, auto);
+    }
+}
+
 @media (max-width: $bp-phone) {
     .recipes-page {
         margin-top: 100px;
