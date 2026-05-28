@@ -5,7 +5,7 @@ type FieldProps = {
     state: {
         value: string
         meta: {
-            errors: { message: string }[]
+            errors: unknown[]
             isTouched: boolean
             isBlurred: boolean
         }
@@ -40,7 +40,7 @@ function TextField({
                 className="input-field"
             />
             {shouldShowError && (
-                <span className='error-message'>{errors[0]?.message}</span>
+                <span className='error-message'>{(errors[0] as { message?: string } | undefined)?.message}</span>
             )}
         </div>
     )
