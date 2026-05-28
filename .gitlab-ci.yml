@@ -38,16 +38,8 @@ docker-job:
   stage: deploy
   image: docker:latest
   before_script: []
-  dependencies:
-    - build-job
+  dependencies: []
   script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $CI_REGISTRY_IMAGE:latest .
-    - docker push $CI_REGISTRY_IMAGE:latest
-    - apk add --no-cache openssh-client
-    - ssh -i $SSH_PRIVATE_KEY -o StrictHostKeyChecking=no $VM_USER@$VM_HOST "
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-        docker pull $CI_REGISTRY_IMAGE:latest &&
-        cd ~/frontend &&
-        docker compose down &&
-        docker compose up -d"
+    - docker build -t foodieplanner-frontend .
+    - docker compose down
+    - docker compose up -d
