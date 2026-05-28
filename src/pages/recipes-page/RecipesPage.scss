@@ -345,6 +345,7 @@
 @media (max-width: $bp-tablet-sm) {
     .recipe-section {
         grid-template-columns: repeat(2, auto);
+        gap: 25px 60px;
     }
 }
 
