@@ -5,7 +5,7 @@ type FieldProps = {
     state: {
         value: string
         meta: {
-            errors: any[]
+            errors: { message: string }[]
             isTouched: boolean
             isBlurred: boolean
         }

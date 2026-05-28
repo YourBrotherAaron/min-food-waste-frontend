@@ -79,7 +79,7 @@ export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
         startY: number,
         isFirstPage: boolean
     ) => {
-        let y = startY
+        const y = startY
         const headerOffset = isFirstPage ? rowH : 0
 
         items.forEach((ingredient, index) => {
