@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './DropdownList.css';
+import './DropdownList.scss';
 
 type DropdownItem = {
   label: string;

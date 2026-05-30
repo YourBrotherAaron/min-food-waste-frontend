@@ -350,6 +350,18 @@
 }
 
 @media (max-width: $bp-phone) {
+    .preview-modal {
+        width: auto;
+    }
+
+    .stat-section {
+        justify-content: space-between;
+    }
+
+    .stat-section > p {
+        text-align: center;
+    }
+
     .recipes-page {
         margin-top: 100px;
     }
