@@ -1,4 +1,5 @@
 import { FiPlus } from "react-icons/fi";
+import { MdOutlineCalendarMonth } from "react-icons/md";
 
 import { Link } from "react-router-dom";
 
@@ -27,6 +28,15 @@ function WeekPlans() {
         return <div className='weekplan-page__wrapper'>Error: {error.message}</div>
     }
 
+    if (sortedMealPlans.length === 0) {
+        return  <div className="weekplans-empty weekplan-page__wrapper">
+                    <MdOutlineCalendarMonth className="weekplans-empty__icon" />
+                    <p className="weekplans-empty__title">No meal plans yet</p>
+                    <p className="weekplans-empty__subtitle">Create your first meal plan and start planning your week</p>
+                    <Link className="button" to="/make-weekplan">Create a meal plan</Link>
+                </div>
+    }
+
     return (
         <div className='weekplan-page__wrapper'>
             <Link to="/make-weekplan" className='button btn-fixed-action create-new-weekplan__button'>
@@ -34,12 +44,12 @@ function WeekPlans() {
                 <p>Create new</p>
             </Link>
             <p className='page-title'>My week plans</p>
-            {sortedMealPlans?.map((mealPlan) => (
-                <MealPlanPreview
-                    key={mealPlan.id}
-                    mealPlan={mealPlan}
-                />
-            ))}
+                {sortedMealPlans.map((mealPlan) => (
+                    <MealPlanPreview
+                        key={mealPlan.id}
+                        mealPlan={mealPlan}
+                    />
+                ))}
         </div>
     )
 }
