@@ -4,6 +4,34 @@
     margin-top: 150px;
 }
 
+.weekplans-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.weekplans-empty__icon {
+    font-size: 64px;
+    color: var(--color-border-muted);
+}
+
+.weekplans-empty__title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.weekplans-empty__subtitle {
+    font-size: 1rem;
+    color: rgb(100, 100, 100);
+    max-width: 340px;
+}
+
 .meal-plan-preview__wrapper {
     text-align: left;
 
