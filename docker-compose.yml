@@ -4,6 +4,8 @@ services:
     container_name: foodieplanner-frontend
     ports:
       - "80:80"
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - foodieplanner-network
 
