@@ -1,3 +1,6 @@
+# Global ARG - for different nginx.confs
+ARG NGINX_CONF=nginx.conf
+
 # Phase 1 Build
 # Install dependencies, compile app, create dist
 FROM node:20-alpine AS build
