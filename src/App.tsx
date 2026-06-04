@@ -13,7 +13,7 @@ import WeekPlans from './pages/week-plans/WeekPlans'
 import UserProfile from './pages/user-profile/UserProfile'
 import ProtectedRoute from './components/protected-route/ProtectedRoute'
 
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import NotFoundPage from './pages/error-page/NotFoundPage'
 import ServiceUnavailablePage from './pages/error-page/ServiceUnavailablePage'
 
@@ -55,7 +55,9 @@ function App() {
                 <Route path='/settings' element={<UserProfile/>}/>
               </Route>
 
-              <Route path='*' element={<NotFoundPage/>}/>
+              <Route path='/not-found' element={<NotFoundPage/>}/>
+              
+              <Route path='*' element={<Navigate to="/not-found" replace />}/>
             </Routes>
           </div>
 

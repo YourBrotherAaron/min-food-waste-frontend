@@ -24,6 +24,10 @@ axiosClient.interceptors.response.use(
             useAuthStore.getState().clearAuth();
         }
 
+        if (status === 404) {
+            window.location.href = '/not-found';
+        }
+
         if (status === 503) {
             window.location.href = '/503';
         }
