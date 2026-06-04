@@ -12,7 +12,7 @@ RUN npm run build
 # Phase 2 Serve
 # Copies in the config, copies all files from phase 1, adds them to the nginx root
 FROM nginx:alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY ${NGINX_CONF} /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80

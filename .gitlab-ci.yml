@@ -41,7 +41,7 @@ docker-job:
   before_script: []
   dependencies: []
   script:
-    - docker build -t foodieplanner-frontend .
+    - docker build --build-arg NGINX_CONF=nginx.dev.conf -t foodieplanner-frontend .
     - docker compose down
     - docker compose up -d
 
@@ -52,7 +52,7 @@ publish-job:
   before_script: []
   dependencies: []
   script:
-    - docker build -t foodieplanner-frontend:latest .
+    - docker build --build-arg NGINX_CONF=nginx.conf -t foodieplanner-frontend:latest .
     - cd /home/ubuntu/frontend && docker compose up -d --force-recreate
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
