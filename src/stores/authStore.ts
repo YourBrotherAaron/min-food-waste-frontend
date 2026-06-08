@@ -9,10 +9,9 @@ type User = {
 
 type AuthStore = {
     user: User | null;
-    token: string | null;
 
-    setAuth: (user: User, token: string) => void;
-    clearAuth: () => void;
+    setUser: (user: User) => void;
+    clearUser: () => void;
     isLoggedIn: () => boolean;
 }
 
@@ -20,14 +19,13 @@ export const useAuthStore = create<AuthStore>()(
     persist(
         (set, get) => ({
             user: null,
-            token: null,
 
-            setAuth: (user, token) => set({ user, token }),
-            clearAuth: () => set({ user: null, token: null }),
-            isLoggedIn: () => get().token !== null,
+            setUser: (user) => set({ user }),
+            clearUser: () => set({ user: null }),
+            isLoggedIn: () => get().user !== null,
         }),
         {
-            name: "auth-storage", // key in localStorage
+            name: "auth-storage",
         }
     )
 )

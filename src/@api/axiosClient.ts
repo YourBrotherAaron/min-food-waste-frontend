@@ -3,17 +3,8 @@ import { useAuthStore } from "../stores/authStore";
 
 export const axiosClient = axios.create({
     baseURL: "/api",
+    withCredentials: true,
 });
-
-axiosClient.interceptors.request.use((config) => {
-    const token = useAuthStore.getState().token;
-
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-    }
-
-    return config;
-})
 
 axiosClient.interceptors.response.use(
     (response) => response,
@@ -21,7 +12,7 @@ axiosClient.interceptors.response.use(
         const status = error.response?.status;
 
         if (status === 401) {
-            useAuthStore.getState().clearAuth();
+            useAuthStore.getState().clearUser();
         }
 
         if (status === 404) {
