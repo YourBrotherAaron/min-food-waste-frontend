@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useAuthStore } from "../stores/authStore"
-import { login, signup, updateUser } from '../@api/services/authService'
+import { login, signup, logout, updateUser } from '../@api/services/authService'
 
 import type { SignupRequest, LoginRequest, AuthResponse, UpdateUserRequest } from '../@types/Authorization'
 
@@ -9,8 +9,8 @@ export const useAuth = () => {
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
-    const setAuth = useAuthStore((state) => state.setAuth)
-    const clearAuth = useAuthStore((state) => state.clearAuth)
+    const setUser = useAuthStore((state) => state.setUser)
+    const clearUser = useAuthStore((state) => state.clearUser)
     
     const handleLogin = async (request: LoginRequest) => {
         setIsLoading(true)
@@ -78,19 +78,17 @@ export const useAuth = () => {
             })
     }
 
-    const handleLogout = () => {
-        clearAuth();
+    const handleLogout = async () => {
+        await logout();
+        clearUser();
     }
 
     const handleAuthSuccess = (data: AuthResponse) => {
-        setAuth(
-            {
-                id: data.id,
-                name: data.name,
-                email: data.email
-            },
-            data.token
-        )
+        setUser({ 
+            id: data.id, 
+            name: data.name, 
+            email: data.email 
+        })
     }
 
     return {
@@ -103,15 +101,12 @@ export const useAuth = () => {
 }
 
 export const useUpdateUser = () => {
-    const setAuth = useAuthStore((state) => state.setAuth);
+    const setUser = useAuthStore((state) => state.setUser);
 
     return useMutation<AuthResponse, Error, UpdateUserRequest>({
         mutationFn: updateUser,
         onSuccess: (data) => {
-            setAuth(
-                { id: data.id, name: data.name, email: data.email },
-                data.token
-            );
+            setUser({ id: data.id, name: data.name, email: data.email });
         }
     });
 }

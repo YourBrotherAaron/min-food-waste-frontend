@@ -17,6 +17,10 @@ export const login = async (request: LoginRequest): Promise<AuthResponse> => {
     return response.data
 }
 
+export const logout = async (): Promise<void> => {
+    await axiosClient.post('/auth/logout');
+}
+
 export const updateUser = async (request: UpdateUserRequest): Promise<AuthResponse> => {
     const response = await axiosClient.patch<AuthResponse>(
         '/users/me/update',
