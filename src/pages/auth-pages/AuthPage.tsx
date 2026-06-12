@@ -10,8 +10,6 @@ function AuthPage() {
     
     const mode = searchParams.get('mode')
     const isRegister = mode !== 'login'
-    
-
 
     const toggleForm = () => {
         setSearchParams({
