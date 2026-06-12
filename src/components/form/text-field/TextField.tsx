@@ -45,7 +45,7 @@ function TextField({
             {shouldShowError && (
                 <span 
                     className='error-message'
-                    data-testid="textfield-error"
+                    data-testid={`${testId}-error`}
                 >{(errors[0] as { message?: string } | undefined)?.message}</span>
             )}
         </div>
