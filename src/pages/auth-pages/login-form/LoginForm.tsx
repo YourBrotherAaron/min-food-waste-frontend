@@ -30,9 +30,16 @@ function LoginForm() {
 	
   return (
     <div className="form">
-			<p className="form-title">Login now!</p>
+			<p 
+				className="form-title"
+				data-testid="login-title"
+			>Login now!</p>
+
 			{error && (
-				<p className="error-message">
+				<p 
+					className="error-message"
+					data-testid="login-error-message"
+				>
 					{error}
 				</p>
 			)}
@@ -52,6 +59,7 @@ function LoginForm() {
 							type="text"
 							placeholder="Jane@email.com"
 							isSubmitted={isSubmitted}
+							testId="login-email"
 						/>
 					)}
 				</Field>
@@ -62,12 +70,14 @@ function LoginForm() {
 							type="password"
 							placeholder="Password"
 							isSubmitted={isSubmitted}
+							testId="login-password"
 						/>
 					)}
 				</Field>
 
 				<button 
-					className='button form-submit' 
+					className='button form-submit'
+					data-testid="login-button"
 					type='submit'
 					onClick={() => setIsSubmitted(true)}
 				>
