@@ -10,8 +10,6 @@ function AuthPage() {
     
     const mode = searchParams.get('mode')
     const isRegister = mode !== 'login'
-    
-
 
     const toggleForm = () => {
         setSearchParams({
@@ -23,25 +21,23 @@ function AuthPage() {
             <div className='auth-page-form'>
                 {isRegister ? <RegisterForm /> : <LoginForm />}
 
-                <>
-                    {isRegister ? 
-                        <span>
-                            <span>Already have an account?</span>
-                            <span className='emphasis-text link' onClick={toggleForm}>
-                                {' '}
-                                Login
-                            </span>
+                {isRegister ? 
+                    <span>
+                        <span>Already have an account?</span>
+                        <span className='emphasis-text link' onClick={toggleForm}>
+                            {' '}
+                            Login
                         </span>
-                        : 
-                        <span>
-                            <span>No account yet?</span>
-                            <span className='emphasis-text link' onClick={toggleForm}>
-                                {' '}
-                                Register
-                            </span>
+                    </span>
+                    : 
+                    <span>
+                        <span>No account yet?</span>
+                        <span className='emphasis-text link' onClick={toggleForm}>
+                            {' '}
+                            Register
                         </span>
-                    }
-                </>
+                    </span>
+                }
             </div>
 
             <div className='auth-page-banner'>

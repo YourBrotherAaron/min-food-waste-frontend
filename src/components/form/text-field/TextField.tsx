@@ -19,11 +19,13 @@ function TextField({
     type,
     placeholder,
     isSubmitted,
+    testId
 }: {
     field: FieldProps
     type?: string
     placeholder?: string
     isSubmitted?: boolean
+    testId?: string
 }) {
     const { errors, isTouched, isBlurred } = field.state.meta;
 
@@ -38,9 +40,13 @@ function TextField({
                 onBlur={field.handleBlur}
                 placeholder={placeholder}
                 className="input-field"
+                data-testid={testId}
             />
             {shouldShowError && (
-                <span className='error-message'>{(errors[0] as { message?: string } | undefined)?.message}</span>
+                <span 
+                    className='error-message'
+                    data-testid={`${testId}-error`}
+                >{(errors[0] as { message?: string } | undefined)?.message}</span>
             )}
         </div>
     )

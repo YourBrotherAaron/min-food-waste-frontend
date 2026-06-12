@@ -29,3 +29,10 @@ dist-ssr
 *.sln
 *.sw?
 /src/pages/test-page-School
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
