@@ -32,9 +32,15 @@ function RegisterForm() {
 
   return (
     <div className='form'>
-			<p className='form-title'>Register now!</p>
+			<p
+				className='form-title'
+				data-testid="register-title"
+			>Register now!</p>
 			{error && (
-				<p className="error-message">
+				<p
+					className="error-message"
+					data-testid="register-error-message"
+				>
 					{error}
 				</p>
 			)}
@@ -49,47 +55,52 @@ function RegisterForm() {
 			>
 				<Field name="name">
 					{(field) => (
-						<TextField 
-							field={field} 
-							type='text' 
+						<TextField
+							field={field}
+							type='text'
 							placeholder='Jane'
 							isSubmitted={isSubmitted}
+							testId="register-name"
 						/>
 					)} 
 				</Field>
 				<Field name="email">
 					{(field) => (
-						<TextField 
-							field={field} 
-							type='email' 
+						<TextField
+							field={field}
+							type='email'
 							placeholder='Jane@email.com'
 							isSubmitted={isSubmitted}
+							testId="register-email"
 						/>
 					)} 
 				</Field>
 				<Field name="password">
 					{(field) => (
-						<TextField 
-							field={field} 
-							type='password' 
+						<TextField
+							field={field}
+							type='password'
 							placeholder='Password'
 							isSubmitted={isSubmitted}
+							testId="register-password"
 						/>
 					)} 
 				</Field>
 				<Field name="confirmPassword">
 					{(field) => (
-						<TextField 
-							field={field} 
-							type='password' 
+						<TextField
+							field={field}
+							type='password'
 							placeholder='Confirm password'
 							isSubmitted={isSubmitted}
+							testId="register-confirm-password"
 						/>
 					)} 
 				</Field>
 
-				<button 
-					className='button form-submit' 
+				<button
+					className='button form-submit'
+					data-testid="register-button"
 					type='submit'
 					onClick={() => setIsSubmitted(true)}
 				>

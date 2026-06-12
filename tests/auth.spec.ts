@@ -9,9 +9,9 @@ test.describe('login', () => {
     });
 
     await page.goto('/auth?mode=login');
-    await page.getByPlaceholder('Jane@email.com').fill('jane@email.com');
-    await page.getByPlaceholder('Password', { exact: true }).fill('secret123');
-    await page.getByRole('button', { name: 'Login' }).click();
+    await page.getByTestId('login-email').fill('jane@email.com');
+    await page.getByTestId('login-password').fill('secret123');
+    await page.getByTestId('login-button').click();
 
     await expect(page).toHaveURL('/make-weekplan');
   });
@@ -22,11 +22,11 @@ test.describe('login', () => {
     });
 
     await page.goto('/auth?mode=login');
-    await page.getByPlaceholder('Jane@email.com').fill('jane@email.com');
-    await page.getByPlaceholder('Password', { exact: true }).fill('wrong-password');
-    await page.getByRole('button', { name: 'Login' }).click();
+    await page.getByTestId('login-email').fill('jane@email.com');
+    await page.getByTestId('login-password').fill('wrong-password');
+    await page.getByTestId('login-button').click();
 
-    await expect(page.getByText('Email or password is incorrect.')).toBeVisible();
+    await expect(page.getByTestId('login-error-message')).toHaveText('Email or password is incorrect.');
     await expect(page).toHaveURL('/auth?mode=login');
   });
 
@@ -38,11 +38,11 @@ test.describe('login', () => {
     });
 
     await page.goto('/auth?mode=login');
-    await page.getByPlaceholder('Jane@email.com').fill('not-an-email');
-    await page.getByPlaceholder('Password', { exact: true }).fill('secret123');
-    await page.getByRole('button', { name: 'Login' }).click();
+    await page.getByTestId('login-email').fill('not-an-email');
+    await page.getByTestId('login-password').fill('secret123');
+    await page.getByTestId('login-button').click();
 
-    await expect(page.getByText('Invalid email format')).toBeVisible();
+    await expect(page.getByTestId('login-email-error')).toHaveText('Invalid email format');
     expect(apiWasCalled).toBe(false);
   });
 });
@@ -54,11 +54,11 @@ test.describe('register', () => {
     });
 
     await page.goto('/auth?mode=register');
-    await page.getByPlaceholder('Jane', { exact: true }).fill('Jane');
-    await page.getByPlaceholder('Jane@email.com').fill('jane@email.com');
-    await page.getByPlaceholder('Password', { exact: true }).fill('secret123');
-    await page.getByPlaceholder('Confirm password').fill('secret123');
-    await page.getByRole('button', { name: 'Signup' }).click();
+    await page.getByTestId('register-name').fill('Jane');
+    await page.getByTestId('register-email').fill('jane@email.com');
+    await page.getByTestId('register-password').fill('secret123');
+    await page.getByTestId('register-confirm-password').fill('secret123');
+    await page.getByTestId('register-button').click();
 
     await expect(page).toHaveURL('/make-weekplan');
   });
@@ -69,13 +69,13 @@ test.describe('register', () => {
     });
 
     await page.goto('/auth?mode=register');
-    await page.getByPlaceholder('Jane', { exact: true }).fill('Jane');
-    await page.getByPlaceholder('Jane@email.com').fill('taken@email.com');
-    await page.getByPlaceholder('Password', { exact: true }).fill('secret123');
-    await page.getByPlaceholder('Confirm password').fill('secret123');
-    await page.getByRole('button', { name: 'Signup' }).click();
+    await page.getByTestId('register-name').fill('Jane');
+    await page.getByTestId('register-email').fill('taken@email.com');
+    await page.getByTestId('register-password').fill('secret123');
+    await page.getByTestId('register-confirm-password').fill('secret123');
+    await page.getByTestId('register-button').click();
 
-    await expect(page.getByText('An account with this email already exists.')).toBeVisible();
+    await expect(page.getByTestId('register-error-message')).toHaveText('An account with this email already exists.');
   });
 
   test('mismatched passwords are rejected before reaching the server', async ({ page }) => {
@@ -86,13 +86,13 @@ test.describe('register', () => {
     });
 
     await page.goto('/auth?mode=register');
-    await page.getByPlaceholder('Jane', { exact: true }).fill('Jane');
-    await page.getByPlaceholder('Jane@email.com').fill('jane@email.com');
-    await page.getByPlaceholder('Password', { exact: true }).fill('secret123');
-    await page.getByPlaceholder('Confirm password').fill('different123');
-    await page.getByRole('button', { name: 'Signup' }).click();
+    await page.getByTestId('register-name').fill('Jane');
+    await page.getByTestId('register-email').fill('jane@email.com');
+    await page.getByTestId('register-password').fill('secret123');
+    await page.getByTestId('register-confirm-password').fill('different123');
+    await page.getByTestId('register-button').click();
 
-    await expect(page.getByText('Passwords do not match')).toBeVisible();
+    await expect(page.getByTestId('register-confirm-password-error')).toHaveText('Passwords do not match');
     expect(apiWasCalled).toBe(false);
   });
 });
