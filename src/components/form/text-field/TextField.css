@@ -1,17 +1,82 @@
 .text-field {
     display: flex;
     flex-direction: column;
+    gap: 6px;
     text-align: left;
 
     margin-bottom: 20px;
 }
 
-.input-field {
-    padding: 12px 8px;
-    width: 350px;
+.text-field__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1f241e;
+}
 
-    border: rgb(144, 144, 144) solid 1px;
+.text-field__control {
+    position: relative;
+}
+
+.input-field {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 14px;
+
+    border: 1px solid #c6c9c1;
     border-radius: 10px;
-    
+    background-color: white;
+
     font-size: 1rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-field:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(81, 106, 78, 0.22);
+}
+
+.input-field--with-toggle {
+    padding-right: 70px;
+}
+
+.input-field--error {
+    border-color: #b3412f;
+}
+
+.input-field--error:focus-visible {
+    border-color: #b3412f;
+    box-shadow: 0 0 0 3px rgba(179, 65, 47, 0.18);
+}
+
+.text-field__reveal {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: none;
+    padding: 6px 10px;
+    border-radius: 7px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.text-field__reveal:hover {
+    background-color: #fdf4ec;
+}
+
+.text-field__hint {
+    font-size: 0.82rem;
+    color: #5d6559;
+}
+
+.text-field .error-message {
+    font-size: 0.85rem;
+    color: #b3412f;
 }

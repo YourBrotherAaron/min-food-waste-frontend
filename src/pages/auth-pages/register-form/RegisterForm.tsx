@@ -32,13 +32,18 @@ function RegisterForm() {
 
   return (
     <div className='form'>
-			<p
-				className='form-title'
+			<h1
+				className='form-title heading'
 				data-testid="register-title"
-			>Register now!</p>
+			>Create your account</h1>
+			<p className='form-subtitle'>
+				Save meal plans, favourite recipes and grocery lists. It's free.
+			</p>
+
 			{error && (
 				<p
-					className="error-message"
+					className="form-alert"
+					role="alert"
 					data-testid="register-error-message"
 				>
 					{error}
@@ -47,6 +52,7 @@ function RegisterForm() {
 
 			<form
 				className='form-container'
+				noValidate
 				onSubmit={(e) => {
 					e.preventDefault()
 					e.stopPropagation()
@@ -57,7 +63,9 @@ function RegisterForm() {
 					{(field) => (
 						<TextField
 							field={field}
+							label='Name'
 							type='text'
+							autoComplete='given-name'
 							placeholder='Jane'
 							isSubmitted={isSubmitted}
 							testId="register-name"
@@ -68,7 +76,9 @@ function RegisterForm() {
 					{(field) => (
 						<TextField
 							field={field}
+							label='Email'
 							type='email'
+							autoComplete='email'
 							placeholder='Jane@email.com'
 							isSubmitted={isSubmitted}
 							testId="register-email"
@@ -79,7 +89,10 @@ function RegisterForm() {
 					{(field) => (
 						<TextField
 							field={field}
+							label='Password'
 							type='password'
+							autoComplete='new-password'
+							hint='At least 6 characters'
 							placeholder='Password'
 							isSubmitted={isSubmitted}
 							testId="register-password"
@@ -90,7 +103,9 @@ function RegisterForm() {
 					{(field) => (
 						<TextField
 							field={field}
+							label='Confirm password'
 							type='password'
+							autoComplete='new-password'
 							placeholder='Confirm password'
 							isSubmitted={isSubmitted}
 							testId="register-confirm-password"
@@ -102,9 +117,10 @@ function RegisterForm() {
 					className='button form-submit'
 					data-testid="register-button"
 					type='submit'
+					disabled={isLoading}
 					onClick={() => setIsSubmitted(true)}
 				>
-					{isLoading ? "Loading..." : "Signup"}
+					{isLoading ? "Creating account…" : "Create account"}
 				</button>
 			</form>
 		</div>
