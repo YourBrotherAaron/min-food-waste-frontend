@@ -30,14 +30,18 @@ function LoginForm() {
 	
   return (
     <div className="form">
-			<p 
-				className="form-title"
+			<h1
+				className="form-title heading"
 				data-testid="login-title"
-			>Login now!</p>
+			>Welcome back</h1>
+			<p className="form-subtitle">
+				Log in to see your meal plans, favourites and grocery lists.
+			</p>
 
 			{error && (
-				<p 
-					className="error-message"
+				<p
+					className="form-alert"
+					role="alert"
 					data-testid="login-error-message"
 				>
 					{error}
@@ -46,6 +50,7 @@ function LoginForm() {
 
 			<form
 				className="form-container"
+				noValidate
 				onSubmit={(e) => {
 					e.preventDefault()
 					e.stopPropagation()
@@ -56,7 +61,9 @@ function LoginForm() {
 					{(field) => (
 						<TextField
 							field={field}
-							type="text"
+							label="Email"
+							type="email"
+							autoComplete="email"
 							placeholder="Jane@email.com"
 							isSubmitted={isSubmitted}
 							testId="login-email"
@@ -67,7 +74,9 @@ function LoginForm() {
 					{(field) => (
 						<TextField
 							field={field}
+							label="Password"
 							type="password"
+							autoComplete="current-password"
 							placeholder="Password"
 							isSubmitted={isSubmitted}
 							testId="login-password"
@@ -79,9 +88,10 @@ function LoginForm() {
 					className='button form-submit'
 					data-testid="login-button"
 					type='submit'
+					disabled={isLoading}
 					onClick={() => setIsSubmitted(true)}
 				>
-					{isLoading ? "Loading..." : "Login"}
+					{isLoading ? "Logging in…" : "Log in"}
 				</button>
 			</form>
 
