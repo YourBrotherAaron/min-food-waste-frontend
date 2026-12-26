@@ -45,54 +45,163 @@ test.describe('login', () => {
     await expect(page.getByTestId('login-email-error')).toHaveText('Invalid email format');
     expect(apiWasCalled).toBe(false);
   });
+
+  test('an unconfirmed email address shows how to confirm it', async ({ page }) => {
+    await page.route('**/api/auth/login', async (route) => {
+      await route.fulfill({ status: 403, json: { title: 'Email not verified' } });
+    });
+
+    await page.goto('/auth?mode=login');
+    await page.getByTestId('login-email').fill('jane@email.com');
+    await page.getByTestId('login-password').fill('secret123');
+    await page.getByTestId('login-button').click();
+
+    await expect(page.getByTestId('check-email')).toContainText('jane@email.com');
+  });
 });
 
 test.describe('register', () => {
-  test('successful registration redirects to /make-weekplan', async ({ page }) => {
+  test('sends a link and allows sending it again after a minute', async ({ page }) => {
+    const requests: unknown[] = [];
     await page.route('**/api/auth/register', async (route) => {
+      requests.push(route.request().postDataJSON());
+      await route.fulfill({ status: 202 });
+    });
+
+    await page.clock.install();
+    await page.goto('/auth?mode=register');
+    await page.getByTestId('register-email').fill('jane@email.com');
+    await page.getByTestId('register-button').click();
+
+    await expect(page.getByTestId('check-email')).toContainText('jane@email.com');
+    await expect(page.getByTestId('resend-button')).toBeDisabled();
+
+    await page.clock.runFor(60_000);
+    await page.getByTestId('resend-button').click();
+
+    await expect.poll(() => requests).toEqual([{ email: 'jane@email.com' }, { email: 'jane@email.com' }]);
+    await expect(page.getByTestId('resend-button')).toHaveText(/Send again in/);
+  });
+
+  test('too many attempts show an error message', async ({ page }) => {
+    await page.route('**/api/auth/register', async (route) => {
+      await route.fulfill({ status: 429, json: { error: 'Too many requests' } });
+    });
+
+    await page.goto('/auth?mode=register');
+    await page.getByTestId('register-email').fill('jane@email.com');
+    await page.getByTestId('register-button').click();
+
+    await expect(page.getByTestId('register-error-message')).toContainText('Too many attempts');
+  });
+
+  test('invalid email is rejected before reaching the server', async ({ page }) => {
+    let apiWasCalled = false;
+    await page.route('**/api/auth/register', async (route) => {
+      apiWasCalled = true;
+      await route.fulfill({ status: 202 });
+    });
+
+    await page.goto('/auth?mode=register');
+    await page.getByTestId('register-email').fill('not-an-email');
+    await page.getByTestId('register-button').click();
+
+    await expect(page.getByTestId('register-email-error')).toHaveText('Invalid email format');
+    expect(apiWasCalled).toBe(false);
+  });
+});
+
+test.describe('verify email', () => {
+  test('choosing a name and password logs in', async ({ page }) => {
+    let request: unknown;
+    await page.route('**/api/auth/verify-email', async (route) => {
+      request = route.request().postDataJSON();
       await route.fulfill({ status: 200, json: fakeUser });
     });
 
-    await page.goto('/auth?mode=register');
-    await page.getByTestId('register-name').fill('Jane');
-    await page.getByTestId('register-email').fill('jane@email.com');
-    await page.getByTestId('register-password').fill('secret123');
-    await page.getByTestId('register-confirm-password').fill('secret123');
-    await page.getByTestId('register-button').click();
+    await page.goto('/verify-email#token=abc-123');
+    await page.getByTestId('verify-name').fill('Jane');
+    await page.getByTestId('verify-password').fill('secret123');
+    await page.getByTestId('verify-confirm-password').fill('secret123');
+    await page.getByTestId('verify-button').click();
 
     await expect(page).toHaveURL('/make-weekplan');
+    expect(request).toEqual({ token: 'abc-123', name: 'Jane', password: 'secret123', confirmPassword: 'secret123' });
   });
 
-  test('existing email shows a duplicate-account error', async ({ page }) => {
-    await page.route('**/api/auth/register', async (route) => {
-      await route.fulfill({ status: 409, json: { message: 'Conflict' } });
+  test('an old link shows an error message', async ({ page }) => {
+    await page.route('**/api/auth/verify-email', async (route) => {
+      await route.fulfill({ status: 400, json: { title: 'Invalid verification token' } });
     });
 
-    await page.goto('/auth?mode=register');
-    await page.getByTestId('register-name').fill('Jane');
-    await page.getByTestId('register-email').fill('taken@email.com');
-    await page.getByTestId('register-password').fill('secret123');
-    await page.getByTestId('register-confirm-password').fill('secret123');
-    await page.getByTestId('register-button').click();
+    await page.goto('/verify-email#token=old');
+    await page.getByTestId('verify-name').fill('Jane');
+    await page.getByTestId('verify-password').fill('secret123');
+    await page.getByTestId('verify-confirm-password').fill('secret123');
+    await page.getByTestId('verify-button').click();
 
-    await expect(page.getByTestId('register-error-message')).toHaveText('An account with this email already exists.');
+    await expect(page.getByTestId('verify-error-message')).toContainText('invalid or has expired');
   });
 
   test('mismatched passwords are rejected before reaching the server', async ({ page }) => {
     let apiWasCalled = false;
-    await page.route('**/api/auth/register', async (route) => {
+    await page.route('**/api/auth/verify-email', async (route) => {
       apiWasCalled = true;
       await route.fulfill({ status: 200, json: fakeUser });
     });
 
-    await page.goto('/auth?mode=register');
-    await page.getByTestId('register-name').fill('Jane');
-    await page.getByTestId('register-email').fill('jane@email.com');
-    await page.getByTestId('register-password').fill('secret123');
-    await page.getByTestId('register-confirm-password').fill('different123');
-    await page.getByTestId('register-button').click();
+    await page.goto('/verify-email#token=abc-123');
+    await page.getByTestId('verify-name').fill('Jane');
+    await page.getByTestId('verify-password').fill('secret123');
+    await page.getByTestId('verify-confirm-password').fill('different123');
+    await page.getByTestId('verify-button').click();
 
-    await expect(page.getByTestId('register-confirm-password-error')).toHaveText('Passwords do not match');
+    await expect(page.getByTestId('verify-confirm-password-error')).toHaveText('Passwords do not match');
     expect(apiWasCalled).toBe(false);
+  });
+});
+
+test.describe('change email', () => {
+  test('is only confirmed after pressing the button', async ({ page }) => {
+    const tokens: string[] = [];
+    await page.route('**/api/auth/confirm-email-change', async (route) => {
+      tokens.push(route.request().postDataJSON().token);
+      await route.fulfill({ status: 204 });
+    });
+
+    await page.goto('/confirm-email#token=abc-123');
+    await expect(page.getByTestId('confirm-email-button')).toBeVisible();
+    expect(tokens).toEqual([]);
+    await page.getByTestId('confirm-email-button').click();
+
+    await expect(page.getByTestId('confirm-email-done')).toBeVisible();
+    expect(tokens).toEqual(['abc-123']);
+  });
+
+  test('an old link shows an error message', async ({ page }) => {
+    await page.route('**/api/auth/confirm-email-change', async (route) => {
+      await route.fulfill({ status: 400, json: { title: 'Invalid verification token' } });
+    });
+
+    await page.goto('/confirm-email#token=old');
+    await page.getByTestId('confirm-email-button').click();
+
+    await expect(page.getByTestId('confirm-email-error')).toContainText('invalid or has expired');
+  });
+
+  test('settings keep the current address until the new one is confirmed', async ({ page }) => {
+    await page.addInitScript((user) => {
+      localStorage.setItem('auth-storage', JSON.stringify({ state: { user }, version: 0 }));
+    }, fakeUser);
+    await page.route('**/api/users/me/update', async (route) => {
+      await route.fulfill({ status: 200, json: fakeUser });
+    });
+
+    await page.goto('/settings');
+    await page.getByPlaceholder('Your email').fill('new@email.com');
+    await page.getByRole('button', { name: 'Save Changes' }).click();
+
+    await expect(page.getByText('open the link we sent to new@email.com')).toBeVisible();
+    await expect(page.getByPlaceholder('Your email')).toHaveValue('jane@email.com');
   });
 });

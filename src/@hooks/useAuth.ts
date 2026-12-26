@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useAuthStore } from "../stores/authStore"
-import { login, signup, logout, updateUser } from '../@api/services/authService'
+import { login, signup, verifyEmail, logout, updateUser } from '../@api/services/authService'
 
-import type { SignupRequest, LoginRequest, AuthResponse, UpdateUserRequest } from '../@types/Authorization'
+import type { LoginRequest, AuthResponse, UpdateUserRequest, VerifyEmailRequest } from '../@types/Authorization'
 
 export const useAuth = () => {
     const [error, setError] = useState("");
@@ -31,6 +31,12 @@ export const useAuth = () => {
                     case 401:
                         setError("Email or password is incorrect.")
                         break
+                    case 403:
+                        // The email address isn't confirmed yet: the login form shows what to do
+                        break
+                    case 429:
+                        setError("Too many attempts. Please wait a few minutes and try again.")
+                        break
                     case 500:
                         setError("Something went wrong. Please try again later.")
                         break
@@ -45,11 +51,37 @@ export const useAuth = () => {
             })
     }
 
-    const handleSignup = async (request: SignupRequest) => {    
+    const handleSignup = async (email: string) => {
         setIsLoading(true)
         setError('')
 
-        return signup(request)
+        return signup(email)
+            .catch((error) => {
+                if (!error.response) {
+                    setError("Could not connect to the server. Please try again later.");
+                    throw error;
+                }
+
+                switch (error.response.status) {
+                    case 429:
+                        setError("Too many attempts. Please wait a few minutes and try again.")
+                        break
+                    default:
+                        setError("Something went wrong. Please try again later.")
+                        break
+                }
+                throw error
+            })
+            .finally(() => {
+                setIsLoading(false)
+            })
+    }
+
+    const handleVerifyEmail = async (request: VerifyEmailRequest) => {
+        setIsLoading(true)
+        setError('')
+
+        return verifyEmail(request)
             .then((data) => {
                 handleAuthSuccess(data)
                 return data
@@ -61,15 +93,12 @@ export const useAuth = () => {
                 }
 
                 switch (error.response.status) {
-                case 409:
-                    setError("An account with this email already exists.")
-                    break
-                case 500:
-                    setError("Something went wrong. Please try again later.")
-                    break
-                default:
-                    setError("Something went wrong. Please try again.")
-                    break
+                    case 400:
+                        setError("This link is invalid or has expired. Create your account again to get a new one.")
+                        break
+                    default:
+                        setError("Something went wrong. Please try again later.")
+                        break
                 }
                 throw error
             })
@@ -96,6 +125,7 @@ export const useAuth = () => {
         isLoading,
         handleLogin,
         handleSignup,
+        handleVerifyEmail,
         handleLogout,
     }
 }

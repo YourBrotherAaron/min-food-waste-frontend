@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useForm } from '@tanstack/react-form'
+import { isAxiosError } from 'axios'
 import { MdAccountCircle } from 'react-icons/md'
 
 import { useAuthStore } from '../../stores/authStore'
@@ -34,10 +35,25 @@ function UserProfile() {
         onSubmit: async ({ value }) => {
             setProfileFeedback(null)
             try {
-                await updateProfile(value)
-                setProfileFeedback({ type: 'success', message: 'Changes saved!' })
-            } catch {
-                setProfileFeedback({ type: 'error', message: 'Something went wrong. Please try again.' })
+                const { email: currentEmail } = await updateProfile(value)
+                const emailChanges = value.email.trim().toLowerCase() !== currentEmail.toLowerCase()
+
+                // The backend keeps the current address until the link in the new inbox is opened
+                profileForm.setFieldValue('email', currentEmail)
+                setProfileFeedback({
+                    type: 'success',
+                    message: emailChanges
+                        ? `Almost done: open the link we sent to ${value.email} to change your email address.`
+                        : 'Changes saved!',
+                })
+            } catch (error) {
+                const tooMany = isAxiosError(error) && error.response?.status === 429
+                setProfileFeedback({
+                    type: 'error',
+                    message: tooMany
+                        ? 'Too many changes. Please try again later.'
+                        : 'Something went wrong. Please try again.',
+                })
             }
         },
     })
