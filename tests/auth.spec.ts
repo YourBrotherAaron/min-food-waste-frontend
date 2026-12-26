@@ -161,6 +161,117 @@ test.describe('verify email', () => {
   });
 });
 
+test.describe('forgot password', () => {
+  test('asks for a link from the login form and allows sending it again after a minute', async ({ page }) => {
+    const requests: unknown[] = [];
+    await page.route('**/api/auth/forgot-password', async (route) => {
+      requests.push(route.request().postDataJSON());
+      await route.fulfill({ status: 202 });
+    });
+
+    await page.clock.install();
+    await page.goto('/auth?mode=login');
+    await page.getByTestId('forgot-password-link').click();
+    await expect(page).toHaveURL('/forgot-password');
+    await page.getByTestId('forgot-email').fill('jane@email.com');
+    await page.getByTestId('forgot-button').click();
+
+    // Must not say that the account exists
+    await expect(page.getByTestId('check-email')).toContainText('If jane@email.com has an account');
+    await expect(page.getByTestId('resend-button')).toBeDisabled();
+
+    await page.clock.runFor(60_000);
+    await page.getByTestId('resend-button').click();
+
+    await expect.poll(() => requests).toEqual([{ email: 'jane@email.com' }, { email: 'jane@email.com' }]);
+    await expect(page.getByTestId('resend-button')).toHaveText(/Send again in/);
+  });
+
+  test('too many attempts show an error message', async ({ page }) => {
+    await page.route('**/api/auth/forgot-password', async (route) => {
+      await route.fulfill({ status: 429, json: { error: 'Too many requests' } });
+    });
+
+    await page.goto('/forgot-password');
+    await page.getByTestId('forgot-email').fill('jane@email.com');
+    await page.getByTestId('forgot-button').click();
+
+    await expect(page.getByTestId('forgot-error-message')).toContainText('Too many attempts');
+  });
+
+  test('invalid email is rejected before reaching the server, and can be corrected', async ({ page }) => {
+    let apiWasCalled = false;
+    await page.route('**/api/auth/forgot-password', async (route) => {
+      apiWasCalled = true;
+      await route.fulfill({ status: 202 });
+    });
+
+    await page.goto('/forgot-password');
+    await page.getByTestId('forgot-email').fill('not-an-email');
+    await page.getByTestId('forgot-button').click();
+
+    await expect(page.getByTestId('forgot-email-error')).toHaveText('Invalid email format');
+    expect(apiWasCalled).toBe(false);
+
+    await page.getByTestId('forgot-email').fill('jane@email.com');
+    await page.getByTestId('forgot-email').press('Enter');
+    await expect(page.getByTestId('check-email')).toBeVisible();
+  });
+});
+
+test.describe('reset password', () => {
+  test('choosing a new password logs in and drops the used link from the history', async ({ page }) => {
+    let request: unknown;
+    await page.route('**/api/auth/reset-password', async (route) => {
+      request = route.request().postDataJSON();
+      await route.fulfill({ status: 200, json: fakeUser });
+    });
+
+    await page.goto('/auth?mode=login');
+    await page.goto('/reset-password#token=abc-123');
+    await page.getByTestId('reset-password').fill('secret123');
+    await page.getByTestId('reset-confirm-password').fill('secret123');
+    await page.getByTestId('reset-confirm-password').press('Enter');
+
+    await expect(page).toHaveURL('/make-weekplan');
+    expect(request).toEqual({ token: 'abc-123', password: 'secret123', confirmPassword: 'secret123' });
+
+    await page.goBack();
+    await expect(page).toHaveURL('/auth?mode=login');
+  });
+
+  test('an old link shows an error message and the way to a new one', async ({ page }) => {
+    await page.route('**/api/auth/reset-password', async (route) => {
+      await route.fulfill({ status: 400, json: { title: 'Invalid verification token' } });
+    });
+
+    await page.goto('/reset-password#token=old');
+    await page.getByTestId('reset-password').fill('secret123');
+    await page.getByTestId('reset-confirm-password').fill('secret123');
+    await page.getByTestId('reset-button').click();
+
+    await expect(page.getByTestId('reset-error-message')).toContainText('invalid or has expired');
+    await page.getByRole('link', { name: 'Get a new one' }).click();
+    await expect(page.getByTestId('forgot-title')).toBeVisible();
+  });
+
+  test('mismatched passwords are rejected before reaching the server', async ({ page }) => {
+    let apiWasCalled = false;
+    await page.route('**/api/auth/reset-password', async (route) => {
+      apiWasCalled = true;
+      await route.fulfill({ status: 200, json: fakeUser });
+    });
+
+    await page.goto('/reset-password#token=abc-123');
+    await page.getByTestId('reset-password').fill('secret123');
+    await page.getByTestId('reset-confirm-password').fill('different123');
+    await page.getByTestId('reset-button').click();
+
+    await expect(page.getByTestId('reset-confirm-password-error')).toHaveText('Passwords do not match');
+    expect(apiWasCalled).toBe(false);
+  });
+});
+
 test.describe('change email', () => {
   test('is only confirmed after pressing the button', async ({ page }) => {
     const tokens: string[] = [];

@@ -7,6 +7,8 @@ import HomePage from './pages/home-page/HomePage'
 import AuthPage from './pages/auth-pages/AuthPage'
 import VerifyEmailPage from './pages/auth-pages/verify-email/VerifyEmailPage'
 import ConfirmEmailPage from './pages/auth-pages/confirm-email/ConfirmEmailPage'
+import ForgotPasswordPage from './pages/auth-pages/forgot-password/ForgotPasswordPage'
+import ResetPasswordPage from './pages/auth-pages/reset-password/ResetPasswordPage'
 import GenerateRecipesPage from './pages/recipes-page/GenerateRecipesPage'
 import FavoritesPage from './pages/favorites-page/FavoritesPage'
 import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPage'
@@ -48,6 +50,8 @@ function App() {
               <Route path='/auth' element={<AuthPage/>}/>
               <Route path='/verify-email' element={<VerifyEmailPage/>}/>
               <Route path='/confirm-email' element={<ConfirmEmailPage/>}/>
+              <Route path='/forgot-password' element={<ForgotPasswordPage/>}/>
+              <Route path='/reset-password' element={<ResetPasswordPage/>}/>
               <Route path='/503' element={<ServiceUnavailablePage/>}/>
 
               <Route element={<ProtectedRoute/>}>

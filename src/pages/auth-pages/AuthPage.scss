@@ -129,6 +129,11 @@
     margin-bottom: 0;
 }
 
+.form-forgot-link {
+    align-self: flex-end;
+    font-size: 0.9rem;
+}
+
 /* Doubled class so it wins over the global .button rule in common.css,
    which is loaded after this file */
 .button.form-submit {

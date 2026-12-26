@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from "@tanstack/react-form"
 import { isAxiosError } from "axios"
 
@@ -103,6 +103,13 @@ function LoginForm() {
 						/>
 					)}
 				</Field>
+				<Link
+					className='auth-card__switch-button form-forgot-link'
+					data-testid="forgot-password-link"
+					to='/forgot-password'
+				>
+					Forgot password?
+				</Link>
 
 				<button 
 					className='button form-submit'

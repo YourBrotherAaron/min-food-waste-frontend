@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useAuthStore } from "../stores/authStore"
-import { login, signup, verifyEmail, logout, updateUser } from '../@api/services/authService'
+import { login, signup, verifyEmail, forgotPassword, resetPassword, logout, updateUser } from '../@api/services/authService'
 
-import type { LoginRequest, AuthResponse, UpdateUserRequest, VerifyEmailRequest } from '../@types/Authorization'
+import type { LoginRequest, AuthResponse, ResetPasswordRequest, UpdateUserRequest, VerifyEmailRequest } from '../@types/Authorization'
 
 export const useAuth = () => {
     const [error, setError] = useState("");
@@ -51,11 +51,12 @@ export const useAuth = () => {
             })
     }
 
-    const handleSignup = async (email: string) => {
+    // For the requests that make the backend send an email with a link
+    const requestLink = async (request: () => Promise<void>) => {
         setIsLoading(true)
         setError('')
 
-        return signup(email)
+        return request()
             .catch((error) => {
                 if (!error.response) {
                     setError("Could not connect to the server. Please try again later.");
@@ -77,11 +78,16 @@ export const useAuth = () => {
             })
     }
 
-    const handleVerifyEmail = async (request: VerifyEmailRequest) => {
+    const handleSignup = (email: string) => requestLink(() => signup(email))
+
+    const handleForgotPassword = (email: string) => requestLink(() => forgotPassword(email))
+
+    // For the pages behind those links, which log the user in
+    const submitLink = async (request: () => Promise<AuthResponse>, howToGetANewLink: string) => {
         setIsLoading(true)
         setError('')
 
-        return verifyEmail(request)
+        return request()
             .then((data) => {
                 handleAuthSuccess(data)
                 return data
@@ -94,7 +100,7 @@ export const useAuth = () => {
 
                 switch (error.response.status) {
                     case 400:
-                        setError("This link is invalid or has expired. Create your account again to get a new one.")
+                        setError(`This link is invalid or has expired. ${howToGetANewLink}`)
                         break
                     default:
                         setError("Something went wrong. Please try again later.")
@@ -106,6 +112,12 @@ export const useAuth = () => {
                 setIsLoading(false)
             })
     }
+
+    const handleVerifyEmail = (request: VerifyEmailRequest) =>
+        submitLink(() => verifyEmail(request), "Create your account again to get a new one.")
+
+    const handleResetPassword = (request: ResetPasswordRequest) =>
+        submitLink(() => resetPassword(request), "Ask for a new one below.")
 
     const handleLogout = async () => {
         await logout();
@@ -126,6 +138,8 @@ export const useAuth = () => {
         handleLogin,
         handleSignup,
         handleVerifyEmail,
+        handleForgotPassword,
+        handleResetPassword,
         handleLogout,
     }
 }
