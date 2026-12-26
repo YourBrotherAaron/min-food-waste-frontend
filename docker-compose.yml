@@ -2,11 +2,32 @@ services:
   frontend:
     image: foodieplanner-frontend
     container_name: foodieplanner-frontend
+    # Only this machine: visitors come in through the tunnel
     ports:
-      - "80:80"
+      - "127.0.0.1:80:80"
     networks:
       - foodieplanner-network
+      - tunnel
+
+  # Only on the server: docker compose --profile tunnel up -d
+  # Put TUNNEL_TOKEN in the .env file there, and point the tunnel to http://foodieplanner-frontend:80
+  # Build the image with nginx.dev.conf: Cloudflare handles https, and nginx.conf would keep redirecting
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    container_name: foodieplanner-cloudflared
+    profiles: [tunnel]
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    restart: unless-stopped
+    networks:
+      tunnel:
+        ipv4_address: 10.77.0.10 # nginx trusts this address
 
 networks:
   foodieplanner-network:
     external: true   # joins the network created by the backend compose
+  tunnel:
+    ipam:
+      config:
+        - subnet: 10.77.0.0/24
