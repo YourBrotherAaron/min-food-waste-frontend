@@ -1,6 +1,6 @@
 import { axiosClient } from "../axiosClient";
 import { withSessionLock } from "../session";
-import type { AuthResponse, LoginRequest, UpdateUserRequest, VerifyEmailRequest } from "../../@types/Authorization";
+import type { AuthResponse, LoginRequest, ResetPasswordRequest, UpdateUserRequest, VerifyEmailRequest } from "../../@types/Authorization";
 
 // Sends an email with a link. The answer is the same whether or not the address already has an account.
 export const signup = async (email: string): Promise<void> => {
@@ -17,6 +17,19 @@ export const verifyEmail = async (request: VerifyEmailRequest): Promise<AuthResp
 
 export const confirmEmailChange = async (token: string): Promise<void> => {
     await axiosClient.post('/auth/confirm-email-change', { token });
+}
+
+// The answer is the same whether or not the address has an account
+export const forgotPassword = async (email: string): Promise<void> => {
+    await axiosClient.post('/auth/forgot-password', { email });
+}
+
+export const resetPassword = async (request: ResetPasswordRequest): Promise<AuthResponse> => {
+    const response = await axiosClient.post<AuthResponse>(
+        '/auth/reset-password',
+        request
+    );
+    return response.data;
 }
 
 export const getCurrentUser = async (): Promise<AuthResponse> => {

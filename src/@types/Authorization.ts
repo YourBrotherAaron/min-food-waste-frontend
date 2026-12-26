@@ -11,6 +11,12 @@ export type VerifyEmailRequest = {
     confirmPassword: string;
 }
 
+export type ResetPasswordRequest = {
+    token: string;
+    password: string;
+    confirmPassword: string;
+}
+
 export type LoginRequest = {
     email: string;
     password: string;

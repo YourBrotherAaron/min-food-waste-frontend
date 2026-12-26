@@ -5,12 +5,13 @@ import { useAuth } from '../../../@hooks/useAuth'
 // The backend sends an address at most one email per minute
 const RESEND_WAIT_SECONDS = 60
 
-function CheckEmail({ email, message, onChangeEmail }: {
+function CheckEmail({ email, message, isPasswordReset, onChangeEmail }: {
 	email: string
-	message: string
+	message?: string
+	isPasswordReset?: boolean
 	onChangeEmail: () => void
 }) {
-	const { handleSignup, error, isLoading } = useAuth()
+	const { handleSignup, handleForgotPassword, error, isLoading } = useAuth()
 	const [secondsLeft, setSecondsLeft] = useState(RESEND_WAIT_SECONDS)
 
 	const isWaiting = secondsLeft > 0
@@ -25,7 +26,7 @@ function CheckEmail({ email, message, onChangeEmail }: {
 
 	const resend = async () => {
 		try {
-			await handleSignup(email)
+			await (isPasswordReset ? handleForgotPassword(email) : handleSignup(email))
 			setSecondsLeft(RESEND_WAIT_SECONDS)
 		} catch {
 			// useAuth already set the error message
@@ -35,9 +36,16 @@ function CheckEmail({ email, message, onChangeEmail }: {
 	return (
 		<div className='form' data-testid="check-email">
 			<h1 className='form-title heading'>Check your email</h1>
-			<p className='form-subtitle'>
-				{message} We sent an email to <strong>{email}</strong>. The link in it works for 24 hours.
-			</p>
+			{isPasswordReset ? (
+				<p className='form-subtitle'>
+					If <strong>{email}</strong> has an account, we sent it an email with a link to choose a new password. The
+					link works for 1 hour.
+				</p>
+			) : (
+				<p className='form-subtitle'>
+					{message} We sent an email to <strong>{email}</strong>. The link in it works for 24 hours.
+				</p>
+			)}
 
 			{error && (
 				<p className="form-alert" role="alert">{error}</p>
