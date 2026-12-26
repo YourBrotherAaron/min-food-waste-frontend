@@ -1,4 +1,5 @@
 import { axiosClient } from "../axiosClient";
+import { withSessionLock } from "../session";
 import type { AuthResponse, SignupRequest, LoginRequest, UpdateUserRequest } from "../../@types/Authorization";
 
 export const signup = async (request: SignupRequest): Promise<AuthResponse> => {
@@ -18,7 +19,8 @@ export const login = async (request: LoginRequest): Promise<AuthResponse> => {
 }
 
 export const logout = async (): Promise<void> => {
-    await axiosClient.post('/auth/logout');
+    // Waits for a refresh that is still running, so it can't log the user back in
+    await withSessionLock(() => axiosClient.post('/auth/logout'));
 }
 
 export const updateUser = async (request: UpdateUserRequest): Promise<AuthResponse> => {
