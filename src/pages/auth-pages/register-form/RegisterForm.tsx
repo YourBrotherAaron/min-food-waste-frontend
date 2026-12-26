@@ -19,7 +19,8 @@ function RegisterForm() {
 		},
 		validators: {
 			onSubmit: signupFormSchema,
-			onBlur: signupFormSchema
+			// onChange, not onBlur: Enter submits without leaving the field, so an old error would block the form
+			onChange: signupFormSchema
 		},
 		onSubmit: async ({ value }) => {
 			try {
