@@ -23,7 +23,8 @@ function LoginForm() {
 		},
 		validators: {
 			onSubmit: loginFormSchema,
-			onBlur: loginFormSchema,
+			// onChange, not onBlur: Enter submits without leaving the field, so an old error would block the form
+			onChange: loginFormSchema,
 		},
 		onSubmit: async ({ value}) => {
 			try {

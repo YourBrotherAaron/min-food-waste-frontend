@@ -24,7 +24,8 @@ function VerifyEmailPage() {
 		},
 		validators: {
 			onSubmit: verifyEmailSchema,
-			onBlur: verifyEmailSchema
+			// onChange, not onBlur: Enter submits without leaving the field, so an old error would block the form
+			onChange: verifyEmailSchema
 		},
 		onSubmit: async ({ value }) => {
 			try {

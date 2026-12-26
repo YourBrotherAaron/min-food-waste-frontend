@@ -30,7 +30,8 @@ function UserProfile() {
         },
         validators: {
             onSubmit: updateProfileSchema,
-            onBlur: updateProfileSchema,
+            // onChange, not onBlur: Enter submits without leaving the field, so an old error would block the form
+            onChange: updateProfileSchema,
         },
         onSubmit: async ({ value }) => {
             setProfileFeedback(null)
@@ -66,7 +67,8 @@ function UserProfile() {
         },
         validators: {
             onSubmit: changePasswordSchema,
-            onBlur: changePasswordSchema,
+            // onChange, not onBlur: Enter submits without leaving the field, so an old error would block the form
+            onChange: changePasswordSchema,
         },
         onSubmit: async ({ value }) => {
             setPasswordFeedback(null)
