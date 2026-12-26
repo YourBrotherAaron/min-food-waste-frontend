@@ -30,7 +30,7 @@ function VerifyEmailPage() {
 			try {
 				await handleVerifyEmail({ token, ...value })
 				// Replace: going back would show a link that is already used
-				navigate("/make-weekplan", { replace: true })
+				void navigate("/make-weekplan", { replace: true })
 			} catch {
 				// useAuth already set the error message
 			}
@@ -54,7 +54,7 @@ function VerifyEmailPage() {
 				onSubmit={(e) => {
 					e.preventDefault()
 					e.stopPropagation()
-					handleSubmit()
+					void handleSubmit()
 				}}
 			>
 				<Field name="name">
