@@ -4,6 +4,9 @@
 ### Claude files ###
 .claude
 
+# Secrets, such as the tunnel token
+.env
+
 # Logs
 logs
 *.log

@@ -2,6 +2,7 @@ services:
   frontend:
     image: foodieplanner-frontend
     container_name: foodieplanner-frontend
+    restart: unless-stopped
     # Only this machine: visitors come in through the tunnel
     ports:
       - "127.0.0.1:80:80"
