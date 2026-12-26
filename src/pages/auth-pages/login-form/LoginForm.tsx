@@ -1,10 +1,12 @@
 import { useState } from "react"
 import { useNavigate } from 'react-router-dom'
 import { useForm } from "@tanstack/react-form"
+import { isAxiosError } from "axios"
 
 import { useAuth } from "../../../@hooks/useAuth"
 import { loginFormSchema } from "./loginSchema"
 
+import CheckEmail from '../check-email/CheckEmail'
 import TextField from '../../../components/form/text-field/TextField'
 
 function LoginForm() {
@@ -12,6 +14,7 @@ function LoginForm() {
 	const { handleLogin, error, isLoading } = useAuth()
 
 	const [isSubmitted, setIsSubmitted] = useState(false);
+	const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
 
 	const { Field, handleSubmit } = useForm({
 		defaultValues: {
@@ -23,11 +26,28 @@ function LoginForm() {
 			onBlur: loginFormSchema,
 		},
 		onSubmit: async ({ value}) => {
-			await handleLogin(value)
-			navigate("/make-weekplan");
+			try {
+				await handleLogin(value)
+				navigate("/make-weekplan");
+			} catch (error) {
+				// 403: the password is right, but the email address isn't confirmed yet
+				if (isAxiosError(error) && error.response?.status === 403) {
+					setUnconfirmedEmail(value.email)
+				}
+			}
 		},
 	})
 	
+	if (unconfirmedEmail) {
+		return (
+			<CheckEmail
+				email={unconfirmedEmail}
+				message="Confirm your email address once to log in."
+				onChangeEmail={() => setUnconfirmedEmail(null)}
+			/>
+		)
+	}
+
   return (
     <div className="form">
 			<h1

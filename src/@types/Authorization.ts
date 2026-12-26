@@ -4,9 +4,9 @@ export type AuthResponse = {
     email: string;
 }
 
-export type SignupRequest = {
+export type VerifyEmailRequest = {
+    token: string;
     name: string;
-    email: string;
     password: string;
     confirmPassword: string;
 }

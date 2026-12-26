@@ -133,6 +133,8 @@
    which is loaded after this file */
 .button.form-submit {
     width: 100%;
+    /* Links need this too, or their padding makes them wider than the card */
+    box-sizing: border-box;
     height: 48px;
     margin-top: 4px;
 
