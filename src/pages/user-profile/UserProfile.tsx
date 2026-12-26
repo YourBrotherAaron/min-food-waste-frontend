@@ -5,7 +5,7 @@ import { MdAccountCircle } from 'react-icons/md'
 
 import { useAuthStore } from '../../stores/authStore'
 import { useUpdateProfile, useChangePassword } from '../../@hooks/useAccount'
-import { updateProfileSchema } from './updateProfileSchema'
+import { isDifferentEmail, updateProfileSchema } from './updateProfileSchema'
 import { changePasswordSchema } from './changePasswordSchema'
 import TextField from '../../components/form/text-field/TextField'
 
@@ -23,24 +23,30 @@ function UserProfile() {
     const [profileFeedback, setProfileFeedback] = useState<Feedback>(null)
     const [passwordFeedback, setPasswordFeedback] = useState<Feedback>(null)
 
+    const currentEmail = user?.email ?? ''
+    const profileSchema = updateProfileSchema(currentEmail)
+
     const profileForm = useForm({
         defaultValues: {
             name: user?.name ?? '',
-            email: user?.email ?? '',
+            email: currentEmail,
+            currentPassword: '',
         },
         validators: {
-            onSubmit: updateProfileSchema,
+            onSubmit: profileSchema,
             // onChange, not onBlur: Enter submits without leaving the field, so an old error would block the form
-            onChange: updateProfileSchema,
+            onChange: profileSchema,
         },
         onSubmit: async ({ value }) => {
             setProfileFeedback(null)
             try {
-                const { email: currentEmail } = await updateProfile(value)
-                const emailChanges = value.email.trim().toLowerCase() !== currentEmail.toLowerCase()
+                const { name, email, currentPassword } = value
+                const emailChanges = isDifferentEmail(email, currentEmail)
+                const saved = await updateProfile(emailChanges ? { name, email, currentPassword } : { name })
 
                 // The backend keeps the current address until the link in the new inbox is opened
-                profileForm.setFieldValue('email', currentEmail)
+                profileForm.reset({ name: saved.name, email: saved.email, currentPassword: '' })
+                setProfileSubmitted(false)
                 setProfileFeedback({
                     type: 'success',
                     message: emailChanges
@@ -48,13 +54,14 @@ function UserProfile() {
                         : 'Changes saved!',
                 })
             } catch (error) {
-                const tooMany = isAxiosError(error) && error.response?.status === 429
-                setProfileFeedback({
-                    type: 'error',
-                    message: tooMany
-                        ? 'Too many changes. Please try again later.'
-                        : 'Something went wrong. Please try again.',
-                })
+                const status = isAxiosError(error) ? error.response?.status : undefined
+                let message = 'Something went wrong. Please try again.'
+                if (status === 422) {
+                    message = 'Incorrect current password. Please try again.'
+                } else if (status === 429) {
+                    message = 'Too many changes. Please try again later.'
+                }
+                setProfileFeedback({ type: 'error', message })
             }
         },
     })
@@ -138,6 +145,27 @@ function UserProfile() {
                                 )}
                             </profileForm.Field>
                         </div>
+
+                        <profileForm.Subscribe selector={(state) => isDifferentEmail(state.values.email, currentEmail)}>
+                            {(emailChanges) => emailChanges && (
+                                <div className='profile-form-group'>
+                                    <profileForm.Field name='currentPassword'>
+                                        {(field) => (
+                                            <TextField
+                                                field={field}
+                                                label='Current Password'
+                                                type='password'
+                                                autoComplete='current-password'
+                                                placeholder='Your password'
+                                                hint='Needed to change your email address'
+                                                isSubmitted={profileSubmitted}
+                                                testId='profile-current-password'
+                                            />
+                                        )}
+                                    </profileForm.Field>
+                                </div>
+                            )}
+                        </profileForm.Subscribe>
                     </div>
 
                     <div className='profile-card__footer'>

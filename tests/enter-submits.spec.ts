@@ -72,7 +72,7 @@ test('Enter saves the profile after correcting the email address', async ({ page
   await email.press('Enter');
 
   await expect(page.getByText('Changes saved!')).toBeVisible();
-  expect(requests).toEqual([{ name: 'Janet', email: 'jane@email.com' }]);
+  expect(requests).toEqual([{ name: 'Janet' }]);
 });
 
 test('Enter changes the password', async ({ page }) => {

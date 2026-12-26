@@ -255,6 +255,23 @@ test.describe('reset password', () => {
     await expect(page.getByTestId('forgot-title')).toBeVisible();
   });
 
+  test('a password that is too long because of its accents is rejected before reaching the server', async ({ page }) => {
+    let apiWasCalled = false;
+    await page.route('**/api/auth/reset-password', async (route) => {
+      apiWasCalled = true;
+      await route.fulfill({ status: 200, json: fakeUser });
+    });
+
+    await page.goto('/reset-password#token=abc-123');
+    const tooLong = 'é'.repeat(37);
+    await page.getByTestId('reset-password').fill(tooLong);
+    await page.getByTestId('reset-confirm-password').fill(tooLong);
+    await page.getByTestId('reset-button').click();
+
+    await expect(page.getByTestId('reset-password-error')).toContainText('Password is too long');
+    expect(apiWasCalled).toBe(false);
+  });
+
   test('mismatched passwords are rejected before reaching the server', async ({ page }) => {
     let apiWasCalled = false;
     await page.route('**/api/auth/reset-password', async (route) => {
@@ -300,19 +317,89 @@ test.describe('change email', () => {
     await expect(page.getByTestId('confirm-email-error')).toContainText('invalid or has expired');
   });
 
-  test('settings keep the current address until the new one is confirmed', async ({ page }) => {
-    await page.addInitScript((user) => {
-      localStorage.setItem('auth-storage', JSON.stringify({ state: { user }, version: 0 }));
-    }, fakeUser);
-    await page.route('**/api/users/me/update', async (route) => {
-      await route.fulfill({ status: 200, json: fakeUser });
+  test.describe('in the settings', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.addInitScript((user) => {
+        localStorage.setItem('auth-storage', JSON.stringify({ state: { user }, version: 0 }));
+      }, fakeUser);
     });
 
-    await page.goto('/settings');
-    await page.getByPlaceholder('Your email').fill('new@email.com');
-    await page.getByRole('button', { name: 'Save Changes' }).click();
+    test('needs the current password and keeps the old address until the new one is confirmed', async ({ page }) => {
+      const requests: unknown[] = [];
+      await page.route('**/api/users/me/update', async (route) => {
+        requests.push(route.request().postDataJSON());
+        await route.fulfill({ status: 200, json: fakeUser });
+      });
 
-    await expect(page.getByText('open the link we sent to new@email.com')).toBeVisible();
-    await expect(page.getByPlaceholder('Your email')).toHaveValue('jane@email.com');
+      await page.goto('/settings');
+      const password = page.getByTestId('profile-current-password');
+      await expect(page.getByPlaceholder('Your email')).toHaveValue('jane@email.com');
+      await expect(password).toHaveCount(0);
+
+      await page.getByPlaceholder('Your email').fill('new@email.com');
+      await page.getByRole('button', { name: 'Save Changes' }).click();
+      await expect(page.getByTestId('profile-current-password-error')).toHaveText('Current password is required');
+      expect(requests).toEqual([]);
+
+      await password.fill('secret123');
+      await password.press('Enter');
+
+      await expect(page.getByText('open the link we sent to new@email.com')).toBeVisible();
+      await expect(page.getByPlaceholder('Your email')).toHaveValue('jane@email.com');
+      await expect(password).toHaveCount(0);
+      expect(requests).toEqual([{ name: 'Jane', email: 'new@email.com', currentPassword: 'secret123' }]);
+
+      // The password is not remembered
+      await page.getByPlaceholder('Your email').fill('new@email.com');
+      await expect(password).toHaveValue('');
+      await expect(page.getByTestId('profile-current-password-error')).toHaveCount(0);
+    });
+
+    test('shows that the password is wrong and allows trying again', async ({ page }) => {
+      await page.route('**/api/users/me/update', async (route) => {
+        const isRight = route.request().postDataJSON().currentPassword === 'secret123';
+        await route.fulfill(isRight
+          ? { status: 200, json: fakeUser }
+          : { status: 422, json: { title: 'Incorrect password' } });
+      });
+
+      await page.goto('/settings');
+      await page.getByPlaceholder('Your email').fill('new@email.com');
+      const password = page.getByTestId('profile-current-password');
+      await password.fill('wrong');
+      await password.press('Enter');
+      await expect(page.getByText('Incorrect current password. Please try again.')).toBeVisible();
+      await expect(page.getByPlaceholder('Your email')).toHaveValue('new@email.com');
+
+      await password.fill('secret123');
+      await password.press('Enter');
+      await expect(page.getByText('open the link we sent to new@email.com')).toBeVisible();
+    });
+
+    test('is not needed to change only the name', async ({ page }) => {
+      const requests: unknown[] = [];
+      await page.route('**/api/users/me/update', async (route) => {
+        const request = route.request().postDataJSON();
+        requests.push(request);
+        await route.fulfill({ status: 200, json: { ...fakeUser, name: request.name } });
+      });
+
+      await page.goto('/settings');
+      await page.getByPlaceholder('Your email').fill('new@email.com');
+      await page.getByRole('button', { name: 'Save Changes' }).click();
+      await expect(page.getByTestId('profile-current-password-error')).toBeVisible();
+
+      // Typing the current address again takes the question for the password away
+      await page.getByPlaceholder('Your email').fill('jane@email.com');
+      await expect(page.getByTestId('profile-current-password')).toHaveCount(0);
+      for (const name of ['Janet', 'Jo']) {
+        await page.getByPlaceholder('Your name').fill(name);
+        await page.getByRole('button', { name: 'Save Changes' }).click();
+        await expect(page.locator('.profile-avatar-info')).toContainText(name);
+      }
+
+      await expect(page.getByText('Changes saved!')).toBeVisible();
+      expect(requests).toEqual([{ name: 'Janet' }, { name: 'Jo' }]);
+    });
   });
 });

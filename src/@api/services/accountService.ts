@@ -2,8 +2,10 @@ import { axiosClient } from "../axiosClient";
 import type { AuthResponse } from "../../@types/Authorization";
 
 type UpdateProfileRequest = {
-    email: string;
     name: string;
+    // Only for a different email address
+    email?: string;
+    currentPassword?: string;
 };
 
 type ChangePasswordRequest = {
