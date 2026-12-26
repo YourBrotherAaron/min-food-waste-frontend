@@ -125,7 +125,7 @@ test.describe('verify email', () => {
     await page.getByTestId('verify-confirm-password').fill('secret123');
     await page.getByTestId('verify-button').click();
 
-    await expect(page).toHaveURL('/make-weekplan');
+    await expect(page).toHaveURL('/taste');
     expect(request).toEqual({ token: 'abc-123', name: 'Jane', password: 'secret123', confirmPassword: 'secret123' });
   });
 

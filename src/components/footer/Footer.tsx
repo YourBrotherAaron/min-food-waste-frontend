@@ -23,6 +23,7 @@ function Footer() {
                 <li>Privacy policy</li>
                 <li>Terms of service</li>
                 <li>FAQ</li>
+                <li>Recipes by <a className='footer-link' href='https://spoonacular.com/food-api' target='_blank' rel='noopener noreferrer'>spoonacular</a></li>
             </ul>
         </div>
     </div>

@@ -55,7 +55,7 @@ test('Enter finishes the sign-up', async ({ page }) => {
   await page.getByTestId('verify-confirm-password').fill('secret123');
   await page.getByTestId('verify-confirm-password').press('Enter');
 
-  await expect(page).toHaveURL('/make-weekplan');
+  await expect(page).toHaveURL('/taste');
   expect(requests).toHaveLength(1);
 });
 

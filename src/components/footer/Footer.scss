@@ -25,6 +25,10 @@
     list-style: none;
 }
 
+.footer-link {
+    color: inherit;
+}
+
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
 @media (max-width: $bp-tablet-sm) {

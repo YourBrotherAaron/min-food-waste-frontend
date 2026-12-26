@@ -1,0 +1,163 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const emptyTaste = { cuisines: [], diet: null, intolerances: [], dislikedIngredients: [] };
+const filledTaste = { cuisines: ['ITALIAN'], diet: 'VEGAN', intolerances: ['PEANUT'], dislikedIngredients: ['olives'] };
+
+const recipes = (count: number, name = 'Recipe') => Array.from({ length: count }, (_, i) => ({
+  id: i + 1,
+  title: `${name} ${i + 1}`,
+  imageUrl: '',
+  readyInMinutes: 45,
+  servings: 2,
+  summary: '',
+  sourceName: 'Foodista',
+  sourceUrl: `https://www.foodista.com/recipe/${i + 1}`,
+}));
+
+// Logs in and answers the API like the backend, remembering what was saved and how often recipes were loaded
+async function open(page: Page, path: string, taste: object = emptyTaste) {
+  const calls = { saved: [] as unknown[], lists: 0, searches: [] as (string | null)[] };
+  let current = taste;
+
+  await page.addInitScript(() => {
+    localStorage.setItem('auth-storage', JSON.stringify({
+      state: { user: { id: 1, name: 'Jane', email: 'jane@email.com' } }, version: 0,
+    }));
+  });
+  await page.route('**/api/users/me/taste', async (route) => {
+    if (route.request().method() === 'PUT') {
+      current = route.request().postDataJSON();
+      calls.saved.push(current);
+    }
+    await route.fulfill({ json: current });
+  });
+  await page.route('**/api/recipes/load-recipes', async (route) => {
+    calls.lists++;
+    await route.fulfill({ json: recipes(25) });
+  });
+  await page.route('**/api/recipes/search?*', async (route) => {
+    calls.searches.push(new URL(route.request().url()).searchParams.get('value'));
+    await route.fulfill({ json: recipes(12, 'Soup') });
+  });
+
+  await page.goto(path);
+  return calls;
+}
+
+const recipeCards = (page: Page) => page.locator('.recipe-container');
+
+test('saving a taste goes to the recipes', async ({ page }) => {
+  const calls = await open(page, '/taste');
+
+  await page.getByLabel('Italian').check();
+  await page.getByLabel('Thai').check();
+  await page.getByLabel('Thai').uncheck();
+  await page.getByLabel('Vegetarian').check();
+  await page.getByLabel('Tree nuts').check();
+  await page.getByLabel("Ingredients you don't like").fill(' mushrooms, blue cheese,, mushrooms ');
+  await page.getByRole('button', { name: 'Save' }).click();
+
+  await expect(page).toHaveURL('/make-weekplan');
+  await expect(page.getByText('Always check the ingredients')).toBeVisible();
+  await expect(page.getByText('These are popular recipes')).toHaveCount(0);
+  expect(calls.saved).toEqual([{
+    cuisines: ['ITALIAN'],
+    diet: 'VEGETARIAN',
+    intolerances: ['TREE_NUT'],
+    dislikedIngredients: ['mushrooms', 'blue cheese'],
+  }]);
+});
+
+test('skipping saves nothing, and the recipes link back to the taste page', async ({ page }) => {
+  const calls = await open(page, '/taste');
+
+  await page.getByRole('link', { name: 'Skip for now' }).click();
+  await expect(page).toHaveURL('/make-weekplan');
+  expect(calls.saved).toEqual([]);
+
+  await page.getByRole('link', { name: 'Tell us what you like' }).click();
+  await expect(page).toHaveURL('/taste');
+});
+
+test('something that is not an ingredient is not saved', async ({ page }) => {
+  const calls = await open(page, '/taste');
+
+  await page.getByLabel("Ingredients you don't like").fill('olives, 100%');
+  await page.getByLabel("Ingredients you don't like").press('Enter');
+
+  await expect(page.getByRole('alert')).toContainText('"100%"');
+  expect(calls.saved).toEqual([]);
+});
+
+test('settings show the saved taste, and changing it loads a new list', async ({ page }) => {
+  const calls = await open(page, '/make-weekplan', filledTaste);
+  await expect(recipeCards(page)).toHaveCount(10);
+  expect(calls.lists).toBe(1);
+
+  // Inside the app, so the recipes that are already loaded stay in memory
+  await page.evaluate(() => {
+    history.pushState({}, '', '/settings');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(page.getByLabel('Italian')).toBeChecked();
+  await expect(page.getByLabel('Vegan')).toBeChecked();
+  await expect(page.getByLabel('Peanut')).toBeChecked();
+  await expect(page.getByLabel("Ingredients you don't like")).toHaveValue('olives');
+
+  await page.getByLabel('I eat everything').check();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('Saved!')).toBeVisible();
+  expect(calls.saved).toEqual([{ ...filledTaste, diet: null }]);
+
+  await page.goBack();
+  await expect(recipeCards(page)).toHaveCount(10);
+  expect(calls.lists).toBe(2);
+});
+
+test('"Load more" shows the rest of the list without a new request', async ({ page }) => {
+  const calls = await open(page, '/make-weekplan');
+
+  await expect(recipeCards(page)).toHaveCount(10);
+  await page.getByRole('button', { name: 'Load more' }).click();
+  await expect(recipeCards(page)).toHaveCount(20);
+  await page.getByRole('button', { name: 'Load more' }).click();
+  await expect(recipeCards(page)).toHaveCount(25);
+  await expect(page.getByRole('button', { name: 'Load more' })).toHaveCount(0);
+  expect(calls.lists).toBe(1);
+});
+
+test('every recipe shows its time and links to its source', async ({ page }) => {
+  await open(page, '/make-weekplan');
+
+  const first = recipeCards(page).first();
+  await expect(first.locator('.cooking-info-time')).toHaveText('45');
+  await expect(first.getByRole('link', { name: 'Source: Foodista' }))
+    .toHaveAttribute('href', 'https://www.foodista.com/recipe/1');
+  await expect(page.getByRole('link', { name: 'spoonacular' })).toBeVisible();
+});
+
+test('searching starts at the first ten results', async ({ page }) => {
+  const calls = await open(page, '/make-weekplan');
+
+  await page.getByRole('button', { name: 'Load more' }).click();
+  await page.getByPlaceholder('Search recipes...').fill('chicken soup');
+  await page.getByPlaceholder('Search recipes...').press('Enter');
+
+  await expect(page.getByText('Soup 1', { exact: true })).toBeVisible();
+  await expect(recipeCards(page)).toHaveCount(10);
+  expect(calls.searches).toEqual(['chicken soup']);
+});
+
+test('too many requests are explained and not repeated', async ({ page }) => {
+  await open(page, '/taste');
+  let requests = 0;
+  await page.route('**/api/recipes/load-recipes', async (route) => {
+    requests++;
+    await route.fulfill({ status: 429 });
+  });
+
+  await page.getByRole('link', { name: 'Skip for now' }).click();
+
+  await expect(page.getByRole('alert')).toContainText('try again in a few minutes');
+  expect(requests).toBe(1);
+});
