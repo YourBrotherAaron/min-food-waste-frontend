@@ -3,7 +3,9 @@ import { Navigate, useSearchParams } from "react-router-dom";
 import { useFetchMealPlanById } from "../../@hooks/useMealPlan";
 import DropdownList from "../../components/dropdown-list/DropdownList";
 
-import { buildGroceryList } from "../../utils/buildGroceryList";
+import { useUnits } from "../../stores/authStore";
+import { formatAmounts } from "../../utils/grocery/amounts";
+import { buildGroceryList } from "../../utils/grocery/buildGroceryList";
 import { downloadGroceryListPdf } from "../../utils/downloadGroceryListPdf";
 
 import { IoMdDownload } from "react-icons/io";
@@ -13,6 +15,7 @@ import './GroceryOverviewPage.scss'
 
 function GroceryOverviewPage() {
   const [searchParams] = useSearchParams();
+  const units = useUnits();
   const mealPlanId = Number(searchParams.get("id"));
 
   const {
@@ -30,11 +33,10 @@ function GroceryOverviewPage() {
     return <Navigate to="/make-weekplan" replace />
   }
 
-  const groceryList = buildGroceryList(mealPlan.meals);
-
-  const dropdownItems = groceryList.map((ingredient) => ({
-    label: ingredient.name,
-    value: `${ingredient.amount} ${ingredient.unit ?? ""}`.trim(),
+  const groceryList = buildGroceryList(mealPlan.meals, units).map(({ key, name, amounts }) => ({
+    id: key,
+    label: name,
+    value: formatAmounts(amounts, units),
   }));
     
   return (
@@ -53,7 +55,7 @@ function GroceryOverviewPage() {
       <DropdownList
         title="Ingredients"
         secondTitle={`${groceryList.length} items`}
-        items={dropdownItems}
+        items={groceryList}
       />
     </div>
   )

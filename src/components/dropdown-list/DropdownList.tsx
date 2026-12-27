@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import './DropdownList.scss';
 
-type DropdownItem = {
+export type DropdownItem = {
+  id: string;
   label: string;
   value: string;
 };
@@ -14,38 +15,38 @@ type DropdownListProps = {
 
 function DropdownList({ title, secondTitle, items }: DropdownListProps) {
   const [isOpen, setIsOpen] = useState(true);
-  const [checkedLabels, setCheckedLabels] = useState<Set<string>>(new Set());
-  const [pendingLabels, setPendingLabels] = useState<Set<string>>(new Set());
+  const [checkedIds, setCheckedIds] = useState<Set<string>>(new Set());
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
 
-  const toggleItem = (label: string) => {
-    if (checkedLabels.has(label)) {
-      setCheckedLabels(prev => { const n = new Set(prev); n.delete(label); return n; });
+  const toggleItem = (id: string) => {
+    if (checkedIds.has(id)) {
+      setCheckedIds(prev => { const n = new Set(prev); n.delete(id); return n; });
     } else {
-      setPendingLabels(prev => new Set(prev).add(label));
+      setPendingIds(prev => new Set(prev).add(id));
       setTimeout(() => {
-        setPendingLabels(prev => { const n = new Set(prev); n.delete(label); return n; });
-        setCheckedLabels(prev => new Set(prev).add(label));
+        setPendingIds(prev => { const n = new Set(prev); n.delete(id); return n; });
+        setCheckedIds(prev => new Set(prev).add(id));
       }, 600);
     }
   };
 
-  const uncheckedItems = items.filter(item => !checkedLabels.has(item.label));
-  const checkedItems = items.filter(item => checkedLabels.has(item.label));
+  const uncheckedItems = items.filter(item => !checkedIds.has(item.id));
+  const checkedItems = items.filter(item => checkedIds.has(item.id));
 
   const renderRow = (item: DropdownItem, isChecked: boolean) => {
-    const isPending = pendingLabels.has(item.label);
+    const isPending = pendingIds.has(item.id);
 
     return (
       <div
         className={`dropdown-list__row ${isPending ? 'is-pending' : ''}`}
-        key={item.label}
+        key={item.id}
       >
         <div className="dropdown-list__item-info">
           <input
             className="dropdown-list__checkbox"
             type="checkbox"
             checked={isChecked || isPending}
-            onChange={() => toggleItem(item.label)}
+            onChange={() => toggleItem(item.id)}
           />
           <p className={`dropdown-list__item-label ${isPending ? 'striking' : ''} ${isChecked ? 'struck' : ''}`}>
             {item.label}

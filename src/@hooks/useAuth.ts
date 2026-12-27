@@ -128,7 +128,8 @@ export const useAuth = () => {
         setUser({ 
             id: data.id, 
             name: data.name, 
-            email: data.email 
+            email: data.email,
+            units: data.units,
         })
     }
 
@@ -150,7 +151,7 @@ export const useUpdateUser = () => {
     return useMutation<AuthResponse, Error, UpdateUserRequest>({
         mutationFn: updateUser,
         onSuccess: (data) => {
-            setUser({ id: data.id, name: data.name, email: data.email });
+            setUser({ id: data.id, name: data.name, email: data.email, units: data.units });
         }
     });
 }

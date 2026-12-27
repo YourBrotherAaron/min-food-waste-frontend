@@ -1,10 +1,14 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+import type { Units } from "../@types/units";
+
 type User = {
     id: number;
     name: string;
     email: string;
+    // Not there for someone who logged in before this setting existed
+    units?: Units;
 }
 
 type AuthStore = {
@@ -29,3 +33,5 @@ export const useAuthStore = create<AuthStore>()(
         }
     )
 )
+
+export const useUnits = (): Units => useAuthStore((state) => state.user?.units ?? "METRIC");
