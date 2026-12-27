@@ -105,7 +105,10 @@ export function downloadGroceryListPdf(ingredients: DropdownItem[]) {
             doc.text(ingredient.label, nameX, rowY + 6.5)
 
             // amount
-            doc.text(ingredient.value, col2X + 3, rowY + 6.5)
+            const amount = ingredient.note ? `${ingredient.value} (${ingredient.note})` : ingredient.value
+            const amountW = contentW - col1W - 6
+            doc.setFontSize(Math.min(10, 10 * amountW / Math.max(doc.getTextWidth(amount), 1)))
+            doc.text(amount, col2X + 3, rowY + 6.5)
         })
 
         // outer table border

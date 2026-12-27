@@ -46,8 +46,9 @@ const SYNONYMS: Record<string, string[]> = {
     'shrimp': ['prawn'],
     'ginger': ['ginger root', 'gingerroot'],
     'lemongrass': ['lemon grass', 'long stalks lemon grass', 'long stalk lemon grass'],
-    'lemon juice': ['juice of lemon'],
-    'lime juice': ['juice of lime'],
+    // "Juice of 1 lemon": you buy the lemon
+    'lemon': ['juice of lemon'],
+    'lime': ['juice of lime'],
     'parsley': ['flat leaf parsley', 'flat-leaf parsley'],
     'rice vinegar': ['rice wine vinegar'],
 }
