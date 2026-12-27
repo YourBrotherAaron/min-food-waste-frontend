@@ -322,6 +322,10 @@ test.describe('change email', () => {
       await page.addInitScript((user) => {
         localStorage.setItem('auth-storage', JSON.stringify({ state: { user }, version: 0 }));
       }, fakeUser);
+      // Otherwise a backend that runs on this computer logs the fake user out
+      await page.route('**/api/users/me/taste', (route) => route.fulfill({
+        json: { cuisines: [], diet: null, intolerances: [], dislikedIngredients: [] },
+      }));
     });
 
     test('needs the current password and keeps the old address until the new one is confirmed', async ({ page }) => {
