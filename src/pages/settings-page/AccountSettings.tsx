@@ -100,7 +100,7 @@ function AccountSettings() {
                     onSubmit={(e) => {
                         e.preventDefault()
                         e.stopPropagation()
-                        profileForm.handleSubmit()
+                        void profileForm.handleSubmit()
                     }}
                 >
                     <div className='profile-card__body'>
@@ -115,11 +115,11 @@ function AccountSettings() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>Name</label>
                             <profileForm.Field name='name'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Name'
                                         type='text'
                                         placeholder='Your name'
                                         isSubmitted={profileSubmitted}
@@ -129,11 +129,11 @@ function AccountSettings() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>Email</label>
                             <profileForm.Field name='email'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Email'
                                         type='email'
                                         placeholder='Your email'
                                         isSubmitted={profileSubmitted}
@@ -192,16 +192,16 @@ function AccountSettings() {
                     onSubmit={(e) => {
                         e.preventDefault()
                         e.stopPropagation()
-                        passwordForm.handleSubmit()
+                        void passwordForm.handleSubmit()
                     }}
                 >
                     <div className='profile-card__body'>
                         <div className='profile-form-group'>
-                            <label>Current Password</label>
                             <passwordForm.Field name='currentPassword'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Current Password'
                                         type='password'
                                         placeholder='Enter your current password'
                                         isSubmitted={passwordSubmitted}
@@ -211,11 +211,11 @@ function AccountSettings() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>New Password</label>
                             <passwordForm.Field name='newPassword'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='New Password'
                                         type='password'
                                         placeholder='Enter a new password'
                                         isSubmitted={passwordSubmitted}
@@ -225,11 +225,11 @@ function AccountSettings() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>Confirm New Password</label>
                             <passwordForm.Field name='confirmNewPassword'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Confirm New Password'
                                         type='password'
                                         placeholder='Repeat your new password'
                                         isSubmitted={passwordSubmitted}

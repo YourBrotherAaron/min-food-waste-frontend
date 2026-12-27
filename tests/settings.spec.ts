@@ -22,7 +22,9 @@ test('preferences and account have their own tab', async ({ page }) => {
   await tab(page, 'Account').click();
   await expect(page).toHaveURL('/settings/account');
   await expect(tab(page, 'Account')).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByPlaceholder('Your email')).toBeVisible();
+  for (const name of ['Name', 'Email', 'Current Password', 'New Password', 'Confirm New Password']) {
+    await expect(page.getByRole('textbox', { name, exact: true })).toBeVisible();
+  }
   await expect(page.getByPlaceholder('Enter your current password')).toBeVisible();
   await expect(page.getByRole('checkbox', { name: 'Italian' })).toBeHidden();
 });
