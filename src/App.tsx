@@ -15,7 +15,7 @@ import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPa
 import MealPlan from './pages/mealplan-page/MealPlan'
 import WeekPlans from './pages/week-plans/WeekPlans'
 import TastePage from './pages/taste-page/TastePage'
-import UserProfile from './pages/user-profile/UserProfile'
+import SettingsPage from './pages/settings-page/SettingsPage'
 import ProtectedRoute from './components/protected-route/ProtectedRoute'
 
 import { Navigate, Route, Routes } from 'react-router-dom'
@@ -62,7 +62,7 @@ function App() {
                 <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
                 <Route path='/favorites' element={<FavoritesPage/>}/>
                 <Route path='/taste' element={<TastePage/>}/>
-                <Route path='/settings' element={<UserProfile/>}/>
+                <Route path='/settings/:tab?' element={<SettingsPage/>}/>
               </Route>
 
               <Route path='/not-found' element={<NotFoundPage/>}/>

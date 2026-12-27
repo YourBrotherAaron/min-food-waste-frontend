@@ -335,7 +335,7 @@ test.describe('change email', () => {
         await route.fulfill({ status: 200, json: fakeUser });
       });
 
-      await page.goto('/settings');
+      await page.goto('/settings/account');
       const password = page.getByTestId('profile-current-password');
       await expect(page.getByPlaceholder('Your email')).toHaveValue('jane@email.com');
       await expect(password).toHaveCount(0);
@@ -367,7 +367,7 @@ test.describe('change email', () => {
           : { status: 422, json: { title: 'Incorrect password' } });
       });
 
-      await page.goto('/settings');
+      await page.goto('/settings/account');
       await page.getByPlaceholder('Your email').fill('new@email.com');
       const password = page.getByTestId('profile-current-password');
       await password.fill('wrong');
@@ -388,7 +388,7 @@ test.describe('change email', () => {
         await route.fulfill({ status: 200, json: { ...fakeUser, name: request.name } });
       });
 
-      await page.goto('/settings');
+      await page.goto('/settings/account');
       await page.getByPlaceholder('Your email').fill('new@email.com');
       await page.getByRole('button', { name: 'Save Changes' }).click();
       await expect(page.getByTestId('profile-current-password-error')).toBeVisible();

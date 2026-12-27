@@ -26,7 +26,7 @@ function ConfirmEmailPage() {
 			<AuthLayout>
 				<h1 className='form-title heading' data-testid="confirm-email-done">Email address changed</h1>
 				<p className='form-subtitle'>From now on you log in with your new email address.</p>
-				<Link className='button form-submit' to='/settings'>Go to my account</Link>
+				<Link className='button form-submit' to='/settings/account'>Go to my account</Link>
 			</AuthLayout>
 		)
 	}
