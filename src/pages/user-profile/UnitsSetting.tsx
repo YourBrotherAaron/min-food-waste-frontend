@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import { useUpdateUnits } from '../../@hooks/useAccount'
 import type { Units } from '../../@types/units'
 import { useUnits } from '../../stores/authStore'
@@ -11,8 +13,14 @@ const OPTIONS: { value: Units; label: string; example: string }[] = [
 
 function UnitsSetting() {
     const units = useUnits()
-    const { mutate: updateUnits, variables, isPending, isSuccess, isError } = useUpdateUnits()
-    const selected = isPending ? variables : units
+    const { mutate: updateUnits, isPending, isSuccess, isError } = useUpdateUnits()
+    // Selected at once, so the choice doesn't jump back while it is being saved
+    const [chosen, setChosen] = useState<Units | null>(null)
+
+    function choose(value: Units) {
+        setChosen(value)
+        updateUnits(value, { onSettled: () => setChosen(null) })
+    }
 
     return (
         <fieldset className='units-setting'>
@@ -23,9 +31,9 @@ function UnitsSetting() {
                         <input
                             type='radio'
                             name='units'
-                            checked={selected === value}
+                            checked={(chosen ?? units) === value}
                             disabled={isPending}
-                            onChange={() => updateUnits(value)}
+                            onChange={() => choose(value)}
                         />
                         <span>
                             <strong>{label}</strong>
