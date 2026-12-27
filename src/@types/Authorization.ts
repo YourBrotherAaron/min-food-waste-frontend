@@ -1,7 +1,10 @@
+import type { Units } from './units';
+
 export type AuthResponse = {
     id: number;
     name: string;
     email: string;
+    units: Units;
 }
 
 export type VerifyEmailRequest = {

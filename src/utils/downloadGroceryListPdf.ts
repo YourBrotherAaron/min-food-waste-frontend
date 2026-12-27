@@ -1,7 +1,7 @@
 import jsPDF from 'jspdf'
-import type { IngredientResponse } from '../@types/Ingredient'
+import type { DropdownItem } from '../components/dropdown-list/DropdownList'
 
-export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
+export function downloadGroceryListPdf(ingredients: DropdownItem[]) {
     const doc = new jsPDF({ unit: 'mm', format: 'a4' })
 
     const pageW = 210
@@ -41,13 +41,11 @@ export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
     const tableTop = 60
     const rowH = 10
     const col1W = contentW * 0.6
-    const col2W = contentW * 0.2
     const checkboxSize = 5
     const checkboxPadding = 3
 
     const col1X = margin
     const col2X = margin + col1W
-    const col3X = margin + col1W + col2W
 
     const headerColor: [number, number, number] = [143, 163, 143]
     const rowEvenColor: [number, number, number] = [230, 238, 238]
@@ -63,19 +61,17 @@ export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
     doc.setTextColor(0, 0, 0)
     doc.text('Ingredient Name', col1X + checkboxSize + checkboxPadding + 3, tableTop + 6.5)
     doc.text('Amount', col2X + 3, tableTop + 6.5)
-    doc.text('Unit', col3X + 3, tableTop + 6.5)
 
     // header border lines
     doc.setDrawColor(160, 160, 160)
     doc.setLineWidth(0.3)
     doc.line(col2X, tableTop, col2X, tableTop + rowH)
-    doc.line(col3X, tableTop, col3X, tableTop + rowH)
 
     // ── rows ─────────────────────────────────────────────────────────────
     const ROWS_PER_PAGE = Math.floor((pageH - tableTop - margin - 15) / rowH)
 
     const renderRows = (
-        items: IngredientResponse[],
+        items: DropdownItem[],
         startY: number,
         isFirstPage: boolean
     ) => {
@@ -93,7 +89,6 @@ export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
             doc.setDrawColor(190, 190, 190)
             doc.setLineWidth(0.2)
             doc.line(col2X, rowY, col2X, rowY + rowH)
-            doc.line(col3X, rowY, col3X, rowY + rowH)
 
             // checkbox
             const cbX = col1X + checkboxPadding
@@ -107,13 +102,10 @@ export function downloadGroceryListPdf(ingredients: IngredientResponse[]) {
             doc.setFontSize(10)
             doc.setTextColor(40, 40, 40)
             const nameX = cbX + checkboxSize + checkboxPadding
-            doc.text(ingredient.name, nameX, rowY + 6.5)
+            doc.text(ingredient.label, nameX, rowY + 6.5)
 
             // amount
-            doc.text(ingredient.amount?.toString() ?? '', col2X + 3, rowY + 6.5)
-
-            // unit
-            doc.text(ingredient.unit ?? '', col3X + 3, rowY + 6.5)
+            doc.text(ingredient.value, col2X + 3, rowY + 6.5)
         })
 
         // outer table border
