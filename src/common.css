@@ -3,6 +3,7 @@
     --color-primary: #516A4E;
     --color-primary-hover: #6c8d68;
     --color-primary-border: #334432;
+    --color-primary-light: #EAF0E7;
     --color-surface: #F6E5D6;
     --color-surface-border: #E7D2C0;
     --color-border-muted: #D3D5CF;
@@ -20,6 +21,7 @@
 
 /* ── Primary button ───────────────────────────────────────────────────────── */
 .button {
+    font-family: inherit;
     font-size: 1.2rem;
     font-weight: 500;
 
@@ -40,6 +42,37 @@
 
 .button:hover {
     background-color: var(--color-primary-hover);
+}
+
+.button--small {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 9px 16px;
+}
+
+.button--outline {
+    background-color: white;
+    color: var(--color-primary);
+    border-color: #b9c4b6;
+}
+
+.button--outline:hover {
+    background-color: var(--color-primary-light);
+}
+
+/* ── Title with a button next to it ───────────────────────────────────────── */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.page-header .page-title {
+    margin: 0;
 }
 
 /* ── Fixed action button (top-right corner) ───────────────────────────────── */

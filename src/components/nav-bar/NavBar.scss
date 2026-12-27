@@ -6,98 +6,115 @@
     z-index: 999;
 }
 
+.header-container,
+.mobile-nav {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(51, 68, 50, 0.16);
+}
+
 .header-container {
-    background-color: var(--color-surface);
-    border: 2px solid #E7D2C0;
-    border-radius: 8px;
-    min-height: 72px;
+    min-height: 66px;
+    padding: 0 20px;
+    box-sizing: border-box;
 
     display: flex;
     align-items: center;
-
-    padding: 10px 14px;
-    box-sizing: border-box;
+    gap: 22px;
 }
 
 .header-logo {
-    height: 100%;
     display: flex;
     align-items: center;
-    padding: 0px 10px;
-    border-right: 2px solid black;
-}
+    gap: 8px;
 
-.header-logo-text {
     font-weight: 600;
     font-size: 20px;
-
-    color: black;
+    white-space: nowrap;
+    color: var(--color-primary-border);
     text-decoration: none;
-    cursor: default;
-}
-
-/* ── Desktop nav ─────────────────────────────────────────────────────────── */
-.header-nav-icon {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex: 1;
-    min-width: 0;
 }
 
 .header-nav {
+    flex: 1;
     display: flex;
-    justify-content: left;
-    gap: clamp(12px, 3vw, 48px);
-    padding: 0px 10px;
+    gap: 4px;
 }
 
 .nav-link {
-    color: rgb(0, 0, 0);
-}
-
-/* ── Mobile controls ─────────────────────────────────────────────────────── */
-.header-mobile-controls {
-    display: none;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    margin-left: auto;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #1f2a1e;
+    text-decoration: none;
 }
 
+.nav-link__icon {
+    font-size: 20px;
+}
+
+.nav-link:hover,
+.nav-link--active {
+    background-color: var(--color-primary-light);
+}
+
+.nav-link--active {
+    color: var(--color-primary-border);
+    font-weight: 600;
+}
+
+.header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.button.header-cta {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 10px 16px;
+    justify-content: center;
+}
+
+.header .reusable-dropdown-trigger,
 .hamburger-button {
-    color: #1a1a1a;
+    color: #1f2a1e;
     line-height: 0;
 }
 
-/* ── Mobile slide-down nav ───────────────────────────────────────────────── */
-.mobile-nav {
-    background-color: var(--color-surface);
-    border: 2px solid #E7D2C0;
-    border-top: none;
-    border-radius: 0 0 8px 8px;
+.hamburger-button {
+    display: none;
+}
 
-    display: flex;
+/* ── Menu on small screens ───────────────────────────────────────────────── */
+.mobile-nav {
+    margin-top: 8px;
+    padding: 10px;
+
+    display: none;
     flex-direction: column;
+    gap: 4px;
 
     animation: slideDown 0.2s ease;
 }
 
-.mobile-nav-link {
-    padding: 14px 20px;
-    color: #1a1a1a;
+.mobile-nav .nav-link {
+    padding: 13px 14px;
     font-size: 1rem;
-    font-weight: 500;
-    border-top: 1px solid var(--color-surface-border);
 }
 
-.mobile-nav-link:hover {
-    background-color: var(--color-surface-border);
-    color: #1a1a1a;
-}
-
-.mobile-nav-link.active {
-    color: var(--color-primary);
-    font-weight: 700;
+.mobile-nav .button.header-cta {
+    margin-top: 6px;
+    padding: 13px;
+    font-size: 1rem;
 }
 
 @keyframes slideDown {
@@ -107,28 +124,23 @@
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
-@media (max-width: $bp-phone) {
-    .header {
-        inset: 0 0 auto 0;
-        border-radius: 0;
+@media (max-width: 950px) {
+    .header-nav .nav-link__icon {
+        display: none;
     }
+}
 
-    .header-logo {
-        border: none;
-    }
-
-    .header-container {
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-        border-top: none;
-    }
-
-    .header-nav-icon {
+@media (max-width: $bp-tablet-sm) {
+    .header-nav,
+    .header-actions__cta {
         display: none;
     }
 
-    .header-mobile-controls {
+    .hamburger-button {
+        display: block;
+    }
+
+    .mobile-nav {
         display: flex;
     }
 }

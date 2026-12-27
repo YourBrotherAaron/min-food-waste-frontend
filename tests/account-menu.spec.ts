@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const openMenu = (page: Page) => page.locator('.header-nav-icon .reusable-dropdown-trigger').click();
+const openMenu = (page: Page) => page.getByRole('button', { name: 'Account', exact: true }).click();
 const menu = (page: Page) => page.locator('.profile-popup');
 
 test('without a login, the account menu offers to log in or create an account', async ({ page }) => {
