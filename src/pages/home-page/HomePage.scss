@@ -7,9 +7,9 @@
     background-image:
         linear-gradient(
             to right,
-            rgba(0, 0, 0, 0.78) 0%,
-            rgba(0, 0, 0, 0.55) 50%,
-            rgba(0, 0, 0, 0.10) 100%
+            rgba(20, 26, 19, 0.88) 0%,
+            rgba(20, 26, 19, 0.72) 38%,
+            rgba(20, 26, 19, 0.05) 72%
         ),
         url('../../assets/img/ingredients-bg.png');
     background-size: cover;
@@ -22,14 +22,15 @@
 }
 
 .home-banner__content {
-    max-width: 560px;
+    max-width: 600px;
+    text-align: left;
 }
 
 .home-banner__title {
-    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
     font-weight: 700;
     color: white;
-    line-height: 1.2;
+    line-height: 1.1;
     margin: 0 0 18px;
 }
 
@@ -38,11 +39,32 @@
     color: rgba(255, 255, 255, 0.88);
     line-height: 1.65;
     margin: 0 0 30px;
-    max-width: 440px;
+    max-width: 520px;
 }
 
-.home-banner__cta {
-    font-size: 1rem;
+.home-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button.home-banner__cta {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.button.home-banner__cta--outline {
+    background-color: transparent;
+    border-color: white;
+}
+
+.button.home-banner__cta--outline:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* The menu at the top doesn't cover the title after a click on "How it works" */
+#how-it-works {
+    scroll-margin-top: 60px;
 }
 
 /* ── Shared section layout ───────────────────────────────────────────────── */
@@ -245,6 +267,9 @@
 @media (max-width: $bp-tablet-sm) {
     .home-banner {
         padding: 120px 40px 60px;
+        background-image:
+            linear-gradient(rgba(20, 26, 19, 0.68), rgba(20, 26, 19, 0.68)),
+            url('../../assets/img/ingredients-bg.png');
     }
 
     .home-section {
@@ -257,6 +282,10 @@
 }
 
 @media (max-width: $bp-phone) {
+    .home-banner {
+        padding: 120px 22px 60px;
+    }
+
     .home-stats {
         display: flex;
         flex-direction: column;

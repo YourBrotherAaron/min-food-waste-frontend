@@ -40,17 +40,20 @@ function GroceryOverviewPage() {
     
   return (
     <div className="grocery-overview-page">
-      <p className="page-title">Your Grocery List</p>
-      <button
-        className="button btn-fixed-action generate-shopping__button"
-        onClick={() => downloadGroceryListPdf([
-          ...shoppingRows,
-          ...atHomeRows.map((row) => ({ ...row, value: "probably at home" })),
-        ])}
-      >
-        <IoMdDownload />
-        <span>Download as PDF</span>
-      </button>
+      <div className="page-header">
+        <h1 className="page-title heading">Your grocery list</h1>
+        <button
+          type="button"
+          className="button button--small"
+          onClick={() => downloadGroceryListPdf([
+            ...shoppingRows,
+            ...atHomeRows.map((row) => ({ ...row, value: "probably at home" })),
+          ])}
+        >
+          <IoMdDownload aria-hidden />
+          Download as PDF
+        </button>
+      </div>
       <div className="ingredient-count">
         <p className="ingredient-count-text">Total ingredients: {shopping.length + atHome.length}</p>
       </div>

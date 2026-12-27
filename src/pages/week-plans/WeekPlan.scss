@@ -1,7 +1,9 @@
 @use '../../breakpoints' as *;
 
 .weekplan-page__wrapper {
-    margin-top: 150px;
+    max-width: 1100px;
+    margin: 120px auto 60px;
+    padding: 0 40px;
 }
 
 .weekplans-empty {
@@ -32,230 +34,178 @@
     max-width: 340px;
 }
 
-.meal-plan-preview__wrapper {
+.week-card {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 20px;
+
+    margin-bottom: 20px;
+    padding: 12px 12px 12px 26px;
     text-align: left;
 
     background-color: white;
-
-    border: 2px solid var(--color-border-muted);
-    border-radius: 10px;
-
-    margin: 0px 200px 50px;
-
-    box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.2),
-                0 6px 20px 0 rgba(0, 0, 0, 0.19);
-
-    display: flex;
-    overflow: hidden;
-
-    min-height: 220px;
+    border: 1px solid #e4e2dc;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(51, 68, 50, 0.09);
 }
 
-.preview-wrapper__information {
-    flex: 1;
-    padding: 20px;
+.week-card__information {
+    min-width: 0;
+    padding: 14px 0;
+
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
 }
 
-.preview__sub-title {
+.week-card__title-row {
+    width: 100%;
     display: flex;
-    gap: 5px;
-
-    font-size: 14px;
-    font-weight: 500;
-    color: rgb(88, 88, 88);
+    align-items: center;
+    gap: 6px;
 }
 
-.preview__sub-title>p {
-    transform: translateY(-1px);
-}
-
-.preview-title__wrapper {
-    display: flex;
-    gap: 8px;
-
+.week-card__title {
+    margin: 0;
     font-size: 22px;
-
-    margin: 15px 0px 5px;
-    overflow: hidden;
-}
-
-.preview__title {
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--color-primary-border);
+    overflow-wrap: anywhere;
 }
 
-.preview__title--editing {
-    border: none;
-    border-bottom: 1px solid rgb(184, 184, 184);
-    outline: none;
-    font-size: inherit;
-
-    font-family: inherit;
-    width: 20%;
+.week-card__title--editing {
+    width: 100%;
     padding: 0;
-
-    animation: expand 0.6s ease forwards;
+    background: none;
+    border: none;
+    border-bottom: 2px solid var(--color-primary);
+    outline: none;
 }
 
-@keyframes expand {
-    from {width: 20%;}
-    to {width: 100%;}
+.week-card__edit {
+    padding: 7px;
+    display: flex;
+
+    font-size: 20px;
+    color: #5d6559;
+    background: none;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
 }
 
-.meal-plan-images {
-    width: 360px;
-    flex-shrink: 0;
+.week-card__edit:hover {
+    background-color: var(--color-primary-light);
+}
 
-    display: grid;
+.week-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 14px;
+    color: #5d6559;
+}
+
+.week-card__facts > span {
+    display: inline-flex;
+    align-items: center;
     gap: 5px;
+}
 
-    padding: 5px;
-    box-sizing: border-box;
+.week-card__meals {
+    max-width: 460px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #5d6559;
+}
 
-    align-self: stretch;
+.week-card__actions {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ── Photos: the first one is tall, the others fill the two rows next to it ── */
+.week-card__images {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: repeat(2, 112px);
+    gap: 6px;
+}
+
+.week-card__image {
+    position: relative;
+    grid-column: span 2;
+    border-radius: 10px;
     overflow: hidden;
 }
 
-.meal-plan-image {
+.week-card__image:first-child {
+    grid-column: 1;
+    grid-row: span 2;
+}
+
+.week-card__images--1 .week-card__image {
+    grid-column: 1 / -1;
+}
+
+.week-card__images--2 .week-card__image {
+    grid-row: span 2;
+}
+
+.week-card__images--4 .week-card__image:nth-child(n + 3),
+.week-card__images--5 .week-card__image:nth-child(n + 2) {
+    grid-column: span 1;
+}
+
+.week-card__image > :first-child {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     display: block;
-
-    border-radius: 15px;
-    min-width: 0;
-    min-height: 0;
 }
 
-/* 1 image */
-.meal-plan-images--1 {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
+.week-card__image > .recipe-image-placeholder {
+    display: grid;
 }
 
-/* 2 images */
-.meal-plan-images--2 {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr;
-}
+.week-card__more {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
 
-/* 3 images */
-.meal-plan-images--3 {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-}
-
-.meal-plan-images--3 .meal-plan-image:first-child {
-    grid-row: 1 / 3;
-}
-
-.meal-info {
-    margin-top: 15px;
-
-    display: flex;
-    gap: 20px;
-}
-
-.meal-info > span {
-    display: flex;
-    gap: 8px;
-}
-
-.meal-info>span>p {
-    transform: translateY(-3px);
-}
-
-.edit-icon {
-    background-color: #f0f0f0;
-    padding: 1px 3px;
-
-    border: none;
-    border-radius: 8px;
-}
-
-.edit-icon:hover {
-    cursor: pointer;
-    background-color: #e2e2e2;
-}
-
-.view-details__button {
-    margin-top: auto;
-    padding: 10px;
-    align-self: flex-start;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    background-color: rgba(25, 32, 24, 0.62);
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
-
-@media (max-width: $bp-tablet) {
-    .meal-plan-preview__wrapper {
-        margin: 0 40px 50px;
+@media (max-width: 950px) {
+    .week-card {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px;
     }
-}
 
-@media (max-width: $bp-tablet-sm) {
-    .meal-plan-preview__wrapper {
-        margin: 0 40px 50px;
+    .week-card__images {
+        order: -1;
+        grid-template-rows: repeat(2, 88px);
+    }
+
+    .week-card__information {
+        padding: 6px;
     }
 }
 
 @media (max-width: $bp-phone) {
-    .meal-info > span {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 50%;
-        padding-top: 5px;
-
-        text-align: center;
-    }
-
-    .meal-info > span > svg {
-        font-size: 20px;
-    }
-
     .weekplan-page__wrapper {
         margin-top: 100px;
-    }
-
-    .meal-plan-preview__wrapper {
-        margin: 0px 14px 50px;
-        display: flex;
-        flex-direction: column-reverse;
-    }
-
-    .meal-plan-images {
-        width: auto;
-    }
-
-    .meal-plan-image {
-        border-radius: 8px;
-    }
-
-    .meal-info {
-        margin-bottom: 5px;
-    } 
-
-    .view-details__button {
-        margin-top: 10px;
-        align-self: stretch;
-        justify-content: center;
-    }
-
-    .button.btn-fixed-action.create-new-weekplan__button {
-        inset: 90px 20px auto auto;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        padding: 0;
-        font-size: 22px;
-        justify-content: center;
-    }
-
-    .create-new-weekplan__button > p {
-        display: none;
+        padding: 0 14px;
     }
 }

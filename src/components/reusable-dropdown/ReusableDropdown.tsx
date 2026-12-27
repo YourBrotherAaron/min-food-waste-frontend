@@ -5,13 +5,14 @@ import './ReusableDropdown.css'
 type Props = {
     trigger: ReactNode;
     children: ReactNode;
-
+    label: string;
 }
 
 function ReusableDropdown(props: Props) {
     const {
         trigger,
-        children
+        children,
+        label
     } = props;
 
     const [isOpen, setIsOpen] = useState(false);
@@ -39,16 +40,15 @@ function ReusableDropdown(props: Props) {
 
   return (
     <div className='reusable-dropdown' ref={dropdownRef}>
-        <div 
+        <button
+            type='button'
             className='reusable-dropdown-trigger'
             onClick={toggleDropdown}
-            role='button'
-            tabIndex={0}
-            aria-haspopup='true'
+            aria-label={label}
             aria-expanded={isOpen}
         >
             {trigger}
-        </div>
+        </button>
         {isOpen && (
             <div className='dropdown-content'>
                 {children}

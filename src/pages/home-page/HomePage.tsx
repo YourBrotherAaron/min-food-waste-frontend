@@ -13,14 +13,19 @@ function HomePage(): React.ReactNode {
       {/* ── Hero ── */}
       <div className='home-banner'>
         <div className='home-banner__content'>
-          <h1 className='home-banner__title'>Plan smarter.<br />Waste less.</h1>
+          <h1 className='home-banner__title heading'>Plan smarter.<br />Waste less.</h1>
           <p className='home-banner__subtitle'>
             Discover recipes, build your weekly meal plan, and get a combined
             grocery list all in one place.
           </p>
-          <Link className='button home-banner__cta' to='/make-weekplan'>
-            Start planning
-          </Link>
+          <div className='home-banner__actions'>
+            <Link className='button home-banner__cta' to='/make-weekplan'>
+              Start planning
+            </Link>
+            <a className='button home-banner__cta home-banner__cta--outline' href='#how-it-works'>
+              How it works
+            </a>
+          </div>
         </div>
       </div>
 
@@ -55,7 +60,7 @@ function HomePage(): React.ReactNode {
       </section>
 
       {/* ── How it works ── */}
-      <section className='home-section'>
+      <section className='home-section' id='how-it-works'>
         <div className='home-section__inner'>
           <p className='home-section__label'>How it works</p>
           <h2 className='home-section__title'>Three steps to a smarter week</h2>

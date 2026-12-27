@@ -39,11 +39,13 @@ function WeekPlans() {
 
     return (
         <div className='weekplan-page__wrapper'>
-            <Link to="/make-weekplan" className='button btn-fixed-action create-new-weekplan__button'>
-                <FiPlus/>
-                <p>Create new</p>
-            </Link>
-            <p className='page-title'>My week plans</p>
+            <div className='page-header'>
+                <h1 className='page-title heading'>My week plans</h1>
+                <Link to="/make-weekplan" className='button button--small'>
+                    <FiPlus aria-hidden />
+                    New meal plan
+                </Link>
+            </div>
                 {sortedMealPlans.map((mealPlan) => (
                     <MealPlanPreview
                         key={mealPlan.id}
