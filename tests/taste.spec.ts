@@ -44,6 +44,8 @@ async function open(page: Page, path: string, taste: object = emptyTaste) {
   return calls;
 }
 
+const ingredientInput = (page: Page) => page.getByLabel("Ingredients you don't like");
+const tags = (page: Page) => page.locator('.taste-tag');
 const recipeCards = (page: Page) => page.locator('.recipe-container');
 
 test('saving a taste goes to the recipes', async ({ page }) => {
@@ -54,7 +56,7 @@ test('saving a taste goes to the recipes', async ({ page }) => {
   await page.getByLabel('Thai').uncheck();
   await page.getByLabel('Vegetarian').check();
   await page.getByLabel('Tree nuts').check();
-  await page.getByLabel("Ingredients you don't like").fill(' mushrooms, blue cheese,, mushrooms ');
+  await ingredientInput(page).fill(' mushrooms, blue cheese,, Mushrooms ');
   await page.getByRole('button', { name: 'Save' }).click();
 
   await expect(page).toHaveURL('/make-weekplan');
@@ -82,11 +84,43 @@ test('skipping saves nothing, and the recipes link back to the taste page', asyn
 test('something that is not an ingredient is not saved', async ({ page }) => {
   const calls = await open(page, '/taste');
 
-  await page.getByLabel("Ingredients you don't like").fill('olives, 100%');
-  await page.getByLabel("Ingredients you don't like").press('Enter');
+  await ingredientInput(page).fill('olives, 100%');
+  await ingredientInput(page).press('Enter');
 
   await expect(page.getByRole('alert')).toContainText('"100%"');
+  await expect(tags(page)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('alert')).toContainText('"100%"');
   expect(calls.saved).toEqual([]);
+});
+
+test('Enter adds an ingredient that can be removed again, and saves when nothing is typed', async ({ page }) => {
+  const calls = await open(page, '/taste');
+
+  await ingredientInput(page).fill('mushrooms');
+  await ingredientInput(page).press('Enter');
+  await ingredientInput(page).fill('olives');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(tags(page)).toHaveText(['mushrooms', 'olives']);
+  await expect(ingredientInput(page)).toHaveValue('');
+  expect(calls.saved).toEqual([]);
+
+  await page.getByRole('button', { name: 'Remove mushrooms' }).click();
+  await expect(tags(page)).toHaveText(['olives']);
+
+  await ingredientInput(page).press('Enter');
+  await expect(page).toHaveURL('/make-weekplan');
+  expect(calls.saved).toEqual([{ ...emptyTaste, dislikedIngredients: ['olives'] }]);
+});
+
+test('every cuisine and allergy has a picture that loads', async ({ page }) => {
+  await open(page, '/taste');
+
+  const pictures = page.locator('.taste-card img:not(.taste-card__flag)');
+  await expect(pictures).toHaveCount(19 + 12);
+  await expect(page.locator('.taste-card__flag')).toHaveCount(14);
+  await expect.poll(() => page.locator('.taste-card img').evaluateAll((images) =>
+    images.filter((image) => !(image as HTMLImageElement).naturalWidth).length)).toBe(0);
 });
 
 test('settings show the saved taste, and changing it loads a new list', async ({ page }) => {
@@ -102,7 +136,7 @@ test('settings show the saved taste, and changing it loads a new list', async ({
   await expect(page.getByLabel('Italian')).toBeChecked();
   await expect(page.getByLabel('Vegan')).toBeChecked();
   await expect(page.getByLabel('Peanut')).toBeChecked();
-  await expect(page.getByLabel("Ingredients you don't like")).toHaveValue('olives');
+  await expect(tags(page)).toHaveText(['olives']);
 
   await page.getByLabel('I eat everything').check();
   await page.getByRole('button', { name: 'Save', exact: true }).click();
