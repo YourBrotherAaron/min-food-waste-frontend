@@ -201,7 +201,7 @@ test('amounts are metric until the user chooses US units', async ({ page }) => {
   await page.goto('/grocery-overview?id=7');
   await expect(rows(page)).toHaveText(['beef6 lb', 'onions3', 'ricotta cheese1 cup', 'salt']);
   await page.goto('/meal-plan?id=7');
-  await expect(page.getByText('beef 6 lb')).toBeVisible();
+  await expect(page.locator('.meal-ingredients li').filter({ hasText: 'beef' })).toHaveText('beef6 lb');
 });
 
 test('the old units stay selected when saving fails', async ({ page }) => {

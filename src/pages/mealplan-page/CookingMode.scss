@@ -1,0 +1,87 @@
+@use '../../breakpoints' as *;
+
+.cooking {
+    min-height: min(560px, calc(100dvh - 24px));
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cooking__title {
+    min-height: 34px;
+    padding-right: 56px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--color-primary-border);
+}
+
+.cooking__progress {
+    display: flex;
+    gap: 5px;
+}
+
+.cooking__bar {
+    flex: 1;
+    height: 6px;
+    background-color: #dfe5dc;
+    border-radius: 3px;
+}
+
+.cooking__bar--done {
+    background-color: var(--color-primary);
+}
+
+.cooking__step {
+    flex: 1;
+}
+
+.cooking__count {
+    margin-bottom: 8px;
+    color: #5d6559;
+}
+
+.cooking__text {
+    max-width: 760px;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.cooking__buttons {
+    /* Always in reach, also below a very long step */
+    position: sticky;
+    bottom: 0;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: white;
+}
+
+.cooking__buttons > .button {
+    min-height: 56px;
+    justify-content: center;
+}
+
+.cooking__buttons > .button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+@media (max-width: $bp-phone) {
+    .cooking {
+        min-height: calc(100dvh - 24px);
+        padding: 16px 18px;
+    }
+
+    .cooking__text {
+        font-size: 24px;
+    }
+
+    .cooking__buttons > .button:last-child {
+        flex: 1;
+    }
+}

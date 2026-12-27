@@ -35,6 +35,8 @@ export const useUpdateUserMealPlan = () => {
         mutationFn: updateUserMealPlan,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["meal-plans"] });
+            // The page of the plan shows the name too
+            queryClient.invalidateQueries({ queryKey: ["meal-plan"] });
         }
     });
 }
