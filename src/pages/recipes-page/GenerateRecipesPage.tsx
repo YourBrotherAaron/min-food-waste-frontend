@@ -6,7 +6,7 @@ import { useRecipes, useFetchSearchRecipes } from "../../@hooks/useRecipes";
 import { useTaste } from '../../@hooks/useTaste';
 import { isTasteEmpty } from '../../@types/taste';
 
-import RecipeContainer from './RecipeContainer';
+import RecipeCard from './RecipeCard';
 import SearchBar from '../../components/search-bar/SearchBar';
 import SelectedRecipesPanel from '../../components/selected-recipes-panel/SelectedRecipesPanel';
 
@@ -61,7 +61,7 @@ function GenerateRecipesPage() {
         <>
           <div className="recipe-section">
             {recipes.slice(0, visibleCount).map((recipe) => (
-              <RecipeContainer
+              <RecipeCard
                 key={recipe.id}
                 recipe={recipe}
               />

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorites } from "../../@hooks/useFavorites";
 import type { DetailedRecipeResponse } from "../../@types/recipe";
-import RecipeContainer from "../recipes-page/RecipeContainer";
+import RecipeCard from "../recipes-page/RecipeCard";
 import SelectedRecipesPanel from "../../components/selected-recipes-panel/SelectedRecipesPanel";
 
 import "../recipes-page/RecipesPage.scss";
@@ -34,7 +34,7 @@ function FavoritesPage() {
 
             <div className="recipe-section">
                 {snapshot.map((recipe) => (
-                    <RecipeContainer
+                    <RecipeCard
                         key={recipe.id}
                         recipe={recipe}
                         initialLiked={true}
