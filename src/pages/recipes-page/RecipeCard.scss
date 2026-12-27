@@ -1,0 +1,218 @@
+@use '../../breakpoints' as *;
+
+.recipe-card {
+    position: relative;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(51, 68, 50, 0.14), 0 6px 18px rgba(51, 68, 50, 0.07);
+}
+
+.recipe-card--selected {
+    box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+.recipe-card__photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    border: none;
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.recipe-card__photo > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-card__photo > img {
+    display: block;
+}
+
+.recipe-card__heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+
+    color: var(--color-primary-border);
+    background-color: rgba(255, 255, 255, 0.94);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.recipe-card__heart:hover,
+.recipe-card__heart--liked {
+    color: #c62828;
+}
+
+.recipe-card__body {
+    flex: 1;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.recipe-card__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.recipe-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+    font-size: 14px;
+    color: #5d6559;
+}
+
+.recipe-card__meta a {
+    color: inherit;
+}
+
+.recipe-card__time {
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    padding: 6px 10px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1f2a1e;
+    background-color: rgba(255, 255, 255, 0.94);
+    border-radius: 7px;
+}
+
+.recipe-card__actions {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    gap: 8px;
+}
+
+.recipe-card__actions > .button {
+    flex: 1;
+    justify-content: center;
+}
+
+.button.add-button--added {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ── Phone: two photos next to each other, with the text on them ─────────── */
+@media (max-width: $bp-phone) {
+    .recipe-card {
+        display: grid;
+    }
+
+    .recipe-card__photo,
+    .recipe-card__body {
+        grid-area: 1 / 1;
+    }
+
+    .recipe-card__photo {
+        aspect-ratio: 3 / 4;
+        border-radius: 14px;
+    }
+
+    .recipe-card__heart {
+        top: 8px;
+        right: auto;
+        left: 8px;
+    }
+
+    .recipe-card__body {
+        align-self: end;
+        padding: 56px 12px 12px;
+        gap: 4px;
+
+        color: white;
+        background: linear-gradient(transparent, rgba(15, 22, 14, 0.72) 38%, rgba(15, 22, 14, 0.92));
+        border-radius: 0 0 14px 14px;
+        /* A tap on the text opens the details, like a tap on the photo */
+        pointer-events: none;
+    }
+
+    .recipe-card__title {
+        font-size: 15px;
+        line-clamp: 3;
+        -webkit-line-clamp: 3;
+    }
+
+    .recipe-card__meta {
+        font-size: 13px;
+        gap: 2px 8px;
+        color: #eeeeec;
+    }
+
+    .recipe-card__meta a {
+        pointer-events: auto;
+    }
+
+    .recipe-card__time {
+        position: static;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        background: none;
+    }
+
+    .recipe-card .recipe-card__details {
+        display: none;
+    }
+
+    .recipe-card__actions {
+        padding: 0;
+    }
+
+    .recipe-card .add-button {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        font-size: 20px;
+        border-radius: 50%;
+        pointer-events: auto;
+    }
+
+    .recipe-card .add-button__text {
+        display: none;
+    }
+}

@@ -46,7 +46,7 @@ async function open(page: Page, path: string, taste: object = emptyTaste) {
 
 const ingredientInput = (page: Page) => page.getByLabel("Ingredients you don't like");
 const tags = (page: Page) => page.locator('.taste-tag');
-const recipeCards = (page: Page) => page.locator('.recipe-container');
+const recipeCards = (page: Page) => page.locator('.recipe-card');
 
 test('saving a taste goes to the recipes', async ({ page }) => {
   const calls = await open(page, '/taste');
@@ -164,8 +164,8 @@ test('every recipe shows its time and links to its source', async ({ page }) => 
   await open(page, '/make-weekplan');
 
   const first = recipeCards(page).first();
-  await expect(first.locator('.cooking-info-time')).toHaveText('45');
-  await expect(first.getByRole('link', { name: 'Source: Foodista' }))
+  await expect(first.getByText('45 min')).toBeVisible();
+  await expect(first.getByRole('link', { name: 'Foodista' }))
     .toHaveAttribute('href', 'https://www.foodista.com/recipe/1');
   await expect(page.getByRole('link', { name: 'spoonacular' })).toBeVisible();
 });

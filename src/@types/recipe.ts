@@ -11,6 +11,9 @@ export type RecipeBase = {
     healthScore?: number;
     sourceName?: string;
     sourceUrl?: string;
+    diets?: string[];
+    // Only the names in a list of recipes, with amounts in a saved recipe
+    ingredients?: (string | IngredientResponse)[];
 }
 
 export type RecipeResponse = RecipeBase & {

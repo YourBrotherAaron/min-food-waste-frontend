@@ -1,0 +1,145 @@
+@use '../../breakpoints' as *;
+
+.recipe-details {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+}
+
+/* The photo follows the height of the text, not the other way around */
+.recipe-details__photo {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    contain: size;
+}
+
+.recipe-details__body {
+    min-width: 0;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.recipe-details__title {
+    margin: 0;
+    padding-right: 44px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.recipe-details__meta {
+    display: flex;
+    gap: 16px;
+    font-size: 15px;
+    color: #5d6559;
+}
+
+.recipe-details__meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.recipe-details__diets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+}
+
+.recipe-details__diets > li {
+    padding: 3px 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary-border);
+    background-color: var(--color-primary-light);
+    border-radius: 6px;
+}
+
+.recipe-details__facts {
+    margin: 0;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border: solid #e4e2dc;
+    border-width: 1px 0;
+}
+
+.recipe-details__facts > div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.recipe-details__facts dt {
+    font-size: 13px;
+    color: #5d6559;
+}
+
+.recipe-details__facts dd {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.recipe-details__subtitle {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.recipe-details__ingredients {
+    columns: 2;
+    column-gap: 28px;
+    list-style: none;
+    font-size: 15px;
+}
+
+.recipe-details__ingredients > li {
+    padding: 3px 0;
+    break-inside: avoid;
+}
+
+.recipe-details__ingredients > li::first-letter {
+    text-transform: uppercase;
+}
+
+.recipe-details__actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.recipe-details__actions > .button {
+    justify-content: center;
+}
+
+.recipe-details__actions > :first-child {
+    flex: 1;
+}
+
+@media (max-width: $bp-tablet-sm) {
+    .recipe-details {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-details__photo {
+        height: 220px;
+        min-height: 0;
+        contain: none;
+    }
+}
+
+@media (max-width: $bp-phone) {
+    .recipe-details__body {
+        padding: 18px;
+    }
+
+    .recipe-details__title {
+        padding: 0;
+        font-size: 20px;
+    }
+}
