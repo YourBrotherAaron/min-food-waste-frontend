@@ -5,6 +5,8 @@ export type DropdownItem = {
   id: string;
   label: string;
   value: string;
+  // Smaller, behind the value
+  note?: string;
 };
 
 type DropdownListProps = {
@@ -54,6 +56,7 @@ function DropdownList({ title, secondTitle, items }: DropdownListProps) {
         </div>
         <p className={`dropdown-list__item-value ${isChecked ? 'struck' : ''}`}>
           {item.value}
+          {item.note && <> <span className="dropdown-list__item-note">({item.note})</span></>}
         </p>
       </div>
     );

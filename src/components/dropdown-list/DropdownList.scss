@@ -12,7 +12,9 @@
   font-weight: 500;
 
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
 
   color: #516A4E;
   background-color: #F6E5D6;
@@ -22,6 +24,7 @@
 
 .dropdown-list__title {
   margin: 0;
+  text-align: left;
 }
 
 .dropdown-list__header-actions {
@@ -32,6 +35,7 @@
 
 .dropdown-list__subtitle {
   margin: 0;
+  white-space: nowrap;
 }
 
 .dropdown-list__toggle-button {
@@ -55,6 +59,7 @@
   padding: 10px 15px;
 
   display: flex;
+  gap: 12px;
   justify-content: space-between;
 
   border-bottom: 1px solid #eee;
@@ -151,4 +156,16 @@
 .dropdown-list__item-value.struck {
   text-decoration: line-through;
   opacity: 0.5;
+}
+
+// Long amounts continue on the next line, but "2.72 kg" stays together
+.dropdown-list__item-value {
+  text-align: right;
+}
+
+.dropdown-list__item-note {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 400;
+  color: #5d6559;
 }

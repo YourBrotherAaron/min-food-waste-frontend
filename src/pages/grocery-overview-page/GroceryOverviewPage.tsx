@@ -4,14 +4,15 @@ import { useFetchMealPlanById } from "../../@hooks/useMealPlan";
 import DropdownList from "../../components/dropdown-list/DropdownList";
 
 import { useUnits } from "../../stores/authStore";
-import { formatAmounts } from "../../utils/grocery/amounts";
-import { buildGroceryList } from "../../utils/grocery/buildGroceryList";
+import { buildShoppingList, type ShoppingItem } from "../../utils/grocery/buildShoppingList";
 import { downloadGroceryListPdf } from "../../utils/downloadGroceryListPdf";
 
 import { IoMdDownload } from "react-icons/io";
 
 
 import './GroceryOverviewPage.scss'
+
+const toRow = ({ key, name, amount, exact }: ShoppingItem) => ({ id: key, label: name, value: amount, note: exact });
 
 function GroceryOverviewPage() {
   const [searchParams] = useSearchParams();
@@ -33,30 +34,41 @@ function GroceryOverviewPage() {
     return <Navigate to="/make-weekplan" replace />
   }
 
-  const groceryList = buildGroceryList(mealPlan.meals, units).map(({ key, name, amounts }) => ({
-    id: key,
-    label: name,
-    value: formatAmounts(amounts, units),
-  }));
+  const { shopping, atHome } = buildShoppingList(mealPlan.meals, units);
+  const shoppingRows = shopping.map(toRow);
+  const atHomeRows = atHome.map(toRow);
     
   return (
     <div className="grocery-overview-page">
       <p className="page-title">Your Grocery List</p>
       <button
         className="button btn-fixed-action generate-shopping__button"
-        onClick={() => downloadGroceryListPdf(groceryList)}
+        onClick={() => downloadGroceryListPdf([
+          ...shoppingRows,
+          ...atHomeRows.map((row) => ({ ...row, value: "probably at home" })),
+        ])}
       >
         <IoMdDownload />
         <span>Download as PDF</span>
       </button>
       <div className="ingredient-count">
-        <p className="ingredient-count-text">Total ingredients: {groceryList.length}</p>
+        <p className="ingredient-count-text">Total ingredients: {shopping.length + atHome.length}</p>
       </div>
+      <p className="grocery-hint">
+        Amounts are rounded up to what you can buy. Between brackets is what your recipes need.
+      </p>
       <DropdownList
-        title="Ingredients"
-        secondTitle={`${groceryList.length} items`}
-        items={groceryList}
+        title="To buy"
+        secondTitle={`${shopping.length} items`}
+        items={shoppingRows}
       />
+      {atHome.length > 0 && (
+        <DropdownList
+          title="Probably at home"
+          secondTitle={`${atHome.length} items`}
+          items={atHomeRows}
+        />
+      )}
     </div>
   )
 }
