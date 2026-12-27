@@ -21,7 +21,7 @@ async function openSettings(page: Page) {
     status: 200,
     json: { cuisines: [], diet: null, intolerances: [], dislikedIngredients: [] },
   });
-  await page.goto('/settings');
+  await page.goto('/settings/account');
 }
 
 test('Enter logs in', async ({ page }) => {

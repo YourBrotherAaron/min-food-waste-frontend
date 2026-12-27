@@ -7,18 +7,12 @@ import { useAuthStore } from '../../stores/authStore'
 import { useUpdateProfile, useChangePassword } from '../../@hooks/useAccount'
 import { isDifferentEmail, updateProfileSchema } from './updateProfileSchema'
 import { changePasswordSchema } from './changePasswordSchema'
-import { useTaste } from '../../@hooks/useTaste'
-import TasteForm from '../../components/taste-form/TasteForm'
-import UnitsSetting from './UnitsSetting'
 import TextField from '../../components/form/text-field/TextField'
-
-import './UserProfile.css'
 
 type Feedback = { type: 'success' | 'error'; message: string } | null
 
-function UserProfile() {
+function AccountSettings() {
     const { user } = useAuthStore()
-    const { data: taste, isError: isTasteError } = useTaste()
     const { mutateAsync: updateProfile, isPending: isUpdatingProfile } = useUpdateProfile()
     const { mutateAsync: changePassword, isPending: isChangingPassword } = useChangePassword()
 
@@ -95,9 +89,7 @@ function UserProfile() {
     })
 
     return (
-        <div className='user-profile-page'>
-            <p className='page-title'>My Account</p>
-
+        <>
             {/* ── Profile card ── */}
             <div className='profile-card'>
                 <div className='profile-card__header'>
@@ -108,7 +100,7 @@ function UserProfile() {
                     onSubmit={(e) => {
                         e.preventDefault()
                         e.stopPropagation()
-                        profileForm.handleSubmit()
+                        void profileForm.handleSubmit()
                     }}
                 >
                     <div className='profile-card__body'>
@@ -123,11 +115,11 @@ function UserProfile() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>Name</label>
                             <profileForm.Field name='name'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Name'
                                         type='text'
                                         placeholder='Your name'
                                         isSubmitted={profileSubmitted}
@@ -137,11 +129,11 @@ function UserProfile() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>Email</label>
                             <profileForm.Field name='email'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Email'
                                         type='email'
                                         placeholder='Your email'
                                         isSubmitted={profileSubmitted}
@@ -190,29 +182,6 @@ function UserProfile() {
                 </form>
             </div>
 
-            {/* ── Units card ── */}
-            <div className='profile-card'>
-                <div className='profile-card__header'>
-                    <p>Units</p>
-                </div>
-
-                <div className='profile-card__body'>
-                    <UnitsSetting />
-                </div>
-            </div>
-
-            {/* ── Taste card ── */}
-            <div className='profile-card'>
-                <div className='profile-card__header'>
-                    <p>What You Like</p>
-                </div>
-
-                <div className='profile-card__body profile-card__body--taste'>
-                    {taste && <TasteForm initialTaste={taste} />}
-                    {!taste && <p>{isTasteError ? "We couldn't load this. Please try again later." : 'Loading...'}</p>}
-                </div>
-            </div>
-
             {/* ── Change password card ── */}
             <div className='profile-card'>
                 <div className='profile-card__header'>
@@ -223,16 +192,16 @@ function UserProfile() {
                     onSubmit={(e) => {
                         e.preventDefault()
                         e.stopPropagation()
-                        passwordForm.handleSubmit()
+                        void passwordForm.handleSubmit()
                     }}
                 >
                     <div className='profile-card__body'>
                         <div className='profile-form-group'>
-                            <label>Current Password</label>
                             <passwordForm.Field name='currentPassword'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Current Password'
                                         type='password'
                                         placeholder='Enter your current password'
                                         isSubmitted={passwordSubmitted}
@@ -242,11 +211,11 @@ function UserProfile() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>New Password</label>
                             <passwordForm.Field name='newPassword'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='New Password'
                                         type='password'
                                         placeholder='Enter a new password'
                                         isSubmitted={passwordSubmitted}
@@ -256,11 +225,11 @@ function UserProfile() {
                         </div>
 
                         <div className='profile-form-group'>
-                            <label>Confirm New Password</label>
                             <passwordForm.Field name='confirmNewPassword'>
                                 {(field) => (
                                     <TextField
                                         field={field}
+                                        label='Confirm New Password'
                                         type='password'
                                         placeholder='Repeat your new password'
                                         isSubmitted={passwordSubmitted}
@@ -287,8 +256,8 @@ function UserProfile() {
                     </div>
                 </form>
             </div>
-        </div>
+        </>
     )
 }
 
-export default UserProfile
+export default AccountSettings
