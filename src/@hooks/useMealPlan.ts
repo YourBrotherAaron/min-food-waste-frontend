@@ -23,7 +23,7 @@ export const useAddMealPlan = () => {
     return useMutation<MealPlanResponse, Error, AddMealPlanRequest>({
         mutationFn: addMealPlanToUser,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["meal-plans"] })
+            void queryClient.invalidateQueries({ queryKey: ["meal-plans"] })
         }
     })
 }
@@ -34,9 +34,9 @@ export const useUpdateUserMealPlan = () => {
     return useMutation<void, Error, UpdateUserMealPlanRequest>({
         mutationFn: updateUserMealPlan,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["meal-plans"] });
+            void queryClient.invalidateQueries({ queryKey: ["meal-plans"] });
             // The page of the plan shows the name too
-            queryClient.invalidateQueries({ queryKey: ["meal-plan"] });
+            void queryClient.invalidateQueries({ queryKey: ["meal-plan"] });
         }
     });
 }

@@ -20,12 +20,12 @@ export function dietLabels(diets: string[] = []) {
 
 // The nutrition is only in Spoonacular's text, such as "contains <b>394 calories</b>, <b>23g of protein</b>"
 export function recipeFacts({ summary, healthScore }: Pick<RecipeBase, 'summary' | 'healthScore'>) {
-    const text = (summary ?? '').replace(/<[^>]*>/g, '')
+    const text = (summary ?? '').replace(/<[^<>]*>/g, '')
     const find = (pattern: RegExp) => pattern.exec(text)?.[1]
 
-    const calories = find(/(\d+) calories/i)
-    const protein = find(/(\d+) ?g of protein/i)
-    const fat = find(/(\d+) ?g of fat/i)
+    const calories = find(/(\d{1,5}) calories/i)
+    const protein = find(/(\d{1,5}) ?g of protein/i)
+    const fat = find(/(\d{1,5}) ?g of fat/i)
 
     return [
         { label: 'calories', value: calories },
