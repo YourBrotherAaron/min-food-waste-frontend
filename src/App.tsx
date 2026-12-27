@@ -14,6 +14,7 @@ import FavoritesPage from './pages/favorites-page/FavoritesPage'
 import GroceryOverviewPage from './pages/grocery-overview-page/GroceryOverviewPage'
 import MealPlan from './pages/mealplan-page/MealPlan'
 import WeekPlans from './pages/week-plans/WeekPlans'
+import TastePage from './pages/taste-page/TastePage'
 import UserProfile from './pages/user-profile/UserProfile'
 import ProtectedRoute from './components/protected-route/ProtectedRoute'
 
@@ -60,6 +61,7 @@ function App() {
                 <Route path='/make-weekplan' element={<GenerateRecipesPage/>}/>
                 <Route path='/grocery-overview' element={<GroceryOverviewPage/>}/>
                 <Route path='/favorites' element={<FavoritesPage/>}/>
+                <Route path='/taste' element={<TastePage/>}/>
                 <Route path='/settings' element={<UserProfile/>}/>
               </Route>
 

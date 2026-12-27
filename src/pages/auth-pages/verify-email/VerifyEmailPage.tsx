@@ -31,7 +31,7 @@ function VerifyEmailPage() {
 			try {
 				await handleVerifyEmail({ token, ...value })
 				// Replace: going back would show a link that is already used
-				void navigate("/make-weekplan", { replace: true })
+				void navigate("/taste", { replace: true })
 			} catch {
 				// useAuth already set the error message
 			}

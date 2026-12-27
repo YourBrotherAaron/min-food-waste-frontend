@@ -16,6 +16,11 @@ async function openSettings(page: Page) {
   await page.addInitScript((user) => {
     localStorage.setItem('auth-storage', JSON.stringify({ state: { user }, version: 0 }));
   }, fakeUser);
+  // Otherwise a backend that runs on this computer logs the fake user out
+  await mockApi(page, '/users/me/taste', {
+    status: 200,
+    json: { cuisines: [], diet: null, intolerances: [], dislikedIngredients: [] },
+  });
   await page.goto('/settings');
 }
 
@@ -55,7 +60,7 @@ test('Enter finishes the sign-up', async ({ page }) => {
   await page.getByTestId('verify-confirm-password').fill('secret123');
   await page.getByTestId('verify-confirm-password').press('Enter');
 
-  await expect(page).toHaveURL('/make-weekplan');
+  await expect(page).toHaveURL('/taste');
   expect(requests).toHaveLength(1);
 });
 

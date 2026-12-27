@@ -1,0 +1,44 @@
+@use '../../breakpoints' as *;
+
+.taste-page {
+    margin: 150px 20px 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.taste-page .page-title {
+    margin-bottom: 8px;
+}
+
+.taste-page__intro {
+    color: #5d6559;
+    margin-bottom: 28px;
+}
+
+.taste-page__card {
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+    padding: 32px;
+
+    background: white;
+    border: 2px solid var(--color-border-muted);
+    border-radius: 10px;
+}
+
+.taste-page__skip {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+@media (max-width: $bp-phone) {
+    .taste-page {
+        margin: 100px 14px 40px;
+    }
+
+    .taste-page__card {
+        padding: 22px 18px;
+    }
+}

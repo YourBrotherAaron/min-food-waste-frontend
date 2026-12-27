@@ -7,6 +7,8 @@ import { useAuthStore } from '../../stores/authStore'
 import { useUpdateProfile, useChangePassword } from '../../@hooks/useAccount'
 import { isDifferentEmail, updateProfileSchema } from './updateProfileSchema'
 import { changePasswordSchema } from './changePasswordSchema'
+import { useTaste } from '../../@hooks/useTaste'
+import TasteForm from '../../components/taste-form/TasteForm'
 import TextField from '../../components/form/text-field/TextField'
 
 import './UserProfile.css'
@@ -15,6 +17,7 @@ type Feedback = { type: 'success' | 'error'; message: string } | null
 
 function UserProfile() {
     const { user } = useAuthStore()
+    const { data: taste, isError: isTasteError } = useTaste()
     const { mutateAsync: updateProfile, isPending: isUpdatingProfile } = useUpdateProfile()
     const { mutateAsync: changePassword, isPending: isChangingPassword } = useChangePassword()
 
@@ -184,6 +187,18 @@ function UserProfile() {
                         </button>
                     </div>
                 </form>
+            </div>
+
+            {/* ── Taste card ── */}
+            <div className='profile-card'>
+                <div className='profile-card__header'>
+                    <p>What You Like</p>
+                </div>
+
+                <div className='profile-card__body profile-card__body--taste'>
+                    {taste && <TasteForm initialTaste={taste} />}
+                    {!taste && <p>{isTasteError ? "We couldn't load this. Please try again later." : 'Loading...'}</p>}
+                </div>
             </div>
 
             {/* ── Change password card ── */}

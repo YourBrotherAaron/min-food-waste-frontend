@@ -125,7 +125,7 @@ test.describe('verify email', () => {
     await page.getByTestId('verify-confirm-password').fill('secret123');
     await page.getByTestId('verify-button').click();
 
-    await expect(page).toHaveURL('/make-weekplan');
+    await expect(page).toHaveURL('/taste');
     expect(request).toEqual({ token: 'abc-123', name: 'Jane', password: 'secret123', confirmPassword: 'secret123' });
   });
 
@@ -322,6 +322,10 @@ test.describe('change email', () => {
       await page.addInitScript((user) => {
         localStorage.setItem('auth-storage', JSON.stringify({ state: { user }, version: 0 }));
       }, fakeUser);
+      // Otherwise a backend that runs on this computer logs the fake user out
+      await page.route('**/api/users/me/taste', (route) => route.fulfill({
+        json: { cuisines: [], diet: null, intolerances: [], dislikedIngredients: [] },
+      }));
     });
 
     test('needs the current password and keeps the old address until the new one is confirmed', async ({ page }) => {

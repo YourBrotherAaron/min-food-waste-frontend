@@ -9,6 +9,8 @@ export type RecipeBase = {
     servings: number;
     summary: string;
     healthScore?: number;
+    sourceName?: string;
+    sourceUrl?: string;
 }
 
 export type RecipeResponse = RecipeBase & {

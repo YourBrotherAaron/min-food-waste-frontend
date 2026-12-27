@@ -82,6 +82,12 @@ function RecipeContainer({
                 </div>
                 <p>{recipe.servings} servings</p>
             </div>
+
+            {recipe.sourceUrl && (
+                <a className='recipe-source' href={recipe.sourceUrl} target='_blank' rel='noopener noreferrer'>
+                    Source: {recipe.sourceName || 'original recipe'}
+                </a>
+            )}
         </div>
 
         <button

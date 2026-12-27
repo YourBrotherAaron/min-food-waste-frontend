@@ -37,6 +37,10 @@
     padding: 24px 28px 4px;
 }
 
+.profile-card__body--taste {
+    padding-bottom: 24px;
+}
+
 .profile-card__footer {
     padding: 14px 28px;
     border-top: 1px solid var(--color-border-muted);
