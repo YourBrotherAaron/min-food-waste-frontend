@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { spoonacularIdAsId } from "../@api/services/favoriteService";
 import type { RecipeBase } from "../@types/recipe";
 
 type WeekPlanStore = {
@@ -9,7 +10,6 @@ type WeekPlanStore = {
   addRecipe: (recipe: RecipeBase) => void;
   removeRecipe: (recipeId: number) => void;
   clearSelectedRecipes: () => void;
-  isSelected: (recipeId: number) => boolean;
 };
 
 export const useWeekPlanStore = create<WeekPlanStore>()(
@@ -43,13 +43,20 @@ export const useWeekPlanStore = create<WeekPlanStore>()(
       },
 
       clearSelectedRecipes: () => set({ selectedRecipes: [] }),
-
-      isSelected: (recipeId) => {
-        return get().selectedRecipes.some((recipe) => recipe.id === recipeId);
-      },
     }),
     {
       name: "week-plan-storage",
+      version: 1,
+      // Before version 1, recipes chosen on the favourites page were saved with the wrong ID
+      migrate: (saved) => {
+        const { selectedRecipes = [] } = (saved ?? {}) as Partial<WeekPlanStore>;
+        const recipes = selectedRecipes.map(spoonacularIdAsId);
+
+        return {
+          // The same recipe could be chosen twice: from the list and from the favourites
+          selectedRecipes: recipes.filter(({ id }, index) => recipes.findIndex((r) => r.id === id) === index),
+        } as WeekPlanStore;
+      },
     }
   )
 );

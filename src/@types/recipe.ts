@@ -2,6 +2,7 @@ import type { IngredientResponse } from "./Ingredient";
 import type { InstructionResponse } from "./Instruction";
 
 export type RecipeBase = {
+    // Always Spoonacular's ID, also for favourites (see spoonacularIdAsId)
     id: number;
     title: string;
     imageUrl: string;

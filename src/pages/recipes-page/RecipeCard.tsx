@@ -4,7 +4,7 @@ import { FiCheck, FiPlus } from 'react-icons/fi'
 import { MdSchedule } from 'react-icons/md'
 
 import type { RecipeBase } from '../../@types/recipe'
-import { useAddFavorite, useRemoveFavorite } from '../../@hooks/useFavorites'
+import { useIsFavorite } from '../../@hooks/useFavorites'
 import { useWeekPlanStore } from '../../stores/weekPlanStore'
 import Modal from '../../components/modal/Modal'
 import RecipeImage from '../../components/recipe-image/RecipeImage'
@@ -13,28 +13,17 @@ import RecipeDetails from './RecipeDetails'
 
 import './RecipeCard.scss'
 
-type Props = {
-    recipe: RecipeBase
-    initialLiked?: boolean
-    externalId?: number
-}
-
-function RecipeCard({ recipe, initialLiked = false, externalId }: Props) {
-    const [liked, setLiked] = useState(initialLiked)
+function RecipeCard({ recipe }: { recipe: RecipeBase }) {
     const [detailsOpen, setDetailsOpen] = useState(false)
-    const { mutate: addFavorite } = useAddFavorite()
-    const { mutate: removeFavorite } = useRemoveFavorite()
+    const { isFavorite, toggle: toggleFavorite, hasFailed } = useIsFavorite(recipe.id)
 
     const { selectedRecipes, maxSelectableRecipes, addRecipe, removeRecipe } = useWeekPlanStore()
     const isSelected = selectedRecipes.some((r) => r.id === recipe.id)
     const isPlanFull = !isSelected && selectedRecipes.length >= maxSelectableRecipes
 
-    function toggleLiked() {
-        const favoriteId = externalId ?? recipe.id
-        if (liked) removeFavorite(favoriteId)
-        else addFavorite(favoriteId)
-        setLiked(!liked)
-    }
+    const favoriteError = hasFailed && (
+        <p className='recipe-card__error' role='alert'>We couldn't change your favourites. Please try again later.</p>
+    )
 
     const addButton = (
         <button
@@ -65,12 +54,12 @@ function RecipeCard({ recipe, initialLiked = false, externalId }: Props) {
 
                 <button
                     type='button'
-                    className={`recipe-card__heart ${liked ? 'recipe-card__heart--liked' : ''}`}
+                    className={`recipe-card__heart ${isFavorite ? 'recipe-card__heart--isFavorite' : ''}`}
                     aria-label='Favourite'
-                    aria-pressed={liked}
-                    onClick={toggleLiked}
+                    aria-pressed={isFavorite}
+                    onClick={toggleFavorite}
                 >
-                    {liked ? <FaHeart aria-hidden /> : <FaRegHeart aria-hidden />}
+                    {isFavorite ? <FaHeart aria-hidden /> : <FaRegHeart aria-hidden />}
                 </button>
 
                 <div className='recipe-card__body'>
@@ -86,6 +75,7 @@ function RecipeCard({ recipe, initialLiked = false, externalId }: Props) {
                             </a>
                         )}
                     </p>
+                    {!detailsOpen && favoriteError}
                     <div className='recipe-card__actions'>
                         <button
                             type='button'
@@ -106,12 +96,13 @@ function RecipeCard({ recipe, initialLiked = false, externalId }: Props) {
                         <button
                             type='button'
                             className='button button--small button--outline'
-                            aria-pressed={liked}
-                            onClick={toggleLiked}
+                            aria-pressed={isFavorite}
+                            onClick={toggleFavorite}
                         >
-                            {liked ? <FaHeart className='recipe-card__heart--liked' aria-hidden /> : <FaRegHeart aria-hidden />}
-                            {liked ? 'Saved' : 'Save'}
+                            {isFavorite ? <FaHeart className='recipe-card__heart--isFavorite' aria-hidden /> : <FaRegHeart aria-hidden />}
+                            {isFavorite ? 'Saved' : 'Save'}
                         </button>
+                        {favoriteError}
                     </RecipeDetails>
                 </Modal>
             )}

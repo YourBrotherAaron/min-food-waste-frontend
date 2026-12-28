@@ -31,6 +31,7 @@ async function open(page: Page, path: string, taste: object = emptyTaste) {
     }
     await route.fulfill({ json: current });
   });
+  await page.route('**/api/favorites/me', (route) => route.fulfill({ json: [] }));
   await page.route('**/api/recipes/load-recipes', async (route) => {
     calls.lists++;
     await route.fulfill({ json: recipes(25) });
