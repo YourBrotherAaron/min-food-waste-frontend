@@ -1,7 +1,8 @@
-import { useMutation } from "@tanstack/react-query";
-import { updateProfile, changePassword, updateUnits } from "../@api/services/accountService";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { updateProfile, changePassword, deleteAccount, updateUnits } from "../@api/services/accountService";
 import { confirmEmailChange, getCurrentUser } from "../@api/services/authService";
 import { useAuthStore } from "../stores/authStore";
+import { useWeekPlanStore } from "../stores/weekPlanStore";
 
 export const useUpdateProfile = () => {
     const setUser = useAuthStore((state) => state.setUser);
@@ -25,6 +26,20 @@ export const useUpdateUnits = () => {
 
 export const useChangePassword = () =>
     useMutation({ mutationFn: changePassword });
+
+// Also removes what this browser remembers. Signing out sends the user to the sign-up page.
+export const useDeleteAccount = () => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: deleteAccount,
+        onSuccess: () => {
+            useWeekPlanStore.getState().clearSelectedRecipes();
+            useAuthStore.getState().clearDeletedUser();
+            queryClient.clear();
+        },
+    });
+}
 
 export const useConfirmEmailChange = () =>
     useMutation({

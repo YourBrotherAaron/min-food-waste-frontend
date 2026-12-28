@@ -46,3 +46,38 @@ test('an unknown tab opens the preferences', async ({ page }) => {
   await expect(page).toHaveURL('/settings');
   await expect(page.getByRole('checkbox', { name: 'Italian' })).toBeVisible();
 });
+
+test('deleting the account needs the password, and forgets everything in this browser', async ({ page }) => {
+  const passwords: string[] = [];
+  await page.route('**/api/users/me/delete', async (route) => {
+    const { password } = route.request().postDataJSON();
+    passwords.push(password);
+    await route.fulfill({ status: password === 'Password1!' ? 200 : 422 });
+  });
+  await open(page, '/settings/account');
+  await page.evaluate(() => localStorage.setItem('week-plan-storage', JSON.stringify({
+    state: { selectedRecipes: [{ id: 1, title: 'Soup' }] }, version: 1,
+  })));
+  await page.reload();
+
+  const dialog = page.getByRole('dialog', { name: 'Delete your account' });
+  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await dialog.getByRole('button', { name: 'Keep my account' }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(passwords).toEqual([]);
+
+  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await dialog.getByLabel('Your password').fill('wrong');
+  await dialog.getByRole('button', { name: 'Delete for good' }).click();
+  await expect(dialog.getByRole('alert')).toHaveText('Incorrect password. Please try again.');
+
+  await dialog.getByLabel('Your password').fill('Password1!');
+  await dialog.getByRole('button', { name: 'Delete for good' }).click();
+  await expect(page).toHaveURL('/auth');
+  await expect(page.getByText('Your account and everything in it is deleted.')).toBeVisible();
+  expect(passwords).toEqual(['wrong', 'Password1!']);
+
+  const stored = await page.evaluate(() => ['auth-storage', 'week-plan-storage'].map((key) => localStorage.getItem(key)).join());
+  expect(stored).not.toContain('Jane');
+  expect(stored).not.toContain('Soup');
+});

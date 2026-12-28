@@ -3,8 +3,10 @@ import RegisterForm from './register-form/RegisterForm'
 import LoginForm from './login-form/LoginForm';
 
 import { useSearchParams } from 'react-router-dom';
+import { useAuthStore } from '../../stores/authStore';
 
 function AuthPage() {
+    const accountDeleted = useAuthStore((state) => state.accountDeleted)
     const [searchParams, setSearchParams] = useSearchParams();
 
     const mode = searchParams.get('mode')
@@ -17,6 +19,7 @@ function AuthPage() {
     }
     return (
         <AuthLayout>
+            {accountDeleted && <p className='auth-card__notice' role='status'>Your account and everything in it is deleted.</p>}
             {isRegister ? <RegisterForm /> : <LoginForm />}
 
             <p className='auth-card__switch'>

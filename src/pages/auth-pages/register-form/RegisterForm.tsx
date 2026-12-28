@@ -97,7 +97,7 @@ function RegisterForm() {
 				</button>
 
 				<p className='form-note'>
-					By continuing you agree to our <Link to='/terms'>terms</Link>. Our <Link to='/privacy'>privacy policy</Link> explains
+					By continuing you agree to our <Link to='/terms'>terms</Link> and confirm that you are 16 or older. Our <Link to='/privacy'>privacy policy</Link> explains
 					what we do with your data.
 				</p>
 			</form>

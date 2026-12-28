@@ -3,6 +3,8 @@ export type Taste = {
     diet: string | null;
     intolerances: string[];
     dislikedIngredients: string[];
+    // Allergies are health data, so we may only store them when the user says so
+    allergyConsent: boolean;
 }
 
 type Option = { value: string; label: string }
