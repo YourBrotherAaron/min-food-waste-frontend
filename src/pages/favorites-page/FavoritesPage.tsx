@@ -10,16 +10,18 @@ import "../recipes-page/RecipesPage.scss";
 import "./FavoritesPage.scss";
 
 function FavoritesPage() {
-    const { data: favorites, isLoading, isError, error } = useFavorites();
+    const { data: favorites, isFetching, isError, error } = useFavorites();
     const [snapshot, setSnapshot] = useState<DetailedRecipeResponse[] | null>(null);
 
-    if (favorites && snapshot === null) {
+    // Removed favourites stay on the page until you leave it, so a mistake is easy to undo.
+    // Not while loading: the list from an earlier visit can miss new favourites.
+    if (favorites && !isFetching && snapshot === null) {
         setSnapshot(favorites);
     }
 
-    if (isLoading) return <div className="recipes-page">Loading...</div>;
-    if (isError) return <div className="recipes-page">Error: {error.message}</div>;
-    if (!snapshot || snapshot.length === 0) return (
+    if (!snapshot && isError) return <div className="recipes-page">Error: {error.message}</div>;
+    if (!snapshot) return <div className="recipes-page">Loading...</div>;
+    if (snapshot.length === 0) return (
         <div className="favorites-empty">
             <MdFavoriteBorder className="favorites-empty__icon" />
             <p className="favorites-empty__title">No favourites yet</p>
@@ -34,12 +36,7 @@ function FavoritesPage() {
 
             <div className="recipe-section">
                 {snapshot.map((recipe) => (
-                    <RecipeCard
-                        key={recipe.id}
-                        recipe={recipe}
-                        initialLiked={true}
-                        externalId={recipe.externalId}
-                    />
+                    <RecipeCard key={recipe.id} recipe={recipe} />
                 ))}
             </div>
         </div>

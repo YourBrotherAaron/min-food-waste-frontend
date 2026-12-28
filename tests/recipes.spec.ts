@@ -10,8 +10,12 @@ const recipes = Array.from({ length: 9 }, (_, i) => ({
   diets: ['gluten free', 'dairy free', 'fodmap friendly'], ingredients: ['beef', 'sugar', 'beef'],
 }));
 
-async function open(page: Page) {
+// As the backend sends it: its own ID in `id`, Spoonacular's in `externalId`
+const favorite = (externalId: number) => ({ ...recipes[externalId - 1], id: 500 + externalId, externalId, ingredients: [], instructions: [] });
+
+async function open(page: Page, { path = '/make-weekplan', favorites = [] as number[], failing = false } = {}) {
   const saved: string[] = [];
+  let ids = favorites;
   await page.addInitScript(() => localStorage.setItem('auth-storage', JSON.stringify({
     state: { user: { id: 1, name: 'Jane', email: 'jane@email.com' } }, version: 0,
   })));
@@ -20,10 +24,16 @@ async function open(page: Page) {
   }));
   await page.route('**/api/recipes/load-recipes', (route) => route.fulfill({ json: recipes }));
   await page.route('**/api/favorites/*', (route) => {
-    saved.push(`${route.request().method()} ${route.request().url().split('/').pop()}`);
-    return route.fulfill({ json: {} });
+    const method = route.request().method();
+    const id = Number(route.request().url().split('/').pop());
+    if (method === 'GET') return route.fulfill({ json: ids.map(favorite) });
+
+    saved.push(`${method} ${id}`);
+    if (failing) return route.fulfill({ status: 500, json: {} });
+    ids = method === 'POST' ? [...ids, id] : ids.filter((other) => other !== id);
+    return route.fulfill({ json: favorite(id) });
   });
-  await page.goto('/make-weekplan');
+  await page.goto(path);
   return saved;
 }
 
@@ -96,4 +106,61 @@ test('on a phone, two recipes fit next to each other and a tap opens the details
   const title = await card(page, 1).getByRole('heading').boundingBox();
   await page.mouse.click(title!.x + 10, title!.y + 8);
   await expect(page.getByRole('dialog', { name: 'Recipe 1' })).toBeVisible();
+});
+
+const heart = (page: Page, n: number) => card(page, n).getByRole('button', { name: 'Favourite' });
+
+test('hearts show what is saved, and a click removes it', async ({ page }) => {
+  const saved = await open(page, { favorites: [2] });
+  await expect(heart(page, 2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(heart(page, 1)).toHaveAttribute('aria-pressed', 'false');
+
+  await heart(page, 2).click();
+  await expect(heart(page, 2)).toHaveAttribute('aria-pressed', 'false');
+  expect(saved).toEqual(['DELETE 2']);
+});
+
+test('the heart goes back when saving fails', async ({ page }) => {
+  await open(page, { failing: true });
+  await heart(page, 1).click();
+  await expect(card(page, 1).getByRole('alert')).toContainText('try again later');
+  await expect(heart(page, 1)).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('a plan from favourites has exactly the chosen recipes', async ({ page }) => {
+  let request: unknown;
+  await page.route('**/api/meal-plan', (route) => {
+    request = route.request().postDataJSON();
+    return route.fulfill({ status: 500, json: {} });
+  });
+  await open(page, { path: '/favorites', favorites: [2, 3] });
+  await card(page, 1).getByRole('button', { name: /^Add/ }).click();
+
+  // The same recipe is also chosen in the list with all recipes
+  await page.goto('/make-weekplan');
+  await expect(card(page, 2)).toHaveClass(/recipe-card--selected/);
+  await card(page, 1).getByRole('button', { name: /^Add/ }).click();
+
+  await page.getByRole('button', { name: 'Make weekplan' }).click();
+  await expect.poll(() => request).toMatchObject({ externalRecipeIds: [2, 1] });
+});
+
+test('recipes chosen before this fix get the right ID, once', async ({ page }) => {
+  await page.addInitScript((selectedRecipes) => localStorage.setItem('week-plan-storage', JSON.stringify({
+    state: { selectedRecipes, maxSelectableRecipes: 7 }, version: 0,
+  })), [recipes[1], favorite(2), favorite(3)]);
+  await open(page);
+
+  await expect(page.getByText('(2/7) recipes selected')).toBeVisible();
+  await expect(page.locator('.recipe-card--selected h2')).toHaveText(['Recipe 2', 'Recipe 3']);
+});
+
+test('a removed favourite stays on the page until you leave it', async ({ page }) => {
+  await open(page, { path: '/favorites', favorites: [2, 3] });
+  await heart(page, 1).click();
+  await expect(heart(page, 1)).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.recipe-card')).toHaveCount(2);
+
+  await page.reload();
+  await expect(page.locator('.recipe-card h2')).toHaveText(['Recipe 3']);
 });

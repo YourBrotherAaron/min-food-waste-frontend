@@ -117,6 +117,10 @@
     justify-content: center;
 }
 
+.recipe-details__actions > .recipe-card__error {
+    flex-basis: 100%;
+}
+
 .recipe-details__actions > :first-child {
     flex: 1;
 }
