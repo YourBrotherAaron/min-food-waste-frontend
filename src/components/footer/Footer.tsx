@@ -1,3 +1,7 @@
+import { Link } from 'react-router-dom'
+
+import { CONTACT_EMAIL } from '../../pages/legal-pages/owner'
+
 import './Footer.scss'
 
 function Footer() {
@@ -11,18 +15,16 @@ function Footer() {
         <div className='footer-section'>
             <p className='footer-title heading'>Contact</p>
             <ul className='footer-list'>
-                <li>contact@foodieplanner.net</li>
-                <li>+31 6 12345678</li>
-                <li>Rachelsmolen 1, 5612 MA, Eindhoven</li>
+                <li>BarnOwl Studio</li>
+                <li><a className='footer-link' href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
             </ul>
         </div>
 
         <div className='footer-section'>
             <p className='footer-title heading'>More</p>
             <ul className='footer-list'>
-                <li>Privacy policy</li>
-                <li>Terms of service</li>
-                <li>FAQ</li>
+                <li><Link className='footer-link' to='/privacy'>Privacy policy</Link></li>
+                <li><Link className='footer-link' to='/terms'>Terms of service</Link></li>
                 <li>Recipes by <a className='footer-link' href='https://spoonacular.com/food-api' target='_blank' rel='noopener noreferrer'>spoonacular</a></li>
             </ul>
         </div>

@@ -129,6 +129,16 @@
     margin-bottom: 0;
 }
 
+.form-note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5d6559;
+}
+
+.form-note a {
+    color: var(--color-primary);
+}
+
 .form-forgot-link {
     align-self: flex-end;
     font-size: 0.9rem;
