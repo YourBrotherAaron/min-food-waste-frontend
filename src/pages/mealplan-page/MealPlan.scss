@@ -1,53 +1,69 @@
 @use '../../breakpoints' as *;
 
 .meal-plan-page {
-    margin-top: 150px;
+    max-width: 1300px;
+    margin: 120px auto 60px;
+    padding: 0 40px;
 }
 
-.meal-container {
-    background-color: white;
-
-    border: 2px solid var(--color-border-muted);
-    border-radius: 10px;
-
-    padding: 10px;
-    margin: 0px 200px 50px;
+.meal-plan-page .page-title {
+    overflow-wrap: anywhere;
 }
 
-.meal-container-header {
-    display: flex;
-}
-
-.meal-container-header > img {
-    background-color: black;
-
-    height: 150px;
-    width: 250px;
-    object-fit: cover;
-    display: block;
-}
-
-.container-header-info {
+.meal-plan {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
     text-align: left;
-    width: 100%;
-    min-width: 0;
-    margin: 0px 20px;
+}
 
+/* ── Meals ───────────────────────────────────────────────────────────────── */
+.meal-list {
+    position: sticky;
+    top: 96px;
     display: flex;
     flex-direction: column;
+    gap: 8px;
 }
 
-.container-title {
-    color: var(--color-primary);
-    font-size: 32px;
-    font-weight: 500;
+.meal-list__item {
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-    border-bottom: 2px solid var(--color-border-muted);
-    padding-bottom: 15px;
-    overflow: hidden;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background-color: white;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
 }
 
-.container-title__text {
+.meal-list__item:hover {
+    border-color: #c4cfc1;
+}
+
+.meal-list__item[aria-current='true'] {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.meal-list__photo {
+    flex: none;
+    width: 62px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.meal-list__title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+
     display: -webkit-box;
     line-clamp: 2;
     -webkit-line-clamp: 2;
@@ -55,137 +71,202 @@
     overflow: hidden;
 }
 
-.header-recipe-info {
-    margin-top: 15px;
-    font-size: 22px;
-
-    display: flex;
-    gap: 30px;
+.meal-list__time {
+    font-size: 13px;
+    color: #5d6559;
 }
 
-.header-recipe-info>span {
-    display: flex;
-    gap: 10px;
+/* ── The open recipe ─────────────────────────────────────────────────────── */
+.meal-recipe {
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(51, 68, 50, 0.09);
+    overflow: hidden;
 }
 
-.meal-container-body {
-    display: flex;
-    text-align: left;
-
-    margin-top: 20px;
+.meal-recipe__header,
+.meal-recipe__body {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
 }
 
-.container-body {
-    width: 50%;
-    padding: 0px 20px;
+.meal-recipe__photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
 }
 
-.title {
-    color: var(--color-primary);
-
-    font-size: 20px;
-    font-weight: 600;
-
-    border-bottom: 2px solid var(--color-border-muted);
-    padding-bottom: 15px;
-    margin-bottom: 15px;
+.meal-recipe__photo.recipe-image-placeholder {
+    display: grid;
 }
 
-.instructions {
-    border-right: 2px solid var(--color-border-muted);
-}
-
-/* Positional override for the fixed action button on this page */
-.generate-shopping__button {
-    inset: 140px 80px auto auto;
-}
-
-.container-steps__wrapper {
+.meal-recipe__intro {
+    padding: 20px 28px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+}
+
+.meal-recipe__title {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.meal-recipe__meta {
+    display: flex;
+    gap: 16px;
+    color: #5d6559;
+}
+
+.meal-recipe__meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.meal-recipe__subtitle {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ── Ingredients ─────────────────────────────────────────────────────────── */
+.meal-ingredients {
+    padding: 22px 24px;
+    background-color: #fbf3ea;
+}
+
+.meal-ingredients ul,
+.meal-steps ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.meal-ingredients li + li {
+    border-top: 1px solid #ecdccb;
+}
+
+.meal-ingredients label {
+    padding: 9px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.meal-ingredients input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-primary);
+}
+
+.meal-ingredients__name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.meal-ingredients__name::first-letter {
+    text-transform: uppercase;
+}
+
+.meal-ingredients__amount {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.meal-ingredients input:checked ~ span {
+    color: #75695a;
+    text-decoration: line-through;
+}
+
+/* ── Steps ───────────────────────────────────────────────────────────────── */
+.meal-steps {
+    padding: 22px 28px 28px;
+}
+
+.meal-steps li {
+    max-width: 680px;
+    padding: 11px 0;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+    font-size: 16.5px;
+    line-height: 1.6;
+}
+
+.meal-steps__number {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+}
+
+.meal-steps__none {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.5;
+    background-color: var(--color-primary-light);
+    border-radius: 10px;
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
 
-@media (max-width: $bp-tablet) {
-    .meal-container {
-        margin: 0 40px 50px;
+@media (max-width: 1100px) {
+    .meal-plan {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The meals become a row that you can swipe */
+    .meal-list {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .meal-list__item {
+        flex: 0 0 240px;
+    }
+}
+
+@media (max-width: $bp-tablet-sm) {
+    .meal-recipe__header,
+    .meal-recipe__body {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 @media (max-width: $bp-phone) {
-    .meal-container {
-        margin: 0 14px 50px;
+    .meal-plan-page {
+        margin-top: 100px;
+        padding: 0 14px;
     }
 
-    .button.btn-fixed-action.generate-shopping__button {
-        inset: 90px 20px auto auto;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        padding: 0;
-        font-size: 22px;
-        justify-content: center;
+    .meal-recipe__title {
+        font-size: 21px;
     }
 
-    .generate-shopping__button > span {
-        display: none;
-    }
-
-    .meal-container-header {
-        flex-direction: column;
-    }
-
-    .meal-container-header > img {
-        width: auto;
-    }
-
-    .container-header-info {
-        margin: 0px;
-    }
-
-    .container-title {
-        padding: 0px;
-    }
-
-    .header-recipe-info {
-        justify-content: space-around;
-        padding-bottom: 15px;
-        border-bottom: 2px solid var(--color-border-muted);
-    }
-
-    .header-recipe-info > span {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .header-recipe-info > span > svg {
-        font-size: 30px;
-    }
-
-    .meal-container-body {
-        margin-top: 5px;
-    }
-
-    .title {
-        padding: 5px;
-        margin-bottom: 5px;
-        border: none;
-    }
-
-    .container-body {
-        padding: 0px;
-        align-items: center;
-        justify-content: center;
-
-    }
-
-    .instructions {
-        padding-right: 5px;
-    }
-
-    .ingredient {
-        padding-left: 5px;
+    .meal-recipe__intro,
+    .meal-ingredients,
+    .meal-steps {
+        padding: 18px;
     }
 }

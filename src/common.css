@@ -75,13 +75,6 @@
     margin: 0;
 }
 
-/* ── Fixed action button (top-right corner) ───────────────────────────────── */
-/* Used by MealPlan, WeekPlans, GroceryOverview pages for their CTA buttons   */
-.btn-fixed-action {
-    position: fixed;
-    inset: 140px 80px auto auto;
-}
-
 /* ── Emphasis text ────────────────────────────────────────────────────────── */
 .emphasis-text {
     color: rgb(43, 142, 255);
