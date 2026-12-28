@@ -16,11 +16,22 @@ import MealPlan from './pages/mealplan-page/MealPlan'
 import WeekPlans from './pages/week-plans/WeekPlans'
 import TastePage from './pages/taste-page/TastePage'
 import SettingsPage from './pages/settings-page/SettingsPage'
+import PrivacyPage from './pages/legal-pages/PrivacyPage'
+import TermsPage from './pages/legal-pages/TermsPage'
 import ProtectedRoute from './components/protected-route/ProtectedRoute'
 
 import { Navigate, Route, Routes } from 'react-router-dom'
 import NotFoundPage from './pages/error-page/NotFoundPage'
 import ServiceUnavailablePage from './pages/error-page/ServiceUnavailablePage'
+
+// Served by us, so that Google doesn't receive the IP address of our visitors
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
+import '@fontsource/inter/700.css'
+import '@fontsource/poppins/500.css'
+import '@fontsource/poppins/600.css'
+import '@fontsource/poppins/700.css'
 
 import './App.css'
 import './common.css'
@@ -53,6 +64,8 @@ function App() {
               <Route path='/confirm-email' element={<ConfirmEmailPage/>}/>
               <Route path='/forgot-password' element={<ForgotPasswordPage/>}/>
               <Route path='/reset-password' element={<ResetPasswordPage/>}/>
+              <Route path='/privacy' element={<PrivacyPage/>}/>
+              <Route path='/terms' element={<TermsPage/>}/>
               <Route path='/503' element={<ServiceUnavailablePage/>}/>
 
               <Route element={<ProtectedRoute/>}>

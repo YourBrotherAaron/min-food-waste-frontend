@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useForm } from '@tanstack/react-form'
+import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../../@hooks/useAuth'
 import { signupFormSchema } from "./registerFormSchema"
@@ -94,6 +95,11 @@ function RegisterForm() {
 				>
 					{isLoading ? "Sending email…" : "Continue with email"}
 				</button>
+
+				<p className='form-note'>
+					By continuing you agree to our <Link to='/terms'>terms</Link>. Our <Link to='/privacy'>privacy policy</Link> explains
+					what we do with your data.
+				</p>
 			</form>
 		</div>
   )
