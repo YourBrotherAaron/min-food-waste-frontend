@@ -27,9 +27,10 @@ function TermsPage() {
 
             <h2 className='heading'>Your account</h2>
             <ul>
+                <li>You have to be 16 or older.</li>
                 <li>Use your own email address, and keep your password to yourself.</li>
                 <li>Don't try to break the website, get into other accounts or copy the recipes automatically.</li>
-                <li>We can close an account that breaks these rules. You can stop at any time.</li>
+                <li>We can close an account that breaks these rules. You can delete your account in your settings at any time.</li>
             </ul>
             <p>Our <Link to='/privacy'>privacy policy</Link> explains what we do with your data.</p>
 

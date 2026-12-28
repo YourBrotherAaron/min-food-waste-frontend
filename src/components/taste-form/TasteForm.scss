@@ -54,6 +54,49 @@
     color: #5d6559;
 }
 
+.taste-form__consent {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: #f3f6f2;
+    font-size: 0.9rem;
+    line-height: 1.45;
+
+    label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+    input {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        accent-color: var(--color-primary);
+        cursor: pointer;
+    }
+
+    a {
+        color: var(--color-primary);
+    }
+
+    p {
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 0;
+        border: none;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+}
+
 /* The real checkbox stays, only invisible, so the keyboard and screen readers keep working */
 .taste-card {
     position: relative;

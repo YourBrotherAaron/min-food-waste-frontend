@@ -1,5 +1,6 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import type { IconType } from 'react-icons'
+import { Link } from 'react-router-dom'
 import { LuFish, LuLeaf, LuSprout, LuUtensils } from 'react-icons/lu'
 
 import { useSaveTaste } from '../../@hooks/useTaste'
@@ -52,13 +53,20 @@ function TasteForm({ initialTaste, onSaved, secondaryAction }: Props) {
     const [typed, setTyped] = useState('')
     const [ingredientError, setIngredientError] = useState<string | null>(null)
     const [saveError, setSaveError] = useState<string | null>(null)
+    const [consentMissing, setConsentMissing] = useState(false)
+    const consentBox = useRef<HTMLInputElement>(null)
     const { mutate: saveTaste, isPending, isSuccess, reset } = useSaveTaste()
 
     function change(changes: Partial<Taste>) {
-        setTaste((current) => ({ ...current, ...changes }))
+        setTaste((current) => {
+            const next = { ...current, ...changes }
+            // Without allergies there is nothing to allow, so choosing one later asks again
+            return next.intolerances.length > 0 ? next : { ...next, allergyConsent: false }
+        })
         // "Saved!" is no longer true
         reset()
         setSaveError(null)
+        setConsentMissing(false)
     }
 
     // Returns the ingredients with what was typed, or null when that is not possible
@@ -77,6 +85,12 @@ function TasteForm({ initialTaste, onSaved, secondaryAction }: Props) {
         // Someone can forget to press Enter after the last ingredient
         const dislikedIngredients = addTyped()
         if (!dislikedIngredients) return
+
+        if (taste.intolerances.length > 0 && !taste.allergyConsent) {
+            setConsentMissing(true)
+            consentBox.current?.focus()
+            return
+        }
 
         saveTaste({ ...taste, dislikedIngredients }, {
             onSuccess: onSaved,
@@ -152,6 +166,30 @@ function TasteForm({ initialTaste, onSaved, secondaryAction }: Props) {
                 <p id={`${id}-allergies`} className='taste-form__hint'>
                     We leave these out as well as we can, but recipes can have mistakes. Always check the ingredients.
                 </p>
+                {taste.intolerances.length > 0 && (
+                    <div className='taste-form__consent'>
+                        <label>
+                            <input
+                                ref={consentBox}
+                                type='checkbox'
+                                checked={taste.allergyConsent}
+                                aria-invalid={consentMissing || undefined}
+                                aria-describedby={consentMissing ? `${id}-consent` : undefined}
+                                onChange={(e) => change({ allergyConsent: e.target.checked })}
+                            />
+                            <span>
+                                Foodie Planner may save my allergies and send them to Spoonacular, without my name, to find
+                                recipes for me. <Link to='/privacy' target='_blank'>Read more</Link>
+                            </span>
+                        </label>
+                        {consentMissing && (
+                            <p id={`${id}-consent`} className='taste-form__message taste-form__message--error' role='alert'>
+                                We need your permission to save allergies. Tick the box, or{' '}
+                                <button type='button' onClick={() => change({ intolerances: [] })}>remove your allergies</button>.
+                            </p>
+                        )}
+                    </div>
+                )}
             </fieldset>
 
             <DislikesInput

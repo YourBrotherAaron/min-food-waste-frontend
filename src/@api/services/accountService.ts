@@ -23,3 +23,6 @@ export const updateUnits = (units: Units): Promise<AuthResponse> =>
 
 export const changePassword = (request: ChangePasswordRequest): Promise<void> =>
     axiosClient.patch('/users/me/update-password', request).then(() => {});
+
+export const deleteAccount = (password: string): Promise<void> =>
+    axiosClient.post('/users/me/delete', { password }).then(() => {});

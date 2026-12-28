@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const emptyTaste = { cuisines: [], diet: null, intolerances: [], dislikedIngredients: [] };
-const filledTaste = { cuisines: ['ITALIAN'], diet: 'VEGAN', intolerances: ['PEANUT'], dislikedIngredients: ['olives'] };
+const emptyTaste = { cuisines: [], diet: null, intolerances: [], dislikedIngredients: [], allergyConsent: false };
+const filledTaste = { cuisines: ['ITALIAN'], diet: 'VEGAN', intolerances: ['PEANUT'], dislikedIngredients: ['olives'], allergyConsent: true };
 
 const recipes = (count: number, name = 'Recipe') => Array.from({ length: count }, (_, i) => ({
   id: i + 1,
@@ -47,6 +47,7 @@ async function open(page: Page, path: string, taste: object = emptyTaste) {
 
 const ingredientInput = (page: Page) => page.getByLabel("Ingredients you don't like");
 const tags = (page: Page) => page.locator('.taste-tag');
+const consent = (page: Page) => page.getByRole('checkbox', { name: 'may save my allergies' });
 const recipeCards = (page: Page) => page.locator('.recipe-card');
 
 test('saving a taste goes to the recipes', async ({ page }) => {
@@ -57,6 +58,7 @@ test('saving a taste goes to the recipes', async ({ page }) => {
   await page.getByLabel('Thai').uncheck();
   await page.getByLabel('Vegetarian').check();
   await page.getByLabel('Tree nuts').check();
+  await consent(page).check();
   await ingredientInput(page).fill(' mushrooms, blue cheese,, Mushrooms ');
   await page.getByRole('button', { name: 'Save' }).click();
 
@@ -68,6 +70,7 @@ test('saving a taste goes to the recipes', async ({ page }) => {
     diet: 'VEGETARIAN',
     intolerances: ['TREE_NUT'],
     dislikedIngredients: ['mushrooms', 'blue cheese'],
+    allergyConsent: true,
   }]);
 });
 
@@ -195,4 +198,44 @@ test('too many requests are explained and not repeated', async ({ page }) => {
 
   await expect(page.getByRole('alert')).toContainText('try again in a few minutes');
   expect(requests).toBe(1);
+});
+
+test('allergies are only saved with permission', async ({ page }) => {
+  const calls = await open(page, '/taste');
+  const save = page.getByRole('button', { name: 'Save' });
+  await expect(consent(page)).toHaveCount(0);
+
+  await page.getByLabel('Peanut').check();
+  await expect(consent(page)).not.toBeChecked();
+  await save.click();
+  await expect(page.getByRole('alert')).toContainText('We need your permission');
+  await expect(consent(page)).toBeFocused();
+  // In a new tab, so the choices on this page are not lost
+  await expect(page.getByRole('link', { name: 'Read more' })).toHaveAttribute('target', '_blank');
+  expect(calls.saved).toEqual([]);
+
+  await page.getByRole('button', { name: 'remove your allergies' }).click();
+  await expect(page.getByLabel('Peanut')).not.toBeChecked();
+  await expect(consent(page)).toHaveCount(0);
+
+  // Asks again after the allergies were removed
+  await page.getByLabel('Peanut').check();
+  await consent(page).check();
+  await page.getByLabel('Peanut').uncheck();
+  await page.getByLabel('Egg').check();
+  await expect(consent(page)).not.toBeChecked();
+  await consent(page).check();
+  await save.click();
+  await expect(page).toHaveURL('/make-weekplan');
+  expect(calls.saved).toEqual([{ ...emptyTaste, intolerances: ['EGG'], allergyConsent: true }]);
+});
+
+test('removing the allergies in the settings takes back the permission', async ({ page }) => {
+  const calls = await open(page, '/settings', filledTaste);
+  await expect(consent(page)).toBeChecked();
+
+  await page.getByLabel('Peanut').uncheck();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByText('Saved!')).toBeVisible();
+  expect(calls.saved).toEqual([{ ...filledTaste, intolerances: [], allergyConsent: false }]);
 });

@@ -13,9 +13,12 @@ type User = {
 
 type AuthStore = {
     user: User | null;
+    // To tell the user that it worked, after the settings page is gone. A reload forgets it.
+    accountDeleted: boolean;
 
     setUser: (user: User) => void;
     clearUser: () => void;
+    clearDeletedUser: () => void;
     isLoggedIn: () => boolean;
 }
 
@@ -23,13 +26,16 @@ export const useAuthStore = create<AuthStore>()(
     persist(
         (set, get) => ({
             user: null,
+            accountDeleted: false,
 
-            setUser: (user) => set({ user }),
+            setUser: (user) => set({ user, accountDeleted: false }),
             clearUser: () => set({ user: null }),
+            clearDeletedUser: () => set({ user: null, accountDeleted: true }),
             isLoggedIn: () => get().user !== null,
         }),
         {
             name: "auth-storage",
+            partialize: ({ user }) => ({ user }),
         }
     )
 )

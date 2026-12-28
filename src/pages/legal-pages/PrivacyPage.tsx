@@ -52,7 +52,8 @@ function PrivacyPage() {
 
             <h2 className='heading'>How long we keep it</h2>
             <ul>
-                <li>Your account and everything in it: until you ask us to delete it.</li>
+                <li>Your account and everything in it: until you delete it in your settings.</li>
+                <li>An email address that is never confirmed: about 7 days after our last email to it.</li>
                 <li>Data about where you are signed in: at most 90 days after signing in, plus 14 days.</li>
                 <li>Your IP address for limiting sign-in attempts: about an hour. In an error report: until the next update of the website.</li>
             </ul>
@@ -85,9 +86,9 @@ function PrivacyPage() {
 
             <h2 className='heading'>Your rights</h2>
             <p>
-                You can see and change most of your data in your settings. You can also ask us for a copy of your data, to
+                You can see and change most of your data in your settings, and delete your account there. You can also ask us for a copy of your data, to
                 correct or delete it, or to stop using it. You can take back your permission for allergies at any time by
-                removing them in your settings.
+                    removing them in your settings. We then delete them right away.
             </p>
             <p>
                 Email {email} and we answer within a month. Not happy with the answer? You can complain to the Dutch data

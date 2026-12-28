@@ -12,6 +12,7 @@ test('the sign-up form links to both pages', async ({ page }) => {
   await page.goto('/auth?mode=register');
   const form = page.locator('.form-note');
   await expect(form.getByRole('link', { name: 'privacy policy' })).toHaveAttribute('href', '/privacy');
+  await expect(form).toContainText('16 or older');
   await expect(form.getByRole('link', { name: 'terms' })).toHaveAttribute('href', '/terms');
 });
 

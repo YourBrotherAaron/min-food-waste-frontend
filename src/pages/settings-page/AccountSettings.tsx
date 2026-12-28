@@ -7,6 +7,7 @@ import { useAuthStore } from '../../stores/authStore'
 import { useUpdateProfile, useChangePassword } from '../../@hooks/useAccount'
 import { isDifferentEmail, updateProfileSchema } from './updateProfileSchema'
 import { changePasswordSchema } from './changePasswordSchema'
+import DeleteAccount from './DeleteAccount'
 import TextField from '../../components/form/text-field/TextField'
 
 type Feedback = { type: 'success' | 'error'; message: string } | null
@@ -256,6 +257,8 @@ function AccountSettings() {
                     </div>
                 </form>
             </div>
+
+            <DeleteAccount />
         </>
     )
 }
