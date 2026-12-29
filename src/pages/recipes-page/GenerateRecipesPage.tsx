@@ -12,7 +12,8 @@ import SelectedRecipesPanel from '../../components/selected-recipes-panel/Select
 
 import './RecipesPage.scss'
 
-const PAGE_SIZE = 10;
+// Fills whole rows of 4, 3 and 2: the columns in RecipesPage.scss
+const PAGE_SIZE = 12;
 
 const errorMessage = (error: Error) =>
   isAxiosError(error) && error.response?.status === 429

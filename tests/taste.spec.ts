@@ -38,7 +38,7 @@ async function open(page: Page, path: string, taste: object = emptyTaste) {
   });
   await page.route('**/api/recipes/search?*', async (route) => {
     calls.searches.push(new URL(route.request().url()).searchParams.get('value'));
-    await route.fulfill({ json: recipes(12, 'Soup') });
+    await route.fulfill({ json: recipes(20, 'Soup') });
   });
 
   await page.goto(path);
@@ -129,7 +129,7 @@ test('every cuisine and allergy has a picture that loads', async ({ page }) => {
 
 test('settings show the saved taste, and changing it loads a new list', async ({ page }) => {
   const calls = await open(page, '/make-weekplan', filledTaste);
-  await expect(recipeCards(page)).toHaveCount(10);
+  await expect(recipeCards(page)).toHaveCount(12);
   expect(calls.lists).toBe(1);
 
   // Inside the app, so the recipes that are already loaded stay in memory
@@ -148,16 +148,16 @@ test('settings show the saved taste, and changing it loads a new list', async ({
   expect(calls.saved).toEqual([{ ...filledTaste, diet: null }]);
 
   await page.goBack();
-  await expect(recipeCards(page)).toHaveCount(10);
+  await expect(recipeCards(page)).toHaveCount(12);
   expect(calls.lists).toBe(2);
 });
 
 test('"Load more" shows the rest of the list without a new request', async ({ page }) => {
   const calls = await open(page, '/make-weekplan');
 
-  await expect(recipeCards(page)).toHaveCount(10);
+  await expect(recipeCards(page)).toHaveCount(12);
   await page.getByRole('button', { name: 'Load more' }).click();
-  await expect(recipeCards(page)).toHaveCount(20);
+  await expect(recipeCards(page)).toHaveCount(24);
   await page.getByRole('button', { name: 'Load more' }).click();
   await expect(recipeCards(page)).toHaveCount(25);
   await expect(page.getByRole('button', { name: 'Load more' })).toHaveCount(0);
@@ -174,7 +174,7 @@ test('every recipe shows its time and links to its source', async ({ page }) => 
   await expect(page.getByRole('link', { name: 'spoonacular' })).toBeVisible();
 });
 
-test('searching starts at the first ten results', async ({ page }) => {
+test('searching starts at the first twelve results', async ({ page }) => {
   const calls = await open(page, '/make-weekplan');
 
   await page.getByRole('button', { name: 'Load more' }).click();
@@ -182,7 +182,7 @@ test('searching starts at the first ten results', async ({ page }) => {
   await page.getByPlaceholder('Search recipes...').press('Enter');
 
   await expect(page.getByText('Soup 1', { exact: true })).toBeVisible();
-  await expect(recipeCards(page)).toHaveCount(10);
+  await expect(recipeCards(page)).toHaveCount(12);
   expect(calls.searches).toEqual(['chicken soup']);
 });
 
