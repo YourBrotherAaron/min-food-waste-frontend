@@ -28,6 +28,11 @@ function PrivacyPage() {
                         <td>Needed for the service you ask for</td>
                     </tr>
                     <tr>
+                        <th scope='row'>Login sessions</th>
+                        <td>To keep you signed in, and to notice if someone else uses your login</td>
+                        <td>Needed for the service you ask for</td>
+                    </tr>
+                    <tr>
                         <th scope='row'>Week plans, favourites and units</th>
                         <td>To show them again on your next visit</td>
                         <td>Needed for the service you ask for</td>
@@ -54,7 +59,7 @@ function PrivacyPage() {
             <ul>
                 <li>Your account and everything in it: until you delete it in your settings.</li>
                 <li>An email address that is never confirmed: about 7 days after our last email to it.</li>
-                <li>Data about where you are signed in: at most 90 days after signing in, plus 14 days.</li>
+                <li>Your login sessions (when you signed in and when that ends, not your location or device): at most 90 days after signing in, plus 14 days.</li>
                 <li>Your IP address for limiting sign-in attempts: about an hour. In an error report: until the next update of the website.</li>
             </ul>
 
